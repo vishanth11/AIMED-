@@ -12,6 +12,9 @@ export interface Run {
   fields: number[][][][];
   observed: number[][];
   sensors: number[][];
+  condition_units?: string[];
+  equation?: string;
+  solver?: { profile: string; runtime_s: number; diagnostics: Record<string, unknown>; boundary_residuals: Record<string, unknown> };
 }
 export interface Candidate {
   coefficientErrors: Record<string, number>;
@@ -79,4 +82,31 @@ export interface Diagnostics {
     detected: number;
     replicates: number;
   }[];
+}
+export interface DiscoveryResult {
+  available: boolean;
+  benchmark: string;
+  source_file: string;
+  method?: string;
+  noise_level?: number | null;
+  noise_level_note?: string;
+  planted_equation?: string;
+  recovered_equation?: string;
+  validation_metric?: number;
+  validation_metric_name?: string;
+  unavailable_reason?: string;
+}
+export interface ResearchEvidence {
+  sources: Record<string, { label: string; file: string; synthetic: boolean; available: boolean }>;
+  phase1_validation: { noise_level: number; train_count: number; normalized_rmse: number }[];
+  phase2: null | {
+    confounding: { design: string; model: string; eta: number; contact_slope: number; bic: number; train_nrmse: number; heldout_nrmse: number }[];
+    profiles: { observation: string; parameter: string; estimate: number; interval: number[]; noise_level: number }[];
+    diagnostics: { passive_rank: number; active_rank: number; scope: string };
+    constraint_checks: { name: string; accepted_full: boolean; nrmse: number; checks: Record<string, unknown> }[];
+    regime: { threshold: number; null_false_alarm_rate: number; null_test_sequences: number; change_index: number; prechange_false_alarms: number; misses: number; replicates: number };
+  };
+  phase2_validation_unavailable_reason: string;
+  aimed_validation: { label: string; normalized_rmse: number }[];
+  aimed_level3?: { real_data_validated: boolean; status: string };
 }

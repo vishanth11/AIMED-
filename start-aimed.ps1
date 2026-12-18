@@ -3,20 +3,19 @@ param([switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $python = Join-Path $root '.venv\Scripts\python.exe'
-$nodeDir = Join-Path $root 'aimed-frontend\.tools\node-v24.24.0-win-x64'
-$node = Join-Path $nodeDir 'node.exe'
-$vite = Join-Path $root 'aimed-frontend\node_modules\vite\bin\vite.js'
+$npmCommand = Get-Command npm.cmd -ErrorAction SilentlyContinue
 $logDir = Join-Path $env:TEMP 'aimed-local-run'
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
 
-foreach ($path in @($python, $node, $vite)) {
+foreach ($path in @($python, (Join-Path $root 'aimed-frontend\node_modules\vite\bin\vite.js'))) {
     if (-not (Test-Path -LiteralPath $path)) { throw "Required runtime or frontend dependency missing: $path" }
 }
+if (-not $npmCommand) { throw 'Node.js and npm are required. Install a supported Node.js LTS release, then run npm.cmd ci in aimed-frontend.' }
 
 $services = @(
     @{ Name = 'Backend'; Port = 8000; Url = 'http://127.0.0.1:8000/health'; Exe = $python; Args = '-m uvicorn backend.app:app --host 127.0.0.1 --port 8000'; Dir = $root },
     @{ Name = 'Streamlit'; Port = 8501; Url = 'http://127.0.0.1:8501/'; Exe = $python; Args = '-m streamlit run app.py --server.headless true --server.address 127.0.0.1 --server.port 8501'; Dir = $root },
-    @{ Name = 'Frontend'; Port = 5173; Url = 'http://127.0.0.1:5173/'; Exe = $node; Args = "`"$vite`" --host 127.0.0.1 --port 5173 --strictPort"; Dir = (Join-Path $root 'aimed-frontend') }
+    @{ Name = 'Frontend'; Port = 5173; Url = 'http://127.0.0.1:5173/'; Exe = $env:ComSpec; Args = '/d /s /c "npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort"'; Dir = (Join-Path $root 'aimed-frontend') }
 )
 
 foreach ($service in $services) {
@@ -43,4 +42,4 @@ foreach ($service in $services) {
     else { Write-Warning ("{0} listener did not answer at {1}. Check logs in {2}." -f $service.Name, $service.Url, $logDir) }
 }
 
-if (-not $NoBrowser) { Start-Process 'http://127.0.0.1:5173/' }
+if (-not $NoBrowser) { Start-Process 'http://127.0.0.1:5173/#/discovery' }

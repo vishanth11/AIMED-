@@ -1,6 +1,6 @@
 # AIMED API endpoint mapping
 
-Inspected from `backend/app.py` and the registered Starlette routes on 18 December 2026. The service identifies as **AIMED Device Design Library API**, version 1.0.0, OpenAPI 3.1.0. It is not the CouplingLab AI API documented in the supplied frontend's previous `BACKEND_INTEGRATION_MAP.md`. The app registers 51 Starlette routes including `/health`, `/openapi.json`, `/docs`; there are 48 application API/asset routes. The generated OpenAPI `paths` includes the 48 application paths (HEAD is omitted).
+Inspected from `backend/app.py` and the registered Starlette routes on 18 December 2026. The service identifies as **AIMED Device Design Library API**, version 1.0.0, OpenAPI 3.1.0. It is not the CouplingLab AI API documented in the supplied frontend's previous `BACKEND_INTEGRATION_MAP.md`. The app registers 54 Starlette routes including `/health`, `/openapi.json`, `/docs`; there are 51 application API/asset routes. The generated OpenAPI `paths` includes the 51 application paths (HEAD is omitted).
 
 All JSON operations return `{success:true,data:<value>,message:<text>}` or `{success:false,error:{code,message,details}}`. Design routes use the configured development user unless `AIMED_REQUIRE_AUTH=true`, in which case caller identity is read by `backend/auth.py`. Frontend calls now unwrap successful envelopes, surface structured API errors, and send the HTTP verb implied by the operation. Development requests proxy `/aimed-api/*` to `VITE_AIMED_API_BASE_URL`; production uses that environment variable directly, defaulting to `http://127.0.0.1:8000`.
 
@@ -44,13 +44,16 @@ All JSON operations return `{success:true,data:<value>,message:<text>}` or `{suc
 | GET `/api/v1/designs/{design_id}/physics/compatibility` | Design ID | Compatibility report. |
 | POST `/api/v1/designs/{design_id}/validate`; GET `/readiness` | Design ID | Ten-flag readiness evaluation. |
 | POST `/api/v1/designs/{design_id}/simulate/preflight` | Design ID | Solver readiness, blocking errors and warnings. |
-| POST `/api/v1/designs/{design_id}/simulate/run` | `{model_type,vds_V,vgs_V,tamb_K,compare_with_baseline}` | Synchronous `SimulationBridgeService.execute_simulation` result when preflight passes; otherwise 422. This is a bridge, not evidence of arbitrary field-map support. |
+| POST `/api/v1/designs/{design_id}/simulate/run` | `{model_type,vds_V,vgs_V,tamb_K,compare_with_baseline}` | Synchronous `SimulationBridgeService.execute_simulation` result when geometry, materials, physics, boundary conditions, mesh, and supported template preflight passes; otherwise 422. Inputs are volts and kelvin; configuration comes from the saved device design. |
+| POST `/api/v1/simulation/benchmark` | `{vds_V,vgs_V,tamb_K,top_traction_MPa,side_mode}` | Runs the standalone synthetic AIMED Model A solver on the quick profile. Voltage, temperature, traction, and boundary mode are validated in their physical input units. Output field arrays (current density, temperature rise, stress) and time are nondimensional. This endpoint is distinct from design-specific preflight/simulation. |
+| GET `/api/v1/research/discovery/{phase1\|phase2\|aimed}?noise_index&method` | Saved-result selector | Reads the original Phase 1 report, Phase 2 analysis report (which has no standalone recovered equation), or the newer AIMED standard-profile report. Each response labels its source file and unavailable results. |
+| GET `/api/v1/research/evidence` | No body | Reads Phase 1 validation, Phase 2 intervention/diagnostic data, and newer AIMED validation metrics from their separate saved reports; all are labeled synthetic. |
 | POST `/api/v1/imports/upload` | Multipart `file` | Import inspection job. |
 | GET `/api/v1/imports/{job_id}` | Job ID | Import job status. |
 | POST `/api/v1/imports/{job_id}/finalize` | `{name,unit_scale,layer_map,design_level}` | Finalize import draft. |
 
 ## Research operations absent
 
-No routes exist for CouplingLab's `/api/scenarios`, `/api/passive/{index}`, `/api/live`, `/api/discovery/{level}`, `/api/validation/{level}`, `/api/intervention/{index}`, or `/api/diagnostics`. No HTTP routes expose the internal equation-discovery, identifiability/FIM, profile-likelihood, confounding, hidden-field, uncertainty, active-OED, closed-loop, or existing pipeline report services. Those Python modules and report files exist, but a browser cannot invoke them through this API. Frontend research panels therefore remain recorded/synthetic benchmark functionality and must not be presented as results from the design-library simulation.
+The frontend no longer calls CouplingLab's absent `/api/scenarios`, `/api/passive/{index}`, `/api/live`, `/api/discovery/{level}`, `/api/validation/{level}`, `/api/intervention/{index}`, or `/api/diagnostics` routes. Read-only research adapters expose the repository's saved reports with source labels; they do not train new models or represent saved results as live design-solver output. The live Lab run uses the standalone synthetic AIMED benchmark solver. Design-specific simulation remains gated by the design readiness route.
 
 The backend currently configures wildcard CORS in `backend/app.py`; this was inspected in source, not confirmed against an externally running server. Replace wildcard policy with deployment-specific origins before production deployment.

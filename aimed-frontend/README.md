@@ -1,19 +1,6 @@
-# AIMED Virtual Semiconductor Lab
+# AIMED Frontend
 
-Independent React workstation for exploring a schematic 4H-SiC planar MOSFET and the available CouplingLab research backend.
-
-## Start the frontend
-
-From the mathathon fe workspace in PowerShell:
-
-```powershell
-cd .\aimed-frontend
-npm.cmd ci
-Copy-Item .env.example .env.local
-npm.cmd run dev -- --host 127.0.0.1 --port 5173
-```
-
-Open http://127.0.0.1:5173. The separately running API is configured by VITE_AIMED_API_BASE_URL. The Streamlit interface and Python solver remain independent. VITE_AIMED_DEMO_MODE defaults to false. Loading a synthetic benchmark from a research page explicitly enables its display. Offline operation supports schematic inspection and local design editing.
+React/Vite frontend connected to the AIMED Python backend in the repository root. Discovery and evidence read the original saved Phase 1, Phase 2, and newer AIMED results with their provenance labels. The Lab calls the standalone synthetic AIMED solver; it does not claim to simulate an unvalidated device design.
 
 ## Delivery inventory
 
@@ -29,7 +16,7 @@ Open http://127.0.0.1:5173. The separately running API is configured by VITE_AIM
 | Experiments and reports | Passive replays, IndexedDB run archive with submitted inputs, timestamp, version and full solver response, reference-run comparisons, JSON exports |
 | Judge Mode | Seven guided scenes with manual advancement. Users explicitly launch computations and load archived evidence |
 
-The active solver uses a nondimensional synthetic domain with no device design ID. The archive records that absence as null. The MOSFET illustration has no calibrated physical dimensions. Engineering drafts are local sketches and cannot enter this solver. Server-backed design operations, CAD imports, calibrated uncertainty and new discovery training require additional API support. See [the integration map](docs/BACKEND_INTEGRATION_MAP.md).
+The active solver uses a nondimensional synthetic domain with no device design ID. The archive records that absence as null. The MOSFET illustration has no calibrated physical dimensions. Engineering drafts are local sketches and cannot enter this solver. Server-backed design operations, CAD imports, calibrated uncertainty and new discovery training require additional API support. See [the endpoint map](../docs/AIMED_API_ENDPOINT_MAPPING.md).
 
 ## Project structure
 
@@ -41,7 +28,7 @@ The active solver uses a nondimensional synthetic domain with no device design I
 - src/api.ts, src/contracts.ts — service client and typed research payloads
 - src/archive.ts, src/RunComparison.tsx — persisted solver outputs and sensitivity comparison
 - tests/verify.mjs — live Playwright workflows
-- docs/BACKEND_INTEGRATION_MAP.md — observed contract and missing dependencies
+- docs/AIMED_API_ENDPOINT_MAPPING.md — frontend routes and saved-result provenance
 
 ## Build and verify
 
@@ -50,29 +37,37 @@ npm.cmd run build
 npm.cmd test
 ```
 
-Build runs TypeScript and Vite. Tests require the dev server, local Chrome and the live CouplingLab API. They exercise the actual solver, evidence routes, editor, guided flow and JSON download, and intercept network requests only for the disconnection check.
+Build runs TypeScript and Vite. Tests require the dev server, local Chrome and the AIMED API. They exercise saved-result provenance, evidence routes, the live solver, run replay and the local design editor.
 
 Core versions at delivery: React and React DOM 19.3.1, TypeScript 7.1.2, Vite 8.4.4, React Router 7.18.8, TanStack Query 5.108.8, Zod 4.6.7, KaTeX 0.19.1, Lucide React 1.94.0 and Playwright 1.66.1. The lockfile pins the dependency tree.
-# AIMED Frontend
-
-This is the supplied React/Vite research frontend, preserved and incrementally connected to the AIMED Device Design Library API in the repository root. Current live integrations: API identity/schema, device catalog search, material catalog listing, and template cloning. The lab and research pages remain clearly separate benchmark views until their corresponding backend routes are exposed.
 
 ## Run locally
 
-Start the backend from the repository root:
+Install Python 3.12 and a supported Node.js LTS release (Node.js/npm must be available on `PATH`). From a fresh clone, run once in PowerShell:
 
 ```powershell
+Set-Location C:\path\to\AIMED-
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -e ".[api,ml,app,test]"
+Set-Location .\aimed-frontend
+npm.cmd ci
+Set-Location ..
+.\start-aimed.ps1
+```
+
+The launcher starts the Python API, the existing Streamlit app, and Vite. It uses the system Node.js/npm installation and the checked-in lockfile; it does not depend on a Node executable stored in the repository. Open the presentation directly at **http://127.0.0.1:5173/#/discovery**. To start only the API and React frontend, run these in separate PowerShell windows:
+
+```powershell
+# Repository root
 .\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-Then in this folder:
-
 ```powershell
-Copy-Item .env.example .env.local
-npm ci
-npm run dev
+# aimed-frontend
+npm.cmd run dev -- --host 127.0.0.1 --port 5173
 ```
 
-The Vite development proxy forwards `/aimed-api` to `VITE_AIMED_API_BASE_URL` (default `http://127.0.0.1:8000`). For a production build, set that variable to the deployed API origin before `npm run build`. The backend currently allows wildcard CORS; production deployments should configure an explicit frontend origin.
+The Vite development proxy forwards `/aimed-api` to `VITE_AIMED_API_BASE_URL` (default `http://127.0.0.1:8000`). For a production build, set that variable to the deployed API origin before `npm.cmd run build`.
 
-`npm test` runs the supplied Playwright verification script and expects Chrome plus a running frontend and backend. The existing Streamlit research application remains separate at the repository root (`python -m streamlit run app.py`).
+`npm.cmd run build` checks TypeScript and creates the Vite build. `npm.cmd test` runs the Playwright workflow and requires Chrome plus the API and frontend services.

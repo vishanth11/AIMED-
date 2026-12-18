@@ -105,13 +105,21 @@ export function Viewer() {
   );
 }
 export type Entry = {
-  config: {
-    bias: number;
-    ambient: number;
-    bend: number;
-    noise: number;
-    placement: string;
-  };
+  config:
+    | {
+        vds_V: number;
+        vgs_V: number;
+        tamb_K: number;
+        top_traction_MPa: number;
+        side_mode: string;
+      }
+    | {
+        bias: number;
+        ambient: number;
+        bend: number;
+        noise: number;
+        placement: string;
+      };
   run: Run;
   date: string;
   version: 1;
@@ -131,7 +139,7 @@ export function Field({ run }: { run: Run }) {
         <label>
           Solver field
           <select value={channel} onChange={(e) => C(+e.target.value)}>
-            {["Current density", "Temperature", "Stress"].map((v, i) => (
+            {["X-directed current density", "Temperature rise", "Hydrostatic stress"].map((v, i) => (
               <option value={i} key={v}>
                 {v}
               </option>
@@ -139,7 +147,7 @@ export function Field({ run }: { run: Run }) {
           </select>
         </label>
         <label>
-          Time · {run.time[t].toPrecision(3)} (1)
+          Time · {run.time[t].toPrecision(3)} (nondimensional)
           <input
             type="range"
             min="0"
@@ -165,20 +173,18 @@ export function Field({ run }: { run: Run }) {
           )),
         )}
       </svg>
-      <p>
-        Range {lo.toPrecision(4)} to {hi.toPrecision(4)} · {run.units}
-      </p>
+      <p>Range {lo.toPrecision(4)} to {hi.toPrecision(4)} · {run.units}</p>
     </div>
   );
 }
 export function Lab({ save }: { save: (e: Entry) => void }) {
   const api = useSchema();
   const [cfg, Q] = useState({
-      bias: 0.85,
-      ambient: 0,
-      bend: 0,
-      noise: 0.01,
-      placement: "",
+      vds_V: 8,
+      vgs_V: 12,
+      tamb_K: 300,
+      top_traction_MPa: 0,
+      side_mode: "free",
     }),
     [run, R] = useState<Entry | null>(null),
     [busy, B] = useState(false),
@@ -191,7 +197,7 @@ export function Lab({ save }: { save: (e: Entry) => void }) {
     B(true);
     X("");
     try {
-      const result = await request<Run>("/api/live", ctrl.current.signal, cfg);
+      const result = await request<Run>("/api/v1/simulation/benchmark", ctrl.current.signal, cfg);
       if (!result.id || !result.fields?.[0]?.[1]?.length)
         throw Error("Incompatible solver output");
       const entry: Entry = {
@@ -215,11 +221,11 @@ export function Lab({ save }: { save: (e: Entry) => void }) {
       <div className="labgrid">
         <Viewer />
         <section className="panel inset">
-          <small>OPERATING CONDITIONS</small>
-          <h3>CouplingLab solver</h3>
+            <small>SYNTHETIC AIMED BENCHMARK · MODEL A</small>
+            <h3>SiC MOSFET solver</h3>
           <p>
-            Synthetic 2D benchmark domain. Inputs and fields are nondimensional.
-            The MOSFET schematic is independent.
+              Standalone synthetic 2D solver run; not tied to an unvalidated device
+              design. Inputs use physical units and the solver reports normalized fields.
           </p>
           <form
             onSubmit={(e) => {
@@ -227,53 +233,43 @@ export function Lab({ save }: { save: (e: Entry) => void }) {
               execute();
             }}
           >
-            {(["bias", "ambient", "bend"] as const).map((k, i) => (
+            {(["vds_V", "vgs_V", "tamb_K", "top_traction_MPa"] as const).map((k) => (
               <label key={k}>
-                {["Electrical bias", "Ambient offset", "Mechanical bend"][i]}{" "}
-                (1)
+                {{
+                  vds_V: "Drain bias (V)",
+                  vgs_V: "Gate bias (V)",
+                  tamb_K: "Ambient temperature (K)",
+                  top_traction_MPa: "Top traction (MPa)",
+                }[k]}
                 <input
                   type="number"
                   step="any"
                   required
-                  min={[0.35, -0.12, -1.3][i]}
-                  max={[1.35, 0.22, 1.3][i]}
+                  min={{ vds_V: 0, vgs_V: 0, tamb_K: 250, top_traction_MPa: 0 }[k]}
+                  max={{ vds_V: 24, vgs_V: 24, tamb_K: 600, top_traction_MPa: 100 }[k]}
                   value={cfg[k]}
                   onChange={(e) =>
                     Q({
                       ...cfg,
-                      [k]: e.target.value === "" ? "" : Number(e.target.value),
+                      [k]: Number(e.target.value),
                     })
                   }
                 />
               </label>
             ))}
             <label>
-              Observation noise (1)
+              Mechanical boundary condition
               <select
-                value={cfg.noise}
-                onChange={(e) => Q({ ...cfg, noise: +e.target.value })}
+                value={cfg.side_mode}
+                onChange={(e) => Q({ ...cfg, side_mode: e.target.value })}
               >
-                {[0, 0.001, 0.01, 0.05].map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Sensor placement
-              <select
-                value={cfg.placement}
-                onChange={(e) => Q({ ...cfg, placement: e.target.value })}
-              >
-                {["", "spread", "hot", "sink"].map((n) => (
-                  <option key={n} value={n}>
-                    {n || "Default"}
-                  </option>
-                ))}
+                <option value="free">Free sides</option>
+                <option value="clamped">Clamped sides</option>
               </select>
             </label>
             <button
               className="primary"
-              disabled={busy || !api.data?.paths["/api/live"]}
+              disabled={busy || !api.data?.paths["/api/v1/simulation/benchmark"]}
             >
               <Play />
               {busy ? "Running solver…" : "Run simulation"}
@@ -284,7 +280,7 @@ export function Lab({ save }: { save: (e: Entry) => void }) {
       </div>
       {run && (
         <section className="panel inset">
-          <small>SYNTHETIC BENCHMARK · {run.run.id}</small>
+          <small>SAVED LIVE AIMED RUN · SYNTHETIC · {run.run.id}</small>
           <h3>Simulation fields</h3>
           <p>
             {JSON.stringify(cfg) !== JSON.stringify(run.config)

@@ -1,238 +1,135 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import katex from "katex";
-import "katex/dist/katex.min.css";
 import { request, download } from "./api";
 import { Field } from "./Lab";
-import type {
-  Discovery,
-  Validation,
-  Intervention,
-  Diagnostics,
-  Run,
-} from "./contracts";
-function Plot({ series }: { series: number[][] }) {
-  const vals = series.flat(),
-    a = Math.min(...vals),
-    b = Math.max(...vals);
-  return (
-    <svg
-      className="plot"
-      viewBox="0 0 640 150"
-      role="img"
-      aria-label={"Response traces, range " + a + " to " + b}
-    >
-      {[20, 55, 90, 125].map((y) => (
-        <path key={y} d={"M0 " + y + "h640"} stroke="#323b46" />
-      ))}
-      {series.map((s, i) => (
-        <polyline
-          key={i}
-          fill="none"
-          stroke={["#62d7dc", "#bda1ff", "#e7b771"][i % 3]}
-          strokeWidth="2"
-          points={s
-            .map(
-              (v, j) =>
-                (j * 620) / (s.length - 1 || 1) +
-                10 +
-                "," +
-                (135 - (120 * (v - a)) / (b - a || 1)),
-            )
-            .join(" ")}
-        />
-      ))}
-    </svg>
-  );
-}
-export default function Research({ page }: { page: string }) {
-  const [level, L] = useState(0),
-    [enabled, E] = useState(import.meta.env.VITE_AIMED_DEMO_MODE === "true");
-  const [caseId, I] = useState(0);
-  const data = useQuery({
-    queryKey: ["benchmark", page, level, caseId],
-    enabled,
-    queryFn: async ({ signal }) => {
-      const get = <T,>(path: string) => request<T>(path, signal);
-      if (page === "discovery") {
-        const { id, candidates } = await get<Discovery>(
-          "/api/discovery/" + level,
-        );
-        return { id, candidates };
-      }
-      if (page === "comparison")
-        return {
-          validation: await get<Validation>("/api/validation/" + level),
-        };
-      if (page === "reliability") {
-        const [evidence, diagnostics] = await Promise.all([
-          get<Intervention>("/api/intervention/0"),
-          get<Diagnostics>("/api/diagnostics"),
-        ]);
-        return { evidence, diagnostics };
-      }
-      return { replay: await get<Run>("/api/passive/" + caseId) };
-    },
+import type { DiscoveryResult, ResearchEvidence } from "./contracts";
+import type { Entry } from "./Lab";
+export default function Research({ page, runs = [] }: { page: string; runs?: Entry[] }) {
+  const [benchmark, B] = useState("phase1");
+  const [noiseIndex, N] = useState(0);
+  const [method, M] = useState("pysindy");
+  const [revealed, V] = useState(false);
+  const [comparisonMode, C] = useState("intervention");
+  const [selectedRunId, S] = useState(runs[0]?.run.id || "");
+  const discovery = useQuery({
+    queryKey: ["saved-discovery", benchmark, noiseIndex, method],
+    enabled: page === "discovery",
+    queryFn: ({ signal }) => request<DiscoveryResult>(
+      `/api/v1/research/discovery/${benchmark}?noise_index=${noiseIndex}&method=${method}`,
+      signal,
+    ),
   });
-  const scenarios = useQuery({
-    queryKey: ["scenarios"],
-    enabled: enabled && page === "experiments",
-    queryFn: ({ signal }) => request<number[][]>("/api/scenarios", signal),
+  const evidence = useQuery({
+    queryKey: ["saved-research-evidence"],
+    enabled: page === "comparison" || page === "reliability",
+    queryFn: ({ signal }) => request<ResearchEvidence>("/api/v1/research/evidence", signal),
   });
-  const d = data.data;
+  const d = discovery.data;
+  const savedRun = runs.find((entry) => entry.run.id === selectedRunId) || runs[0];
   return (
     <section className="panel inset">
-      <small>COUPLINGLAB RESEARCH ARCHIVE</small>
-      <h3>Synthetic benchmark evidence</h3>
-      <p>
-        Inspect precomputed solver and discovery outputs from the connected
-        research API.
-      </p>
-      {!enabled ? (
-        <button className="primary" onClick={() => E(true)}>
-          Load synthetic benchmark
-        </button>
-      ) : (
+      {page === "discovery" && (
         <>
-          <span className="tag">SYNTHETIC DEMONSTRATION DATA</span>
-          {["comparison", "discovery"].includes(page) && (
-            <label>
-              Noise case
-              <select value={level} onChange={(e) => L(+e.target.value)}>
-                {[0, 1, 2].map((i) => (
-                  <option key={i}>{i}</option>
-                ))}
+          <small>SAVED EQUATION DISCOVERY · SYNTHETIC BENCHMARKS</small>
+          <h3>Recovered equation and planted reference</h3>
+          <p>Results are read from their original report files; benchmark sources are not mixed.</p>
+          <div className="formrow">
+            <label>Benchmark
+              <select value={benchmark} onChange={(event) => { B(event.target.value); V(false); }}>
+                <option value="phase1">Phase 1 · original benchmark</option>
+                <option value="phase2">Phase 2 · identifiability benchmark</option>
+                <option value="aimed">AIMED · newer pipeline</option>
               </select>
             </label>
-          )}
-          {page === "experiments" && scenarios.data && (
-            <label>
-              Passive condition
-              <select value={caseId} onChange={(e) => I(+e.target.value)}>
-                {scenarios.data.map((_, i) => (
-                  <option key={i}>{i}</option>
-                ))}
-              </select>
-            </label>
-          )}
-          {data.isLoading && <p>Loading benchmark…</p>}
-          {data.error && (
-            <p role="alert">
-              {data.error.message}{" "}
-              <button onClick={() => data.refetch()}>Retry</button>
-            </p>
-          )}
-          {d?.candidates?.map((c) => (
-            <article className="result" key={c.name}>
-              <small>{d.id} / RECOVERED LAW</small>
-              <h3>{c.name}</h3>
-              <div
-                className="math"
-                dangerouslySetInnerHTML={{
-                  __html: katex.renderToString(c.latex, {
-                    throwOnError: false,
-                  }),
-                }}
-              />
-              <p>Normalized RMSE · {c.error.toPrecision(4)}</p>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Term</th>
-                    <th>Relative coefficient error</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.entries(c.coefficientErrors).map(([term, v]) => (
-                    <tr key={term}>
-                      <td>{term}</td>
-                      <td>{v?.toPrecision(4) ?? "Unavailable"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p>Recovered terms · {c.recovered.join(", ") || "None"}</p>
-              <p>Missing terms · {c.missing.join(", ") || "None"}</p>
-            </article>
-          ))}
-          {d?.validation && (
-            <>
-              <h3>Held-out prediction error</h3>
-              <p>{d.validation.id} · normalized RMSE</p>
-              <table>
-                <tbody>
-                  {["Baseline", "Recovered"].map((v, i) => (
-                    <tr key={v}>
-                      <th>{v}</th>
-                      <td>{d.validation.errors[i].toPrecision(4)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <h3>Held-out response · condition {d.validation.ids[0]}</h3>
-              <Plot
-                series={[
-                  d.validation.baseline,
-                  d.validation.recovered,
-                  d.validation.truth,
-                ].map((s) => s[0].map((r) => r[0]))}
-              />
-              <p>
-                Cyan · baseline　 Violet · recovered　 Amber · synthetic
-                reference
-              </p>
-            </>
-          )}
-          {d?.evidence && (
-            <>
-              <h3>Profile likelihood intervals</h3>
-              <table>
-                <tbody>
-                  {d.evidence.profiles.map((p) => (
-                    <tr key={p.kind}>
-                      <th>{p.kind}</th>
-                      <td>{p.interval.join(" — ")}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p>
-                Interval narrowing · {(100 * d.evidence.narrowing).toFixed(2)}%
-              </p>
-              <h3>Physical constraint checks</h3>
-              {d.diagnostics.checks.map((c) => (
-                <p key={c.name}>
-                  {c.name} · {c.accepted_full ? "Accepted" : "Rejected"}
-                </p>
-              ))}
-              <p>
-                Structural rank, Fisher matrix and experimental validation are
-                unavailable.
-              </p>
-            </>
-          )}
-          {d?.replay && (
-            <>
-              <p>
-                {d.replay.dataset} · {d.replay.id}
-              </p>
-              <Field run={d.replay} />
-            </>
-          )}
-          {d && (
-            <button
-              onClick={() =>
-                download(page + "-synthetic-benchmark", {
-                  provenance: "CouplingLab synthetic benchmark",
-                  data: d,
-                })
-              }
-            >
-              Export evidence
-            </button>
-          )}
+            {benchmark !== "phase2" && <>
+              {benchmark === "phase1" && <label>Noise level
+                <select value={noiseIndex} onChange={(event) => { N(+event.target.value); V(false); }}>
+                  <option value={0}>0.1%</option><option value={1}>1%</option><option value={2}>5%</option>
+                </select>
+              </label>}
+              <label>Method
+                <select value={method} onChange={(event) => { M(event.target.value); V(false); }}>
+                  <option value="pysindy">PySINDy</option><option value="pysr">PySR</option>
+                </select>
+              </label>
+            </>}
+          </div>
+          {discovery.isLoading && <p>Loading saved equation result…</p>}
+          {discovery.error && <p role="alert">Saved result unavailable: {discovery.error.message}</p>}
+          {d && <>
+            <span className="tag">{d.benchmark}</span>
+            <p>Source file · <code>{d.source_file}</code></p>
+            {d.available ? <>
+              <p>Method · {d.method} · Noise level · {d.noise_level == null ? d.noise_level_note || "Not recorded in saved result" : `${(100 * d.noise_level).toPrecision(3)}%`}</p>
+              <button className="primary" onClick={() => V(!revealed)}>{revealed ? "Hide discovered equation" : "Reveal discovered equation"}</button>
+              {revealed && <div className="formrow">
+                <article className="result"><small>PLANTED REFERENCE · FROM SAVED REPORT</small><pre>{d.planted_equation}</pre></article>
+                <article className="result"><small>RECOVERED EQUATION · {d.method}</small><pre>{d.recovered_equation}</pre></article>
+              </div>}
+              {d.validation_metric != null && <p>{d.validation_metric_name} · {d.validation_metric.toPrecision(5)} (dimensionless)</p>}
+            </> : <p role="status">{d.unavailable_reason || "This result is not available in the saved source."}</p>}
+            <button onClick={() => download("discovery-" + benchmark, d)}>Export saved result</button>
+          </>}
         </>
       )}
+      {page === "comparison" && <>
+        <small>SAVED VALIDATION · SOURCE-LABELED SYNTHETIC RESULTS</small>
+        <h3>Held-out validation</h3>
+        {evidence.isLoading && <p>Loading saved validation metrics…</p>}
+        {evidence.error && <p role="alert">Validation results unavailable: {evidence.error.message}</p>}
+        {evidence.data && <>
+          <p>{evidence.data.sources.phase1.label} · <code>{evidence.data.sources.phase1.file}</code></p>
+          <table><thead><tr><th>Noise</th><th>Training conditions</th><th>Validation normalized RMSE</th></tr></thead><tbody>
+            {evidence.data.phase1_validation.map((item) => <tr key={item.noise_level}><td>{(100 * item.noise_level).toPrecision(3)}%</td><td>{item.train_count}</td><td>{item.normalized_rmse.toPrecision(5)} (dimensionless)</td></tr>)}
+          </tbody></table>
+          <p>{evidence.data.sources.aimed.label} · <code>{evidence.data.sources.aimed.file}</code></p>
+          <table><thead><tr><th>Saved evaluation</th><th>Unseen normalized RMSE</th></tr></thead><tbody>
+            {evidence.data.aimed_validation.map((item) => <tr key={item.label}><th>{item.label}</th><td>{item.normalized_rmse.toPrecision(5)} (dimensionless)</td></tr>)}
+          </tbody></table>
+          <p className="tag">SYNTHETIC ONLY · Level 3 real-device validation: {evidence.data.aimed_level3?.real_data_validated ? "available" : "not performed"}</p>
+          <p>{evidence.data.phase2_validation_unavailable_reason}</p>
+        </>}
+      </>}
+      {page === "reliability" && <>
+        <small>PHASE 2 · SAVED SYNTHETIC INTERVENTION EVIDENCE</small>
+        <h3>Passive vs controlled bending</h3>
+        {evidence.isLoading && <p>Loading intervention and diagnostic results…</p>}
+        {evidence.error && <p role="alert">Evidence unavailable: {evidence.error.message}</p>}
+        {evidence.data?.phase2 && <>
+          <p><code>{evidence.data.sources.phase2.file}</code></p>
+          <div className="actions">
+            <button className={comparisonMode === "passive" ? "primary" : "btn"} onClick={() => C("passive")}>Passive conditions</button>
+            <button className={comparisonMode === "intervention" ? "primary" : "btn"} onClick={() => C("intervention")}>Controlled bending</button>
+          </div>
+          <table><thead><tr><th>Model</th><th>η</th><th>Contact slope</th><th>BIC</th><th>Training NRMSE</th><th>Held-out NRMSE</th></tr></thead><tbody>
+            {evidence.data.phase2.confounding.filter((item) => item.design === comparisonMode).map((item) => <tr key={item.model}><th>{item.model}</th><td>{item.eta.toPrecision(4)}</td><td>{item.contact_slope.toPrecision(4)}</td><td>{item.bic.toPrecision(5)}</td><td>{item.train_nrmse.toPrecision(5)}</td><td>{item.heldout_nrmse.toPrecision(5)}</td></tr>)}
+          </tbody></table>
+          <p>η and contact slope are dimensionless coefficients. NRMSE values are dimensionless normalized errors; BIC is unitless. All results are synthetic.</p>
+          <h3>Identifiability diagnostics</h3>
+          <p>Passive structural rank {evidence.data.phase2.diagnostics.passive_rank} · independently excited rank {evidence.data.phase2.diagnostics.active_rank}</p>
+          <p>{evidence.data.phase2.diagnostics.scope}</p>
+          <h3>Saved profile intervals</h3>
+          <table><tbody>{evidence.data.phase2.profiles.map((profile) => <tr key={profile.observation + profile.parameter}><th>{profile.observation} · {profile.parameter}</th><td>{profile.interval.map((value) => value.toPrecision(5)).join(" — ")}</td><td>estimate {profile.estimate.toPrecision(5)} · noise {(100 * profile.noise_level).toPrecision(3)}%</td></tr>)}</tbody></table>
+          <h3>Physical constraint checks</h3>
+          {evidence.data.phase2.constraint_checks.map((check) => <p key={check.name}>{check.name} · {check.accepted_full ? "Accepted" : "Rejected"} · NRMSE {check.nrmse.toPrecision(5)}</p>)}
+          <h3>Regime-change diagnostics</h3>
+          <p>Null false-alarm rate {(100 * evidence.data.phase2.regime.null_false_alarm_rate).toPrecision(3)}% · {evidence.data.phase2.regime.null_test_sequences} null sequences · {evidence.data.phase2.regime.replicates} synthetic replicates</p>
+        </>}
+      </>}
+      {page === "experiments" && <>
+        <small>LOCAL RUN ARCHIVE · REPLAY</small>
+        <h3>Replay a saved solver run</h3>
+        {savedRun ? <>
+          <label>Saved run
+            <select value={savedRun.run.id} onChange={(event) => S(event.target.value)}>
+              {runs.map((entry) => <option key={entry.run.id} value={entry.run.id}>{entry.run.id} · {entry.date}</option>)}
+            </select>
+          </label>
+          <p>{savedRun.run.dataset} · {savedRun.run.mode} · {savedRun.run.id}</p>
+          <Field run={savedRun.run} />
+          <button onClick={() => download(savedRun.run.id, savedRun)}>Export replay</button>
+        </> : <p>No saved runs yet. <a href="#/lab">Run a synthetic simulation</a> to create one.</p>}
+      </>}
     </section>
   );
 }

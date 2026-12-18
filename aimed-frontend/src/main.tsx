@@ -80,7 +80,7 @@ const scenes = [
   ["device", "Inspect the MOSFET regions and material boundaries."],
   [
     "lab",
-    "Run a nondimensional physical experiment in the separate benchmark domain.",
+    "Run a synthetic AIMED solver benchmark using volts, kelvin and mechanical traction.",
   ],
   ["physics", "Review the missing physical coupling."],
   ["discovery", "Load a recorded symbolic discovery result."],
@@ -260,7 +260,7 @@ function App() {
                   "comparison",
                   "reliability",
                   "experiments",
-                ].includes(page) && <Research page={page} key={page} />}
+                ].includes(page) && <Research page={page} runs={runs} key={page} />}
                 {page === "materials" && (
                   <section className="panel inset">
                     <Beaker />

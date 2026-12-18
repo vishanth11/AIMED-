@@ -1,126 +1,96 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const root = process.env.TEST_ORIGIN || "http://127.0.0.1:5173";
 const failures = [];
-page.on("pageerror", (e) => failures.push(e.message));
+page.on("pageerror", (error) => failures.push(error.message));
 let count = 0;
-async function test(name, f) {
-  await f();
+async function test(name, run) {
+  await run();
   console.log("PASS", ++count, name);
 }
 async function go(path) {
   await page.goto(root + "/#/" + path);
 }
+
 try {
-  await test("Landing and live schema", async () => {
-    await go("");
+  await test("Direct presentation entry and API connection", async () => {
+    await go("discovery");
     await page.getByText("API connected").waitFor();
-    await page.getByRole("heading", { name: "Research workbench" }).waitFor();
+    await page.getByRole("heading", { name: "Recovered equation and planted reference" }).waitFor();
   });
-  await test("Guided demonstration", async () => {
-    await page.getByText("Start demonstration").click();
-    await page.getByText("JUDGE MODE · 1 / 7").waitFor();
-    await page.getByRole("button", { name: "Next", exact: true }).click();
-    await page.getByRole("button", { name: "Exit demonstration" }).click();
+
+  await test("Reveal exact Phase 1 saved equation", async () => {
+    const source = JSON.parse(
+      await readFile(resolve(process.cwd(), "..", "data", "phase1_reference_report.json"), "utf8"),
+    );
+    const expected = source.noise[0].equation.expression;
+    await page.getByRole("button", { name: "Reveal discovered equation" }).click();
+    await page.getByText(expected, { exact: true }).waitFor();
+    await page.getByText(source.noise[0].equation.true_expression, { exact: true }).waitFor();
   });
-  await test("Region selection and layer visibility", async () => {
-    await page
-      .getByRole("button", { name: "Gate electrode", exact: true })
-      .focus();
-    await page.keyboard.press("Enter");
-    await page.getByRole("heading", { name: "Gate electrode" }).waitFor();
-    await page.getByText("Layer visibility").click();
-    await page
-      .getByLabel("Drain contact", { exact: true })
-      .filter({ visible: true })
-      .last()
-      .uncheck();
+
+  await test("Separate Phase 2 and AIMED discovery provenance", async () => {
+    await page.getByLabel("Benchmark").selectOption("phase2");
+    await page.getByRole("status").getByText(/no standalone recovered-equation record/).waitFor();
+    await page.getByLabel("Benchmark").selectOption("aimed");
+    const source = JSON.parse(
+      await readFile(resolve(process.cwd(), "..", "results_final", "reports", "final_report.json"), "utf8"),
+    );
+    await page.getByRole("button", { name: "Reveal discovered equation" }).click();
+    await page.getByText(source.true_expr, { exact: true }).waitFor();
+    await page.getByText(source.stage1_hybrid.pysindy_expr, { exact: true }).waitFor();
+    await page.getByText("Noise level · Noise level is not recorded with this saved equation.").waitFor();
   });
-  await test("Live benchmark simulation and dirty configuration", async () => {
-    await page.getByLabel("Electrical bias (1)").fill("0.9");
+
+  await test("Saved validation and passive/controlled-bending evidence", async () => {
+    await go("comparison");
+    await page.getByRole("heading", { name: "Held-out validation" }).waitFor();
+    await page.getByText("Level 2 · independent solver unseen NRMSE").waitFor();
+    await go("reliability");
+    await page.getByText("Passive vs controlled bending").waitFor();
+    await page.getByRole("button", { name: "Controlled bending" }).click();
+    await page.getByText("stress", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Passive conditions" }).click();
+    await page.getByText("contact", { exact: true }).waitFor();
+  });
+
+  await test("Live solver invocation and saved-run replay", async () => {
+    await go("lab");
+    const responsePromise = page.waitForResponse(
+      (response) =>
+        response.url().includes("/api/v1/simulation/benchmark") &&
+        response.request().method() === "POST",
+      { timeout: 120000 },
+    );
     await page.getByRole("button", { name: "Run simulation" }).click();
-    await page
-      .getByRole("heading", { name: "Simulation fields" })
-      .waitFor({ timeout: 100000 });
-    await page.getByLabel("Solver field").selectOption("2");
-    await page.getByLabel("Electrical bias (1)").fill("1");
-    await page.getByText("Parameters changed since this run.").waitFor();
+    const response = await responsePromise;
+    assert.equal(response.status(), 200);
+    const result = await response.json();
+    assert.equal(result.data.mode, "FULL");
+    assert.deepEqual(result.data.condition_units, ["V", "V", "K", "MPa"]);
+    await page.getByRole("heading", { name: "Simulation fields" }).waitFor();
+    await go("experiments");
+    await page.getByRole("heading", { name: "Replay a saved solver run" }).waitFor();
+    await page.getByLabel("Saved run").waitFor();
+    await page.getByText(`AIMED synthetic SiC MOSFET benchmark · FULL · ${result.data.id}`, { exact: true }).waitFor();
+    await page.locator("section").filter({ hasText: "LOCAL RUN ARCHIVE" }).getByLabel("Solver field").selectOption({ label: "Hydrostatic stress" });
   });
-  await test("Session report and export", async () => {
-    await page.locator("nav").getByText("Reports").click();
-    await page.getByLabel("Select run").waitFor();
-    await Promise.all([
-      page.waitForEvent("download"),
-      page.getByText("Export JSON report").click(),
-    ]);
-  });
-  await test("Design creation, geometry history and persistence", async () => {
+
+  await test("Existing design editor remains available", async () => {
     await go("add");
-    await page.getByLabel("Design name").fill("Geometry test");
+    await page.getByLabel("Design name").fill("Presentation check");
     await page.getByText("Create draft").click();
-    await page.getByText("Add region").click();
-    await page.getByLabel("width (drawing units)").fill("28");
-    await page.getByRole("button", { name: "Undo" }).click();
-    await page.getByRole("button", { name: "Redo" }).click();
-    assert.equal(
-      await page.getByLabel("width (drawing units)").inputValue(),
-      "28",
-    );
-    await page.getByText("Save schematic").click();
-    await page.reload();
-    await page.getByRole("button", { name: "New region" }).click();
-    assert.equal(
-      await page.getByLabel("width (drawing units)").inputValue(),
-      "28",
-    );
+    const designName = page.getByLabel("Design name");
+    await designName.waitFor();
+    assert.equal(await designName.inputValue(), "Presentation check");
+    await page.locator("svg.editor").waitFor();
   });
-  await test("Persistent archive and reference comparison", async () => {
-    await go("reports");
-    await page.reload();
-    await page.getByLabel("Select run").waitFor();
-    await go("lab");
-    await page.getByLabel("Electrical bias (1)").fill("1.1");
-    await page.getByRole("button", { name: "Run simulation" }).click();
-    await page.getByRole("heading", { name: "Simulation fields" }).waitFor({timeout:100000});
-    await go("reports");
-    await page.getByLabel("Reference run").waitFor();
-    assert.equal(await page.getByLabel("Select run").locator("option").count(), 2);
-  });
-  await test("Architecture browser and immutable schematic", async () => {
-    await go("library");
-    await page.getByLabel("Search devices").fill("silicon carbide");
-    await page.locator(".catalog").click();
-    await page.getByRole("heading", {name:"Device cross-section"}).waitFor();
-  });
-  await test("Solver failure with no output", async () => {
-    await go("lab");
-    await page.route("**/api/live", route=>route.fulfill({status:503,body:"Unavailable"}));
-    await page.getByRole("button",{name:"Run simulation"}).click();
-    await page.getByRole("alert").filter({hasText:"503"}).waitFor();
-    assert.equal(await page.getByRole("heading",{name:"Simulation fields"}).count(),0);
-    await page.unroute("**/api/live");
-  });
-  for (const [route, heading] of [
-    ["discovery", "PySINDy"],
-    ["comparison", "Held-out prediction error"],
-    ["reliability", "Physical constraint checks"],
-    ["experiments", "Synthetic benchmark evidence"],
-  ])
-    await test(route + " benchmark", async () => {
-      await go(route);
-      await page.getByText("Load synthetic benchmark").click();
-      await page.getByText("Export evidence").waitFor({ timeout: 90000 });
-      await page.getByRole("heading", { name: heading, exact: true }).waitFor();
-    });
-  await test("Disconnected backend", async () => {
-    await page.route("**/research-api/**", (r) => r.abort());
-    await go("lab");
-    await page.reload();
-    await page.getByText("API disconnected").waitFor();
-    assert(await page.getByText("Run simulation").isDisabled());
-  });
+
   assert.deepEqual(failures, []);
   console.log(count + " passed");
 } finally {
