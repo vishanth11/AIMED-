@@ -1,0 +1,399 @@
+{
+  "schema_version": "1.0.0",
+  "design_id": "user-sic-planar-demo-001",
+  "name": "AIMED 4H-SiC Planar MOSFET Demo (Unparameterized)",
+  "description": "Editable starter instance created from the built-in SiC planar MOSFET template. Geometry and material properties must be supplied from a documented device source before numerical simulation.",
+  "design_level": "device",
+  "architecture_template_id": "sic_planar_mosfet",
+  "source_type": "builtin_template",
+  "material_platform": [
+    "sic_4h",
+    "sio2"
+  ],
+  "geometry": {
+    "dimension": "2D",
+    "unit_system": "micron_based",
+    "parameters": {
+      "cell_pitch_um": null,
+      "gate_length_um": null,
+      "oxide_thickness_nm": null,
+      "p_body_depth_um": null,
+      "drift_thickness_um": null,
+      "drift_doping_cm3": null
+    },
+    "regions": [
+      {
+        "region_id": "source",
+        "label": "Source contact",
+        "material_id": null,
+        "geometry": {},
+        "doping": null,
+        "properties": {}
+      },
+      {
+        "region_id": "n_source",
+        "label": "N+ source",
+        "material_id": null,
+        "geometry": {},
+        "doping": null,
+        "properties": {}
+      },
+      {
+        "region_id": "p_body",
+        "label": "P-body",
+        "material_id": null,
+        "geometry": {},
+        "doping": null,
+        "properties": {}
+      },
+      {
+        "region_id": "channel",
+        "label": "Inversion channel",
+        "material_id": null,
+        "geometry": {},
+        "doping": null,
+        "properties": {}
+      },
+      {
+        "region_id": "oxide",
+        "label": "Gate oxide",
+        "material_id": null,
+        "geometry": {},
+        "doping": null,
+        "properties": {}
+      },
+      {
+        "region_id": "gate",
+        "label": "Gate electrode",
+        "material_id": null,
+        "geometry": {},
+        "doping": null,
+        "properties": {}
+      },
+      {
+        "region_id": "n_drift",
+        "label": "N- drift region",
+        "material_id": null,
+        "geometry": {},
+        "doping": null,
+        "properties": {}
+      },
+      {
+        "region_id": "substrate",
+        "label": "N+ substrate",
+        "material_id": null,
+        "geometry": {},
+        "doping": null,
+        "properties": {}
+      },
+      {
+        "region_id": "drain",
+        "label": "Drain contact",
+        "material_id": null,
+        "geometry": {},
+        "doping": null,
+        "properties": {}
+      }
+    ]
+  },
+  "regions": [
+    {
+      "region_id": "source",
+      "label": "Source contact",
+      "role": "conductor",
+      "material_id": null,
+      "doping": null,
+      "metadata": {
+        "material_slot": "contact_material"
+      }
+    },
+    {
+      "region_id": "n_source",
+      "label": "N+ source",
+      "role": "semiconductor",
+      "material_id": null,
+      "doping": null,
+      "metadata": {
+        "material_slot": "sic_4h_n"
+      }
+    },
+    {
+      "region_id": "p_body",
+      "label": "P-body",
+      "role": "semiconductor",
+      "material_id": null,
+      "doping": null,
+      "metadata": {
+        "material_slot": "sic_4h_p"
+      }
+    },
+    {
+      "region_id": "channel",
+      "label": "Inversion channel",
+      "role": "semiconductor",
+      "material_id": null,
+      "doping": null,
+      "metadata": {
+        "material_slot": "sic_4h_channel"
+      }
+    },
+    {
+      "region_id": "oxide",
+      "label": "Gate oxide",
+      "role": "dielectric",
+      "material_id": null,
+      "doping": null,
+      "metadata": {
+        "material_slot": "gate_dielectric"
+      }
+    },
+    {
+      "region_id": "gate",
+      "label": "Gate electrode",
+      "role": "conductor",
+      "material_id": null,
+      "doping": null,
+      "metadata": {
+        "material_slot": "gate_material"
+      }
+    },
+    {
+      "region_id": "n_drift",
+      "label": "N- drift region",
+      "role": "semiconductor",
+      "material_id": null,
+      "doping": null,
+      "metadata": {
+        "material_slot": "sic_4h_n"
+      }
+    },
+    {
+      "region_id": "substrate",
+      "label": "N+ substrate",
+      "role": "semiconductor",
+      "material_id": null,
+      "doping": null,
+      "metadata": {
+        "material_slot": "sic_4h_n"
+      }
+    },
+    {
+      "region_id": "drain",
+      "label": "Drain contact",
+      "role": "conductor",
+      "material_id": null,
+      "doping": null,
+      "metadata": {
+        "material_slot": "contact_material"
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "terminal_id": "gate",
+      "label": "Gate",
+      "kind": "electrical",
+      "boundary_condition": null
+    },
+    {
+      "terminal_id": "source",
+      "label": "Source",
+      "kind": "electrical",
+      "boundary_condition": null
+    },
+    {
+      "terminal_id": "drain",
+      "label": "Drain",
+      "kind": "electrical",
+      "boundary_condition": null
+    },
+    {
+      "terminal_id": "body",
+      "label": "Body",
+      "kind": "electrical",
+      "boundary_condition": null
+    }
+  ],
+  "physics_selection": [
+    "poisson",
+    "electron_continuity",
+    "hole_continuity",
+    "field_dependent_mobility",
+    "interface_traps",
+    "impact_ionization_optional",
+    "heat_transfer",
+    "thermoelasticity_optional"
+  ],
+  "couplings": [
+    "joule_heating",
+    "temperature_dependent_mobility",
+    "thermal_expansion",
+    "stress_dependent_transport_if_evidence_supports"
+  ],
+  "mesh": {
+    "strategy": "unassigned",
+    "refinement_regions": [
+      "gate_oxide_interfaces",
+      "p_n_junctions",
+      "high_field_regions"
+    ],
+    "status": "not_generated"
+  },
+  "solver": {
+    "adapter": "none",
+    "status": "not_configured"
+  },
+  "pdk_reference": null,
+  "imported_assets": [],
+  "provenance": {
+    "created_by": "AIMED built-in template",
+    "created_at": "2026-12-18",
+    "source_references": [
+      "nsm_sic"
+    ],
+    "evidence_status": "user_defined_unverified",
+    "review_notes": [
+      "Template geometry is schematic, not to scale.",
+      "Fill dimensions, doping, material property models, contacts and boundary conditions from traceable sources.",
+      "This record is not approved for a quantitative prediction."
+    ]
+  },
+  "capabilities": {
+    "geometry_ready": false,
+    "physics_ready": false,
+    "solver_ready": false,
+    "experimentally_validated": false
+  },
+  "geometry_blueprint": {
+    "coordinate_space": {
+      "width": 1000,
+      "height": 700,
+      "unit": "normalized_coordinate",
+      "origin": "top_left"
+    },
+    "physical_scale_defined": false,
+    "shapes": [
+      {
+        "shape_id": "substrate-1",
+        "region_id": "substrate",
+        "kind": "rect",
+        "x": 40,
+        "y": 545,
+        "width": 920,
+        "height": 115,
+        "role": "substrate"
+      },
+      {
+        "shape_id": "n_drift-2",
+        "region_id": "n_drift",
+        "kind": "rect",
+        "x": 40,
+        "y": 345,
+        "width": 920,
+        "height": 200,
+        "role": "drift"
+      },
+      {
+        "shape_id": "p_body-3",
+        "region_id": "p_body",
+        "kind": "rect",
+        "x": 115,
+        "y": 255,
+        "width": 770,
+        "height": 90,
+        "role": "body"
+      },
+      {
+        "shape_id": "n_source-4",
+        "region_id": "n_source",
+        "kind": "rect",
+        "x": 125,
+        "y": 215,
+        "width": 190,
+        "height": 45,
+        "role": "source"
+      },
+      {
+        "shape_id": "n_source-5",
+        "region_id": "n_source",
+        "kind": "rect",
+        "x": 685,
+        "y": 215,
+        "width": 190,
+        "height": 45,
+        "role": "source"
+      },
+      {
+        "shape_id": "oxide-6",
+        "region_id": "oxide",
+        "kind": "rect",
+        "x": 300,
+        "y": 185,
+        "width": 400,
+        "height": 30,
+        "role": "dielectric"
+      },
+      {
+        "shape_id": "gate-7",
+        "region_id": "gate",
+        "kind": "rect",
+        "x": 350,
+        "y": 85,
+        "width": 300,
+        "height": 90,
+        "role": "gate"
+      },
+      {
+        "shape_id": "source-8",
+        "region_id": "source",
+        "kind": "rect",
+        "x": 80,
+        "y": 170,
+        "width": 245,
+        "height": 25,
+        "role": "contact"
+      },
+      {
+        "shape_id": "drain-9",
+        "region_id": "drain",
+        "kind": "rect",
+        "x": 440,
+        "y": 660,
+        "width": 120,
+        "height": 25,
+        "role": "contact"
+      }
+    ],
+    "terminal_anchors": [
+      {
+        "terminal_id": "gate",
+        "x": 120.0,
+        "y": 40,
+        "side": "top"
+      },
+      {
+        "terminal_id": "source",
+        "x": 373.3,
+        "y": 670,
+        "side": "bottom"
+      },
+      {
+        "terminal_id": "drain",
+        "x": 626.7,
+        "y": 40,
+        "side": "top"
+      },
+      {
+        "terminal_id": "body",
+        "x": 880.0,
+        "y": 670,
+        "side": "bottom"
+      }
+    ],
+    "editable": true,
+    "notes": [
+      "Schematic starter geometry only; coordinates are normalized and not fabrication dimensions.",
+      "Use this blueprint to render and edit the initial design in the frontend. Before simulation, replace or scale with sourced physical dimensions and validate topology, materials, doping, contacts and boundary conditions."
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "history": [
+    {
+      "iteration": 0,
+      "n_experiments": 3,
+      "n_sensors": 4,
+      "coeffs": {
+        "a1": -0.49239179863384414,
+        "a2": 0.359073782519079,
+        "a3": -0.40809827060242565
+      },
+      "expr": "-0.4083*sigma*theta + 0.3602*sigma - 0.4966*theta + 1.0004",
+      "pysr_expr": "0.324241531693223*sigma - 0.324241531693223*theta + 0.98855394",
+      "overall_identifiability": "Partially identifiable",
+      "term_status": {
+        "a1": "Partially identifiable",
+        "a2": "Identifiable",
+        "a3": "Non-identifiable"
+      },
+      "condition_number": 3521.6400777710955,
+      "cramer_rao_se": {
+        "a1": 0.11456895045604382,
+        "a2": 0.06222284044855811,
+        "a3": 0.31133439205302155
+      },
+      "max_rel_se": 0.7628907409811774,
+      "recommended_next": "Add displacement + stress-coupled sweep (12V, clamped+35MPa)",
+      "stop_reason": null
+    },
+    {
+      "iteration": 1,
+      "n_experiments": 4,
+      "n_sensors": 4,
+      "coeffs": {
+        "a1": -0.3338775718567651,
+        "a2": 0.44615439544720537,
+        "a3": -0.5382936057548448
+      },
+      "expr": "-0.5376*sigma*theta + 0.445*sigma - 0.33*theta + 0.9984",
+      "pysr_expr": "-0.20546107*sigma*theta + 0.41179526*sigma + 0.965139",
+      "overall_identifiability": "Non-identifiable",
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Partially identifiable"
+      },
+      "condition_number": 11224.454367776183,
+      "cramer_rao_se": {
+        "a1": 0.03596344918574692,
+        "a2": 0.032597691067656163,
+        "a3": 0.15242551840299742
+      },
+      "max_rel_se": 0.28316427461413435,
+      "recommended_next": "Change ambient T (8V, Tamb=370K, free)",
+      "stop_reason": null
+    },
+    {
+      "iteration": 2,
+      "n_experiments": 5,
+      "n_sensors": 4,
+      "coeffs": {
+        "a1": -0.5649379063682917,
+        "a2": 0.37184837039796614,
+        "a3": -0.25304112263928874
+      },
+      "expr": "-0.2547*sigma*theta + 0.3577*sigma - 0.5649*theta + 1.0046",
+      "pysr_expr": "0.32078135*sigma + 0.92216414",
+      "overall_identifiability": "Identifiable",
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Identifiable"
+      },
+      "condition_number": 929.7263606675954,
+      "cramer_rao_se": {
+        "a1": 0.013041307795146359,
+        "a2": 0.007976049141003907,
+        "a3": 0.04332618118901482
+      },
+      "max_rel_se": 0.17122189759953163,
+      "recommended_next": null,
+      "stop_reason": "converged_identifiable"
+    }
+  ]
+}

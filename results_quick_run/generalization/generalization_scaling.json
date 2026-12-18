@@ -1,0 +1,45 @@
+{
+  "generalization": {
+    "interpolation_val_nrmse": 0.0010331991876357221,
+    "high_regime_nrmse": 0.014335091954885292,
+    "extrapolation_high_v": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 0.23842370056944165,
+      "ai_discovered_nrmse": 0.003299259369403762
+    },
+    "extrapolation_high_t": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 0.7245101303008237,
+      "ai_discovered_nrmse": 0.04591036581040454
+    },
+    "extrapolation_combined": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 2.09792404368131,
+      "ai_discovered_nrmse": 0.08303754336298892
+    },
+    "geometry_bc_transfer": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 0.4299125211383208,
+      "ai_discovered_nrmse": 0.013096332958850874
+    },
+    "geometry_bc_transfer_nrmse": 0.013096332958850874,
+    "sensor_layout_transfer_nrmse": 0.014335091954885292,
+    "mesh_refinement_transfer": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 0.2914849172989167,
+      "ai_discovered_nrmse": 0.012665495925922287
+    },
+    "independent_solver_transfer_nrmse": 0.021171340455776382
+  },
+  "scaling": {
+    "coarse_coeffs": {
+      "a1": -0.484599197549214,
+      "a2": 0.3231654869571222,
+      "a3": -0.016372203130347363
+    },
+    "fine_grid_test_nrmse": 0.015614304928016553,
+    "float32_id_check": 0.5720679759979248,
+    "float64_id_check": 0.5720671464888497,
+    "float32_vs_float64_rel_diff": 1.4500204743187409e-06
+  }
+}

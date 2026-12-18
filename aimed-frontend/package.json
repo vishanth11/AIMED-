@@ -1,0 +1,33 @@
+{
+  "name": "aimed-frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/verify.mjs",
+    "build": "tsc && vite build",
+    "dev": "vite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.8",
+    "@types/katex": "^0.16.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

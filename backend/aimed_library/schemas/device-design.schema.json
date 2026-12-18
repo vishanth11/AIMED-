@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aimed.local/schemas/device-design.schema.json",
+  "title": "AIMED Device Design",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "design_id",
+    "name",
+    "design_level",
+    "source_type",
+    "geometry",
+    "regions",
+    "terminals",
+    "physics_selection",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "design_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "description": {
+      "type": "string"
+    },
+    "design_level": {
+      "enum": [
+        "device",
+        "memory_cell",
+        "chip",
+        "package"
+      ]
+    },
+    "architecture_template_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_type": {
+      "enum": [
+        "builtin_template",
+        "user_created",
+        "imported_layout",
+        "imported_cad",
+        "research_reconstruction",
+        "pdk_reference"
+      ]
+    },
+    "material_platform": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "unit_system",
+        "parameters",
+        "regions"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "1D",
+            "2D",
+            "3D",
+            "floorplan_2D",
+            "package_3D"
+          ]
+        },
+        "unit_system": {
+          "enum": [
+            "SI",
+            "micron_based"
+          ]
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "region_id",
+              "label",
+              "material_id",
+              "geometry"
+            ],
+            "properties": {
+              "region_id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "material_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "geometry": {
+                "type": "object"
+              },
+              "doping": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "properties": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "region_id",
+          "label",
+          "role"
+        ],
+        "properties": {
+          "region_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "material_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "doping": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "metadata": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "terminals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "terminal_id",
+          "label",
+          "kind"
+        ],
+        "properties": {
+          "terminal_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "electrical",
+              "thermal",
+              "mechanical",
+              "optical",
+              "magnetic",
+              "other"
+            ]
+          },
+          "boundary_condition": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "physics_selection": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "couplings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mesh": {
+      "type": "object"
+    },
+    "solver": {
+      "type": "object"
+    },
+    "pdk_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imported_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "unit_scale": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "layer_map": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "created_by",
+        "created_at",
+        "evidence_status"
+      ],
+      "properties": {
+        "created_by": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_status": {
+          "enum": [
+            "user_defined_unverified",
+            "literature_reconstructed_unverified",
+            "reviewed",
+            "numerically_verified",
+            "experimentally_validated"
+          ]
+        },
+        "review_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "geometry_ready": {
+          "type": "boolean"
+        },
+        "physics_ready": {
+          "type": "boolean"
+        },
+        "solver_ready": {
+          "type": "boolean"
+        },
+        "experimentally_validated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "geometry_blueprint": {
+      "type": "object",
+      "required": [
+        "coordinate_space",
+        "physical_scale_defined",
+        "shapes",
+        "terminal_anchors",
+        "editable"
+      ],
+      "properties": {
+        "coordinate_space": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "origin": {
+              "type": "string"
+            }
+          }
+        },
+        "physical_scale_defined": {
+          "type": "boolean"
+        },
+        "shapes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "shape_id",
+              "kind",
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "shape_id": {
+                "type": "string"
+              },
+              "region_id": {
+                "type": "string"
+              },
+              "block_id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "terminal_anchors": {
+          "type": "array"
+        },
+        "editable": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

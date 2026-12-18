@@ -1,0 +1,268 @@
+{
+  "truth": {
+    "positivity": true,
+    "monotonic_temperature": true,
+    "energy_balance_ok": true,
+    "current_continuity_ok": true,
+    "force_equilibrium_ok": true,
+    "dimensional_consistency_ok": true,
+    "limiting_behavior_ok": true,
+    "robin_energy_residual": 0.076776071878762,
+    "continuity_residual": 0.14351887180434666,
+    "force_equilibrium_residual": 0.08085659293505079,
+    "all_passed": true,
+    "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+    "taxonomy": {
+      "enforced_architecturally_in_training": [
+        "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+      ],
+      "soft_penalties_in_training": [
+        "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+        "robin_heat_flux (boundary residual)"
+      ],
+      "post_hoc_checks": [
+        "positivity",
+        "monotonic_temperature",
+        "energy_balance",
+        "current_continuity",
+        "force_equilibrium",
+        "dimensional_consistency",
+        "limiting_behavior"
+      ]
+    },
+    "admissible_full": true,
+    "admissible_ablate_positivity": true,
+    "admissible_ablate_monotonicity": true,
+    "admissible_ablate_dimensional": true,
+    "admissible_ablate_energy": true,
+    "admissible_ablate_continuity": true
+  },
+  "negative_mobility_decoy": {
+    "positivity": false,
+    "monotonic_temperature": true,
+    "energy_balance_ok": true,
+    "current_continuity_ok": true,
+    "force_equilibrium_ok": true,
+    "dimensional_consistency_ok": true,
+    "limiting_behavior_ok": true,
+    "robin_energy_residual": 0.059775105568018176,
+    "continuity_residual": 0.11233672817838135,
+    "force_equilibrium_residual": 0.07221805174031343,
+    "all_passed": false,
+    "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+    "taxonomy": {
+      "enforced_architecturally_in_training": [
+        "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+      ],
+      "soft_penalties_in_training": [
+        "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+        "robin_heat_flux (boundary residual)"
+      ],
+      "post_hoc_checks": [
+        "positivity",
+        "monotonic_temperature",
+        "energy_balance",
+        "current_continuity",
+        "force_equilibrium",
+        "dimensional_consistency",
+        "limiting_behavior"
+      ]
+    },
+    "admissible_full": false,
+    "admissible_ablate_positivity": true,
+    "admissible_ablate_monotonicity": false,
+    "admissible_ablate_dimensional": false,
+    "admissible_ablate_energy": false,
+    "admissible_ablate_continuity": false
+  },
+  "wrong_temp_dependence_decoy": {
+    "positivity": true,
+    "monotonic_temperature": false,
+    "energy_balance_ok": true,
+    "current_continuity_ok": true,
+    "force_equilibrium_ok": true,
+    "dimensional_consistency_ok": true,
+    "limiting_behavior_ok": true,
+    "robin_energy_residual": 0.08846270861369092,
+    "continuity_residual": 0.16720872740788065,
+    "force_equilibrium_residual": 0.08784312805108761,
+    "all_passed": false,
+    "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+    "taxonomy": {
+      "enforced_architecturally_in_training": [
+        "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+      ],
+      "soft_penalties_in_training": [
+        "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+        "robin_heat_flux (boundary residual)"
+      ],
+      "post_hoc_checks": [
+        "positivity",
+        "monotonic_temperature",
+        "energy_balance",
+        "current_continuity",
+        "force_equilibrium",
+        "dimensional_consistency",
+        "limiting_behavior"
+      ]
+    },
+    "admissible_full": false,
+    "admissible_ablate_positivity": false,
+    "admissible_ablate_monotonicity": true,
+    "admissible_ablate_dimensional": false,
+    "admissible_ablate_energy": false,
+    "admissible_ablate_continuity": false
+  },
+  "wrong_stress_interaction_decoy": {
+    "positivity": true,
+    "monotonic_temperature": false,
+    "energy_balance_ok": true,
+    "current_continuity_ok": true,
+    "force_equilibrium_ok": true,
+    "dimensional_consistency_ok": true,
+    "limiting_behavior_ok": false,
+    "robin_energy_residual": 0.10062128594803908,
+    "continuity_residual": 0.19597915141917419,
+    "force_equilibrium_residual": 0.09566414475398353,
+    "all_passed": false,
+    "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+    "taxonomy": {
+      "enforced_architecturally_in_training": [
+        "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+      ],
+      "soft_penalties_in_training": [
+        "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+        "robin_heat_flux (boundary residual)"
+      ],
+      "post_hoc_checks": [
+        "positivity",
+        "monotonic_temperature",
+        "energy_balance",
+        "current_continuity",
+        "force_equilibrium",
+        "dimensional_consistency",
+        "limiting_behavior"
+      ]
+    },
+    "admissible_full": false,
+    "admissible_ablate_positivity": false,
+    "admissible_ablate_monotonicity": false,
+    "admissible_ablate_dimensional": false,
+    "admissible_ablate_energy": false,
+    "admissible_ablate_continuity": false
+  },
+  "dimensionally_inconsistent_decoy": {
+    "positivity": true,
+    "monotonic_temperature": true,
+    "energy_balance_ok": true,
+    "current_continuity_ok": true,
+    "force_equilibrium_ok": true,
+    "dimensional_consistency_ok": false,
+    "limiting_behavior_ok": true,
+    "robin_energy_residual": 0.07646346176886161,
+    "continuity_residual": 0.1427262194656534,
+    "force_equilibrium_residual": 0.08058847991923439,
+    "all_passed": false,
+    "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+    "taxonomy": {
+      "enforced_architecturally_in_training": [
+        "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+      ],
+      "soft_penalties_in_training": [
+        "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+        "robin_heat_flux (boundary residual)"
+      ],
+      "post_hoc_checks": [
+        "positivity",
+        "monotonic_temperature",
+        "energy_balance",
+        "current_continuity",
+        "force_equilibrium",
+        "dimensional_consistency",
+        "limiting_behavior"
+      ]
+    },
+    "admissible_full": false,
+    "admissible_ablate_positivity": false,
+    "admissible_ablate_monotonicity": false,
+    "admissible_ablate_dimensional": true,
+    "admissible_ablate_energy": false,
+    "admissible_ablate_continuity": false
+  },
+  "energy_violation_decoy": {
+    "positivity": true,
+    "monotonic_temperature": true,
+    "energy_balance_ok": false,
+    "current_continuity_ok": true,
+    "force_equilibrium_ok": true,
+    "dimensional_consistency_ok": true,
+    "limiting_behavior_ok": true,
+    "robin_energy_residual": 0.42350237926271267,
+    "continuity_residual": 0.14351887180434666,
+    "force_equilibrium_residual": 0.08085659293505079,
+    "all_passed": false,
+    "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+    "taxonomy": {
+      "enforced_architecturally_in_training": [
+        "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+      ],
+      "soft_penalties_in_training": [
+        "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+        "robin_heat_flux (boundary residual)"
+      ],
+      "post_hoc_checks": [
+        "positivity",
+        "monotonic_temperature",
+        "energy_balance",
+        "current_continuity",
+        "force_equilibrium",
+        "dimensional_consistency",
+        "limiting_behavior"
+      ]
+    },
+    "admissible_full": false,
+    "admissible_ablate_positivity": false,
+    "admissible_ablate_monotonicity": false,
+    "admissible_ablate_dimensional": false,
+    "admissible_ablate_energy": true,
+    "admissible_ablate_continuity": false
+  },
+  "continuity_violation_decoy": {
+    "positivity": true,
+    "monotonic_temperature": true,
+    "energy_balance_ok": true,
+    "current_continuity_ok": false,
+    "force_equilibrium_ok": true,
+    "dimensional_consistency_ok": true,
+    "limiting_behavior_ok": true,
+    "robin_energy_residual": 0.076776071878762,
+    "continuity_residual": 0.7435188718043466,
+    "force_equilibrium_residual": 0.08085659293505079,
+    "all_passed": false,
+    "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+    "taxonomy": {
+      "enforced_architecturally_in_training": [
+        "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+      ],
+      "soft_penalties_in_training": [
+        "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+        "robin_heat_flux (boundary residual)"
+      ],
+      "post_hoc_checks": [
+        "positivity",
+        "monotonic_temperature",
+        "energy_balance",
+        "current_continuity",
+        "force_equilibrium",
+        "dimensional_consistency",
+        "limiting_behavior"
+      ]
+    },
+    "admissible_full": false,
+    "admissible_ablate_positivity": false,
+    "admissible_ablate_monotonicity": false,
+    "admissible_ablate_dimensional": false,
+    "admissible_ablate_energy": false,
+    "admissible_ablate_continuity": true
+  }
+}

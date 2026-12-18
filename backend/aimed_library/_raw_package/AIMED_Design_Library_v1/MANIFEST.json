@@ -1,0 +1,186 @@
+{
+  "library_id": "AIMED-DEVICE-DESIGN-LIBRARY",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 6987,
+      "sha256": "831fcd64aeac0176719861a67bc54ce2c09cb8bdca5b5c4ab794ee3eaf09cb6b"
+    },
+    {
+      "path": "assets/svg/bjt.svg",
+      "size_bytes": 1165,
+      "sha256": "9ff900c7658d7241b361e065c5bd7107ef25d86f376750dab9b920e47685b264"
+    },
+    {
+      "path": "assets/svg/dram_1t1c.svg",
+      "size_bytes": 1203,
+      "sha256": "926548925e1a713a8fa82db65209de4b81c39e6a8b84d4e04e55bb8fbe8fa366"
+    },
+    {
+      "path": "assets/svg/feram_mfm.svg",
+      "size_bytes": 1199,
+      "sha256": "e7bb99c25c411e7ee56b507baf608715f158d053cebe7660a53a642394220bf1"
+    },
+    {
+      "path": "assets/svg/finfet.svg",
+      "size_bytes": 1177,
+      "sha256": "4a4ed98450e62832d6891f69854951fa2ac4f5e678fa7b05c7b715edf6939f12"
+    },
+    {
+      "path": "assets/svg/gaa_nanosheet.svg",
+      "size_bytes": 1195,
+      "sha256": "b60910c61ea50c43af7a2c06208f2fa92fbadc4c553435ebdf4183819712c1f2"
+    },
+    {
+      "path": "assets/svg/gan_hemt.svg",
+      "size_bytes": 1686,
+      "sha256": "29a7cd7edcadef2ad0e515244f5841dd0a4a1ebdc753f4c7629c41c15a548742"
+    },
+    {
+      "path": "assets/svg/generic-chip-block.svg",
+      "size_bytes": 848,
+      "sha256": "92c911a8268966ddab73b6beca40f6d677d10ae49f63609cb60740a4e9bf0cc5"
+    },
+    {
+      "path": "assets/svg/generic-device.svg",
+      "size_bytes": 734,
+      "sha256": "1e43789f2fa08943439707a68e50eba47cc91f85a164707435f3bc2ceaea6a13"
+    },
+    {
+      "path": "assets/svg/igbt.svg",
+      "size_bytes": 1426,
+      "sha256": "6eec157ce198b190bc07b58632ead9219c18b5f2e3a304b0dd35dca084d4b432"
+    },
+    {
+      "path": "assets/svg/pin_diode.svg",
+      "size_bytes": 1170,
+      "sha256": "1bd65fe0be53d8429be10dd92319fe846a2dcde420cec3e546881402f1a9d8eb"
+    },
+    {
+      "path": "assets/svg/planar_mosfet.svg",
+      "size_bytes": 1429,
+      "sha256": "83b470a4cb0b1a08313280ea79dfa0143e31564b409a73734e7ae0c2c199b869"
+    },
+    {
+      "path": "assets/svg/pn_diode.svg",
+      "size_bytes": 1175,
+      "sha256": "20061f6c8ccf2b08b0624c403f01741a53ea4e3c41006cc4407f6f26c539029c"
+    },
+    {
+      "path": "assets/svg/reram_cell.svg",
+      "size_bytes": 1454,
+      "sha256": "5f7a9fb2d2e3f9bd7da1541add77e19c5ab2a40d2afc8a3c32e1ba99cab6a69a"
+    },
+    {
+      "path": "assets/svg/schottky_diode.svg",
+      "size_bytes": 1192,
+      "sha256": "2823e105c2376b240b846311c6f2ce375dbf6c8706471b26be33a7d2c6b1188f"
+    },
+    {
+      "path": "assets/svg/sic_planar_mosfet.svg",
+      "size_bytes": 1670,
+      "sha256": "d6ebffc148bc08a6c87272ad3da74c03d10323a8809e0825a8983e5cd115cfe0"
+    },
+    {
+      "path": "assets/svg/sic_vertical_mosfet.svg",
+      "size_bytes": 1452,
+      "sha256": "2d85a4ade3077e6db15dd6f244630599cf55248caf515026df1c133503d148d7"
+    },
+    {
+      "path": "assets/svg/soi_mosfet.svg",
+      "size_bytes": 1429,
+      "sha256": "6d299898b6c92aecd94a0faaa00b7990e92c40635d6a8db882e0e678bc78c9e3"
+    },
+    {
+      "path": "assets/svg/sram_6t.svg",
+      "size_bytes": 1213,
+      "sha256": "d68be4ea0fe0bcf5ad025f3f65881223c3e178a62fa029303c5ac066de65c07e"
+    },
+    {
+      "path": "assets/svg/stt_mram_mtj.svg",
+      "size_bytes": 1695,
+      "sha256": "41fc4f0ea0888f0bc9ff38fd6ae08cd835842c0284a7d58a8fda6ceb70b1627c"
+    },
+    {
+      "path": "assets/svg/trench_mosfet.svg",
+      "size_bytes": 1421,
+      "sha256": "5601239c812f47c7282a35608fa9e5646506c5583b6117e16f7e92832db1a7d6"
+    },
+    {
+      "path": "catalog/device_catalog.json",
+      "size_bytes": 277118,
+      "sha256": "5217b4cb21e5baeab0fbc4f4b188cabcc9d992513fbcc9305266ace7abca30a4"
+    },
+    {
+      "path": "catalog/device_catalog_summary.csv",
+      "size_bytes": 14203,
+      "sha256": "e31c189035b2bd712a96656cbe8bf89450afb9543f8fb19ec03e38ef51fb97e2"
+    },
+    {
+      "path": "catalog/material_catalog.json",
+      "size_bytes": 5718,
+      "sha256": "35b86b1d6986fd7801b7292a0f3934f3de68360ac554820ad5f0bca82b650c09"
+    },
+    {
+      "path": "catalog/pdk_catalog.json",
+      "size_bytes": 3074,
+      "sha256": "2f302a308f0ffe964bdf2885104f9c91d3330e5e9dc964b5251c4bf21219943e"
+    },
+    {
+      "path": "catalog/physics_catalog.json",
+      "size_bytes": 5403,
+      "sha256": "9753017b0a4caede1eb1ba69cdce8dd981112a32d0d87ad11819b2725a87dd27"
+    },
+    {
+      "path": "catalog/source_register.json",
+      "size_bytes": 5359,
+      "sha256": "4f69905d996904be66a9ca9a5d3d2c02d0df928d8e908dd8584880ee92f0dfea"
+    },
+    {
+      "path": "examples/aimed_sic_mosfet_unparameterized.json",
+      "size_bytes": 9306,
+      "sha256": "efab407367272ef41a52ff5797f5eabbb1699eda345b86b94242a4152a092c2d"
+    },
+    {
+      "path": "examples/blank_custom_design.json",
+      "size_bytes": 1363,
+      "sha256": "258987f920f7cb134198b3b2819810f5ce5a98d09bfd294db5fee7819b88e1e1"
+    },
+    {
+      "path": "frontend/ADD_DESIGN_UI_SPEC.md",
+      "size_bytes": 2768,
+      "sha256": "5555a77accaa5c493c3da4ec15dc512da57c82187b539349a2f2f7f739760fab"
+    },
+    {
+      "path": "frontend/INTEGRATION_CONTRACT.md",
+      "size_bytes": 4176,
+      "sha256": "b7fcf70245f629f5b086746805cd6097de3cfe47f7dfd744a30c926c30099876"
+    },
+    {
+      "path": "frontend/aimed-library.types.ts",
+      "size_bytes": 2456,
+      "sha256": "cb090e4a047e687e62c0500ca9147182c2a452058585844b75ae2c586b555887"
+    },
+    {
+      "path": "python/library.py",
+      "size_bytes": 3486,
+      "sha256": "b04860091203b0fa6337806d25c82a5f0dd3f72e2ccf6a6650282654e6f5a79d"
+    },
+    {
+      "path": "python/validate_catalog.py",
+      "size_bytes": 951,
+      "sha256": "0afad980f2207a9ce5c049c0e1282dd7e73987140d06fbb46a36826db3a74514"
+    },
+    {
+      "path": "schemas/device-design.schema.json",
+      "size_bytes": 8319,
+      "sha256": "eb33a140beca171bab080382be0aec3298bda2bd2dc93b99806c2058c4f44d7d"
+    },
+    {
+      "path": "schemas/material-property.schema.json",
+      "size_bytes": 1948,
+      "sha256": "cb077770715ddee6df2f9f1c2fbc7acd1dff486c900ef67be9e3c028f049f67c"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "design_id": "custom-design-REPLACE-ME",
+  "name": "My Custom Semiconductor Design",
+  "description": "User-created design.",
+  "design_level": "device",
+  "architecture_template_id": null,
+  "source_type": "user_created",
+  "material_platform": [],
+  "geometry": {
+    "dimension": "2D",
+    "unit_system": "SI",
+    "parameters": {},
+    "regions": []
+  },
+  "regions": [],
+  "terminals": [],
+  "physics_selection": [],
+  "couplings": [],
+  "mesh": {
+    "strategy": "not_configured"
+  },
+  "solver": {
+    "adapter": "none",
+    "status": "not_configured"
+  },
+  "pdk_reference": null,
+  "imported_assets": [],
+  "provenance": {
+    "created_by": "user",
+    "created_at": "YYYY-MM-DD",
+    "source_references": [],
+    "evidence_status": "user_defined_unverified",
+    "review_notes": []
+  },
+  "capabilities": {
+    "geometry_ready": false,
+    "physics_ready": false,
+    "solver_ready": false,
+    "experimentally_validated": false
+  },
+  "geometry_blueprint": {
+    "coordinate_space": {
+      "width": 1000,
+      "height": 700,
+      "unit": "normalized_coordinate",
+      "origin": "top_left"
+    },
+    "physical_scale_defined": false,
+    "shapes": [],
+    "terminal_anchors": [],
+    "editable": true,
+    "notes": [
+      "Add shapes in the frontend; normalized coordinates are for editor preview only."
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "pdks": [
+    {
+      "id": "sky130",
+      "name": "SkyWater SKY130",
+      "node_label": "130 nm",
+      "kind": "open_source_PDK",
+      "target": "IC layout, SPICE/circuit models and digital/analog design flows",
+      "assets_available": [
+        "process_technology_files",
+        "device_models",
+        "standard_cells",
+        "IO_cells",
+        "layout_views",
+        "design_rules",
+        "verification_support"
+      ],
+      "status": "experimental_preview_per_official_docs",
+      "license": "Apache-2.0 repository license; verify per-file notices and third-party components",
+      "integration": "external_reference_only_not_bundled",
+      "source_ids": [
+        "sky130_docs",
+        "sky130_repo"
+      ],
+      "frontend_label": "SKY130 (open PDK; preview caveat)"
+    },
+    {
+      "id": "gf180mcu",
+      "name": "GlobalFoundries GF180MCU",
+      "node_label": "180 nm",
+      "kind": "open_source_PDK",
+      "target": "MCU, mixed-signal and analog IC design flow",
+      "assets_available": [
+        "process_technology_files",
+        "device_models",
+        "layout_views",
+        "design_rules",
+        "verification_support",
+        "SRAM_macro_references"
+      ],
+      "status": "experimental_preview_per_repository",
+      "license": "Apache-2.0 stated by repository; AS-IS caveat; verify file-level notices",
+      "integration": "external_reference_only_not_bundled",
+      "source_ids": [
+        "gf180_repo"
+      ],
+      "frontend_label": "GF180MCU (open PDK; preview caveat)"
+    },
+    {
+      "id": "ihp_sg13g2",
+      "name": "IHP SG13G2 SiGe BiCMOS",
+      "node_label": "130 nm CMOS / SiGe BiCMOS",
+      "kind": "open_source_PDK",
+      "target": "Analog, digital, mixed-signal and RF IC design",
+      "assets_available": [
+        "device_models",
+        "standard_cells",
+        "IO_cells",
+        "SRAM_macros",
+        "GDS_layout_views",
+        "LEF_TECH_LEF",
+        "SPICE",
+        "Liberty",
+        "Verilog",
+        "DRC_LVS_support"
+      ],
+      "status": "early_access_per_ihp",
+      "license": "Review repository license and licenses of bundled third-party components before redistribution",
+      "integration": "external_reference_only_not_bundled",
+      "source_ids": [
+        "ihp_openpdk",
+        "ihp_github"
+      ],
+      "frontend_label": "IHP SG13G2 (early access)"
+    },
+    {
+      "id": "ihp_sg13cmos5l",
+      "name": "IHP SG13CMOS5L",
+      "node_label": "130 nm CMOS reduced metal stack",
+      "kind": "open_source_PDK",
+      "target": "Education and CMOS-focused IC design prototyping",
+      "assets_available": [
+        "subset_of_device_primitives",
+        "reduced_metal_stack",
+        "design_enablement_assets"
+      ],
+      "status": "preview_per_ihp",
+      "license": "Review repository license and bundled component licenses",
+      "integration": "external_reference_only_not_bundled",
+      "source_ids": [
+        "ihp_openpdk",
+        "ihp_github"
+      ],
+      "frontend_label": "IHP SG13CMOS5L (preview)"
+    }
+  ]
+}

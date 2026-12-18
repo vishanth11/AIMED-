@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIMED Material Property Record",
+  "type": "object",
+  "required": [
+    "material_id",
+    "property_id",
+    "value",
+    "unit",
+    "conditions",
+    "source"
+  ],
+  "properties": {
+    "material_id": {
+      "type": "string"
+    },
+    "property_id": {
+      "type": "string"
+    },
+    "value": {
+      "type": [
+        "number",
+        "array",
+        "object"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "conditions": {
+      "type": "object",
+      "description": "Temperature, doping, crystal orientation, composition, phase, pressure and measurement conditions."
+    },
+    "model": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "temperature_K": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "doping_cm3": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "electric_field_V_per_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "reference_id",
+        "locator"
+      ],
+      "properties": {
+        "reference_id": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_type": {
+          "type": "string"
+        }
+      }
+    },
+    "review_status": {
+      "enum": [
+        "unverified",
+        "reviewed",
+        "approved_for_simulation",
+        "deprecated"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

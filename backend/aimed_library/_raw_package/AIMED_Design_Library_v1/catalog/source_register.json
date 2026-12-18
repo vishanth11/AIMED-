@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "sources": [
+    {
+      "id": "devsim_intro",
+      "title": "DEVSIM introduction and capabilities",
+      "url": "https://devsim.org/introduction.html",
+      "publisher": "DEVSIM",
+      "relevance": "Finite-volume semiconductor PDE simulator; user-defined PDEs; DC, AC, transient; 1D/2D/3D and example links.",
+      "access": "public documentation",
+      "license_note": "DEVSIM software is Apache-2.0; individual external example files may have separate terms."
+    },
+    {
+      "id": "devsim_examples",
+      "title": "DEVSIM Manual: Examples",
+      "url": "https://devsim.net/examples.html",
+      "publisher": "DEVSIM documentation",
+      "relevance": "Documents capacitor, diode, mobility and other examples; diode examples include 1D/2D/3D structures and Gmsh."
+    },
+    {
+      "id": "devsim_3dmos",
+      "title": "DEVSIM 3D MOSFET example",
+      "url": "https://github.com/devsim/devsim_3dmos",
+      "publisher": "DEVSIM community example",
+      "relevance": "Reference implementation for a 3D MOSFET numerical example; evaluate code and license before importing."
+    },
+    {
+      "id": "nsm_sic",
+      "title": "NSM Archive: Silicon Carbide",
+      "url": "https://matprop.ru/SiC",
+      "publisher": "New Semiconductor Materials Archive",
+      "relevance": "Reference index for SiC band structure, carrier concentration, transport, mobility, high-field effects, thermal and mechanical properties, defects and references.",
+      "caveat": "Use original references and verify conditions/units before adopting values."
+    },
+    {
+      "id": "ihp_openpdk",
+      "title": "IHP Open Source Design Enablement",
+      "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement",
+      "publisher": "IHP Microelectronics",
+      "relevance": "SG13G2 and SG13CMOS5L PDK overview; device models, design rules, layout assets, standard cells and tools.",
+      "caveat": "IHP labels SG13G2 early access and SG13CMOS5L preview in the current source; not a production-readiness guarantee."
+    },
+    {
+      "id": "ihp_github",
+      "title": "IHP Open Source PDK repository",
+      "url": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+      "publisher": "IHP Microelectronics",
+      "relevance": "Open PDK repository and linked documentation for SG13G2/SG13CMOS5L."
+    },
+    {
+      "id": "sky130_docs",
+      "title": "SkyWater SKY130 PDK documentation",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/",
+      "publisher": "SkyWater / Google",
+      "relevance": "Open PDK process documentation, libraries and device details.",
+      "caveat": "The documentation labels the current release experimental preview/alpha; do not treat as production sign-off."
+    },
+    {
+      "id": "sky130_repo",
+      "title": "SkyWater SKY130 PDK repository",
+      "url": "https://github.com/google/skywater-pdk",
+      "publisher": "Google / SkyWater",
+      "relevance": "Open-source PDK repository; Apache-2.0 stated in the repository; check exact file-level notices."
+    },
+    {
+      "id": "gf180_repo",
+      "title": "GF180MCU Open Source PDK repository",
+      "url": "https://github.com/google/gf180mcu-pdk",
+      "publisher": "Google / GlobalFoundries",
+      "relevance": "180 nm 3.3V/6V MCU process PDK source, device libraries and technology files.",
+      "caveat": "The repository labels the release experimental preview/alpha and includes an AS-IS disclaimer; Apache-2.0 license stated."
+    },
+    {
+      "id": "openroad_docs",
+      "title": "OpenROAD documentation",
+      "url": "https://openroad.readthedocs.io/en/latest/",
+      "publisher": "The OpenROAD Project",
+      "relevance": "RTL-to-GDS physical implementation capabilities and supported public PDK platform notes."
+    },
+    {
+      "id": "openlane_repo",
+      "title": "OpenLane repository",
+      "url": "https://github.com/The-OpenROAD-Project/OpenLane",
+      "publisher": "The OpenROAD Project",
+      "relevance": "RTL-to-GDS flow reference; repository recommends its successor LibreLane for new projects."
+    },
+    {
+      "id": "gmsh_docs",
+      "title": "Gmsh reference manual",
+      "url": "https://gmsh.info/doc/texinfo/gmsh.html",
+      "publisher": "Gmsh project",
+      "relevance": "CAD geometry import via OpenCASCADE (including STEP/IGES), mesh generation in 1D/2D/3D and solver integration."
+    },
+    {
+      "id": "klayout_docs",
+      "title": "KLayout format and layout documentation",
+      "url": "https://www.klayout.org/downloads/master/doc-qt5/manual/loading.html",
+      "publisher": "KLayout",
+      "relevance": "KLayout supports loading common layout formats including OASIS, GDS2, DXF, CIF and LEF/DEF."
+    },
+    {
+      "id": "materials_project",
+      "title": "Materials Project documentation",
+      "url": "https://docs.materialsproject.org/",
+      "publisher": "Materials Project",
+      "relevance": "Computational materials data and API; useful as a supplementary source, not a substitute for measured device transport parameters."
+    },
+    {
+      "id": "sesame_docs",
+      "title": "Sesame semiconductor simulator documentation",
+      "url": "https://sesame.readthedocs.io/",
+      "publisher": "Sesame project",
+      "relevance": "Specialized semiconductor drift-diffusion simulation reference."
+    }
+  ]
+}

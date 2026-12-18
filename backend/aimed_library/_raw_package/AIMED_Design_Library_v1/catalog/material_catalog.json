@@ -1,0 +1,218 @@
+{
+  "version": "1.0.0",
+  "materials": [
+    {
+      "id": "silicon",
+      "name": "Silicon",
+      "family": "elemental_semiconductor",
+      "polytypes_or_forms": [
+        "single_crystal",
+        "polycrystalline"
+      ],
+      "property_groups_required": [
+        "band_structure",
+        "carrier_statistics",
+        "electron_hole_mobility",
+        "permittivity",
+        "thermal_conductivity",
+        "heat_capacity",
+        "density",
+        "elastic_constants",
+        "thermal_expansion",
+        "recombination_parameters"
+      ],
+      "source_ids": [
+        "materials_project",
+        "sky130_docs",
+        "gf180_repo"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled"
+    },
+    {
+      "id": "sic_4h",
+      "name": "4H-Silicon Carbide",
+      "family": "wide_bandgap_semiconductor",
+      "polytypes_or_forms": [
+        "4H-SiC"
+      ],
+      "property_groups_required": [
+        "band_structure",
+        "anisotropic_carrier_mobility",
+        "high_field_transport",
+        "impact_ionization",
+        "recombination",
+        "permittivity",
+        "thermal_conductivity_vs_temperature",
+        "heat_capacity",
+        "elastic_constants",
+        "thermal_expansion",
+        "defect_and_interface_traps"
+      ],
+      "source_ids": [
+        "nsm_sic"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled",
+      "notes": [
+        "Track crystal orientation and polytype for anisotropic properties.",
+        "Store original measurement/computation source and validity range for every property."
+      ]
+    },
+    {
+      "id": "gan",
+      "name": "Gallium Nitride",
+      "family": "III-V_wide_bandgap_semiconductor",
+      "property_groups_required": [
+        "band_structure",
+        "polarization_parameters",
+        "electron_hole_mobility",
+        "high_field_transport",
+        "permittivity",
+        "thermal_properties",
+        "elastic_constants",
+        "recombination",
+        "defect_traps"
+      ],
+      "source_ids": [
+        "materials_project"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled"
+    },
+    {
+      "id": "algan",
+      "name": "Aluminium Gallium Nitride",
+      "family": "III-V_alloy",
+      "property_groups_required": [
+        "composition_dependent_bandgap",
+        "polarization_parameters",
+        "permittivity",
+        "mobility",
+        "elastic_constants",
+        "thermal_properties"
+      ],
+      "source_ids": [
+        "materials_project"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled",
+      "notes": [
+        "Require alloy composition profile; do not treat AlGaN as one fixed parameter set."
+      ]
+    },
+    {
+      "id": "gaas",
+      "name": "Gallium Arsenide",
+      "family": "III-V_semiconductor",
+      "property_groups_required": [
+        "band_structure",
+        "mobility",
+        "high_field_transport",
+        "permittivity",
+        "thermal_properties",
+        "elastic_constants",
+        "recombination"
+      ],
+      "source_ids": [
+        "materials_project"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled"
+    },
+    {
+      "id": "inp",
+      "name": "Indium Phosphide",
+      "family": "III-V_semiconductor",
+      "property_groups_required": [
+        "band_structure",
+        "mobility",
+        "permittivity",
+        "thermal_properties",
+        "elastic_constants",
+        "recombination"
+      ],
+      "source_ids": [
+        "materials_project"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled"
+    },
+    {
+      "id": "sige",
+      "name": "Silicon-Germanium",
+      "family": "IV_alloy",
+      "property_groups_required": [
+        "composition_dependent_band_structure",
+        "mobility",
+        "permittivity",
+        "thermal_properties",
+        "elastic_constants",
+        "strain_effects"
+      ],
+      "source_ids": [
+        "materials_project",
+        "ihp_openpdk"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled"
+    },
+    {
+      "id": "sio2",
+      "name": "Silicon Dioxide",
+      "family": "dielectric",
+      "property_groups_required": [
+        "permittivity",
+        "thermal_conductivity",
+        "heat_capacity",
+        "density",
+        "elastic_constants",
+        "thermal_expansion",
+        "breakdown_and_trap_parameters"
+      ],
+      "source_ids": [
+        "sky130_docs",
+        "gf180_repo"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled"
+    },
+    {
+      "id": "mgo",
+      "name": "Magnesium Oxide",
+      "family": "dielectric_barrier",
+      "property_groups_required": [
+        "permittivity",
+        "barrier_parameters",
+        "thermal_properties",
+        "elastic_constants"
+      ],
+      "source_ids": [
+        "materials_project"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled"
+    },
+    {
+      "id": "al2o3",
+      "name": "Aluminium Oxide",
+      "family": "dielectric",
+      "property_groups_required": [
+        "permittivity",
+        "thermal_properties",
+        "elastic_constants",
+        "interface_traps"
+      ],
+      "source_ids": [
+        "materials_project"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled"
+    },
+    {
+      "id": "hfo2",
+      "name": "Hafnium Oxide",
+      "family": "high_k_dielectric",
+      "property_groups_required": [
+        "permittivity",
+        "thermal_properties",
+        "elastic_constants",
+        "defect_and_trap_parameters"
+      ],
+      "source_ids": [
+        "materials_project"
+      ],
+      "status": "reference_record_only_no_numeric_values_bundled"
+    }
+  ]
+}

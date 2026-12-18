@@ -1,0 +1,188 @@
+{
+  "version": "1.0.0",
+  "modules": [
+    {
+      "id": "poisson",
+      "name": "Electrostatics / Poisson equation",
+      "field_variables": [
+        "potential",
+        "charge_density"
+      ],
+      "equation_class": "elliptic_PDE",
+      "typical_devices": [
+        "MOSCAP",
+        "MOSFET",
+        "diode",
+        "HEMT",
+        "TFET"
+      ],
+      "requires": "Permittivity model, charge statistics, doping, contact conditions and consistent units.",
+      "discovery_use": "Potentially discover constitutive corrections, not replace conservation laws without justification."
+    },
+    {
+      "id": "carrier_continuity",
+      "name": "Electron/hole continuity",
+      "field_variables": [
+        "electron_density",
+        "hole_density"
+      ],
+      "equation_class": "conservation_PDE",
+      "typical_devices": [
+        "MOSFET",
+        "diode",
+        "BJT",
+        "IGBT"
+      ],
+      "requires": "Generation/recombination models, carrier flux definitions and contact boundary conditions."
+    },
+    {
+      "id": "drift_diffusion",
+      "name": "Drift-diffusion transport",
+      "field_variables": [
+        "electron_current",
+        "hole_current",
+        "electric_field"
+      ],
+      "equation_class": "constitutive_flux_law",
+      "typical_devices": [
+        "MOSFET",
+        "diode",
+        "BJT",
+        "IGBT",
+        "HEMT"
+      ],
+      "requires": "Mobility, diffusivity, statistics and field/temperature validity range."
+    },
+    {
+      "id": "heat_transfer",
+      "name": "Transient heat conduction",
+      "field_variables": [
+        "temperature",
+        "heat_flux"
+      ],
+      "equation_class": "parabolic_PDE",
+      "typical_devices": [
+        "power_devices",
+        "IC_blocks",
+        "packages"
+      ],
+      "requires": "Density, heat capacity, thermal conductivity and thermal boundary conditions."
+    },
+    {
+      "id": "joule_heating",
+      "name": "Joule heating source",
+      "field_variables": [
+        "current_density",
+        "electric_field",
+        "heat_source"
+      ],
+      "equation_class": "coupling_source_term",
+      "typical_devices": [
+        "conducting_devices",
+        "interconnects"
+      ],
+      "requires": "Consistent current and field definitions; local energy conservation."
+    },
+    {
+      "id": "thermoelasticity",
+      "name": "Linear thermoelasticity",
+      "field_variables": [
+        "displacement",
+        "strain",
+        "stress",
+        "temperature"
+      ],
+      "equation_class": "mechanical_equilibrium_and_constitutive_law",
+      "typical_devices": [
+        "power_devices",
+        "packages",
+        "3DIC"
+      ],
+      "requires": "Elastic tensor, thermal expansion, reference temperature, geometry and plane-stress/plane-strain/3D assumption."
+    },
+    {
+      "id": "interface_traps",
+      "name": "Interface trap / defect states",
+      "field_variables": [
+        "trap_occupancy",
+        "interface_charge"
+      ],
+      "equation_class": "interface_or_kinetic_model",
+      "typical_devices": [
+        "MOSFET",
+        "HEMT",
+        "memory"
+      ],
+      "requires": "Trap energies/densities, capture/emission rates and interface-specific evidence."
+    },
+    {
+      "id": "polarization",
+      "name": "Spontaneous / piezoelectric polarization",
+      "field_variables": [
+        "polarization_charge",
+        "electric_field"
+      ],
+      "equation_class": "constitutive_interface_source",
+      "typical_devices": [
+        "GaN HEMT",
+        "ferroelectric devices"
+      ],
+      "requires": "Crystal orientation, composition, strain and polarization parameter references."
+    },
+    {
+      "id": "quantum_correction",
+      "name": "Quantum correction / confinement",
+      "field_variables": [
+        "carrier_density",
+        "quantum_potential"
+      ],
+      "equation_class": "quantum_corrected_continuum_model",
+      "typical_devices": [
+        "FinFET",
+        "GAAFET",
+        "nanowire_FET"
+      ],
+      "requires": "Appropriate quantum model and size/material regime; classical drift-diffusion alone may be insufficient."
+    },
+    {
+      "id": "magnetization_dynamics",
+      "name": "Magnetization dynamics / spin torque",
+      "field_variables": [
+        "magnetization",
+        "spin_current"
+      ],
+      "equation_class": "vector_dynamical_system_or_PDE",
+      "typical_devices": [
+        "STT-MRAM"
+      ],
+      "requires": "Magnetic parameters, geometry, spin polarization and thermal-noise assumptions."
+    },
+    {
+      "id": "ionic_defect_kinetics",
+      "name": "Ionic / defect transport and switching",
+      "field_variables": [
+        "ion_concentration",
+        "vacancy_state",
+        "conductance"
+      ],
+      "equation_class": "coupled_transport_and_kinetics",
+      "typical_devices": [
+        "ReRAM"
+      ],
+      "requires": "Defect chemistry, reaction kinetics, field/temperature dependencies and calibration data."
+    },
+    {
+      "id": "ferroelectric_dynamics",
+      "name": "Ferroelectric polarization dynamics",
+      "field_variables": [
+        "polarization",
+        "electric_field"
+      ],
+      "equation_class": "nonlinear_constitutive_or_phase_field",
+      "typical_devices": [
+        "FeRAM"
+      ],
+      "requires": "Ferroelectric coefficients, domain assumptions, temperature dependence and calibration."
+    }
+  ]
+}
