@@ -1,0 +1,27 @@
+test_complex_step_gradient (test_phase1.Phase1Tests.test_complex_step_gradient) ... ok
+test_elastic_equilibrium (test_phase1.Phase1Tests.test_elastic_equilibrium) ... ok
+test_energy_balance_variable_coefficient (test_phase1.Phase1Tests.test_energy_balance_variable_coefficient) ... ok
+test_full_vs_baseline_and_all_laws (test_phase1.Phase1Tests.test_full_vs_baseline_and_all_laws) ... ok
+test_heat_step_residual (test_phase1.Phase1Tests.test_heat_step_residual) ... ok
+test_manufactured_and_refinement (test_phase1.Phase1Tests.test_manufactured_and_refinement) ... ok
+test_sparse_exact_affine (test_phase1.Phase1Tests.test_sparse_exact_affine) ... ok
+test_split_and_noise (test_phase1.Phase1Tests.test_split_and_noise) ... ok
+test_torch_equivalence_if_installed (test_phase1.Phase1Tests.test_torch_equivalence_if_installed) ... ok
+test_bayesian_matrix (test_phase2.Phase2Tests.test_bayesian_matrix) ... ok
+test_carrier_mobility_symmetry (test_phase2.Phase2Tests.test_carrier_mobility_symmetry) ... ok
+test_change_detector (test_phase2.Phase2Tests.test_change_detector) ... ok
+test_constraint_decoys (test_phase2.Phase2Tests.test_constraint_decoys) ... ok
+test_contact_robin_energy_and_entropy (test_phase2.Phase2Tests.test_contact_robin_energy_and_entropy) ... ok
+test_fim_sensor_psd (test_phase2.Phase2Tests.test_fim_sensor_psd) ... ok
+test_intervention_separates_contact_and_stress (test_phase2.Phase2Tests.test_intervention_separates_contact_and_stress) ... ok
+test_masked_fit (test_phase2.Phase2Tests.test_masked_fit) ... ok
+test_oed_greedy (test_phase2.Phase2Tests.test_oed_greedy) ... ok
+test_phase1_reduction (test_phase2.Phase2Tests.test_phase1_reduction) ... ok
+test_protocol_ingest (test_phase2.Phase2Tests.test_protocol_ingest) ... ok
+test_sensitivity (test_phase2.Phase2Tests.test_sensitivity) ... ok
+test_structural_exact_symmetry (test_phase2.Phase2Tests.test_structural_exact_symmetry) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 5.442s
+
+OK

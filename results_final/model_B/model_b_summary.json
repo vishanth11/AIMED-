@@ -1,0 +1,29 @@
+{
+  "model_type": "BASELINE",
+  "expr": "1 - 0.45*theta",
+  "active_edges": [
+    "E_to_T",
+    "T_to_E",
+    "T_to_M"
+  ],
+  "omitted_terms": [
+    "sigma",
+    "theta*sigma"
+  ],
+  "metadata": {
+    "seed": 42,
+    "nx": 9,
+    "ny": 9,
+    "steps": 3,
+    "dtype": "torch.float64",
+    "profile": "standard"
+  },
+  "diagnostics": {
+    "continuity_residual": 0.3836212370790765,
+    "energy_balance_residual": 0.0630131854016943,
+    "force_equilibrium_residual": 0.0285408672474602,
+    "picard_residual": 0.00021429121646261644,
+    "converged": true
+  },
+  "final_id_nd": 0.6615887635838463
+}

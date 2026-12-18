@@ -1,0 +1,12 @@
+START phase1_comparison
+PASS execution phase1_comparison
+START hidden
+PASS execution hidden
+START constraints
+PASS execution constraints
+START bayes
+PASS execution bayes
+START ensemble
+PASS execution ensemble
+START oed
+PASS execution oed

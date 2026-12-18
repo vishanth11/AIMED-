@@ -1,0 +1,513 @@
+{
+  "case": "stress_mobility",
+  "split_sizes": [
+    22,
+    6,
+    8
+  ],
+  "noise": [
+    {
+      "noise": 0.001,
+      "train_count": 22,
+      "training": {
+        "nfev": 7,
+        "success": true,
+        "cost": 1.4205307243324328e-06,
+        "backend": "scipy least_squares",
+        "validation_normalized_rmse": 0.0009547463752341408
+      },
+      "network_parameters": [
+        -1.0220856090613039e-05,
+        -0.45145665217513165,
+        0.3496741430540923,
+        -1.7381603383942686e-05,
+        -1.0150722354444334e-05,
+        -8.889244798241472e-05,
+        0.0006579635421836516
+      ],
+      "extraction": {
+        "engine": "PySINDy.STLSQ",
+        "raw_stlsq": "0.3493930804*sigma - 0.4501672811*theta + 0.9999820427",
+        "selected_expression": "0.3493930804*sigma - 0.4501672811*theta + 0.9999820427",
+        "surrogate_rmse": 2.0722908338566143e-05
+      },
+      "equation": {
+        "true_expression": "0.35*sigma - 0.45*theta + 1",
+        "expression": "0.3493930804*sigma - 0.4501672811*theta + 0.9999820427",
+        "curve_relative_rmse": 7.612130025970311e-05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_support": true,
+        "recovered_support": [
+          "1",
+          "sigma",
+          "theta"
+        ],
+        "coefficient_relative_errors": {
+          "1": 1.795729999998219e-05,
+          "sigma": 0.0017340559999999363,
+          "theta": 0.00037173577777771527
+        }
+      },
+      "network_prediction": {
+        "normalized_rmse": 8.512853393696324e-05,
+        "current_nrmse": 9.854663910342837e-05,
+        "temperature_nrmse": 8.598291461680396e-05,
+        "displacement_nrmse": 6.478824923515417e-05
+      },
+      "symbolic_prediction": {
+        "normalized_rmse": 4.77049724342108e-05,
+        "current_nrmse": 3.3712640515376284e-05,
+        "temperature_nrmse": 5.290173315593685e-05,
+        "displacement_nrmse": 3.6382286288331195e-05
+      },
+      "baseline_prediction": {
+        "normalized_rmse": 0.14781253928999422,
+        "current_nrmse": 0.21173412538022207,
+        "temperature_nrmse": 0.13407915559986902,
+        "displacement_nrmse": 0.11979591358687232
+      },
+      "network_curve_relative_rmse": 0.0001125277066705645,
+      "pysr": {
+        "expression": "0.3493931*sigma - 0.45016727*theta + 0.99998206",
+        "surrogate_rmse": 2.07229162444763e-05,
+        "equation": {
+          "true_expression": "0.35*sigma - 0.45*theta + 1",
+          "expression": "0.3493931*sigma - 0.45016727*theta + 0.99998206",
+          "curve_relative_rmse": 7.611086426471035e-05,
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact_support": true,
+          "recovered_support": [
+            "1",
+            "sigma",
+            "theta"
+          ],
+          "coefficient_relative_errors": {
+            "1": 1.7939999999994072e-05,
+            "sigma": 0.0017339999999999025,
+            "theta": 0.00037171111111110474
+          }
+        },
+        "prediction": {
+          "normalized_rmse": 4.768596105603153e-05,
+          "current_nrmse": 3.3687651436227015e-05,
+          "temperature_nrmse": 5.2882879812542705e-05,
+          "displacement_nrmse": 3.6365526569321975e-05
+        }
+      },
+      "wrong_equation": {
+        "equation": {
+          "true_expression": "0.35*sigma - 0.45*theta + 1",
+          "expression": "0.5207689831*theta**2 - 0.6761069245*theta + 0.9989101942",
+          "curve_relative_rmse": 0.03727289781941172,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "exact_support": false,
+          "recovered_support": [
+            "1",
+            "theta",
+            "theta**2"
+          ],
+          "coefficient_relative_errors": {
+            "1": 0.0010898057999999544,
+            "sigma": 1.0,
+            "theta": 0.5024598322222221
+          }
+        },
+        "train_prediction": {
+          "normalized_rmse": 0.00809962428717546,
+          "current_nrmse": 0.011686938054983984,
+          "temperature_nrmse": 0.007583912432300856,
+          "displacement_nrmse": 0.005193847257684119
+        },
+        "test_prediction": {
+          "normalized_rmse": 0.016108178395083786,
+          "current_nrmse": 0.022605830267787064,
+          "temperature_nrmse": 0.015418688648431631,
+          "displacement_nrmse": 0.009740280622341887
+        }
+      }
+    },
+    {
+      "noise": 0.01,
+      "train_count": 22,
+      "training": {
+        "nfev": 7,
+        "success": true,
+        "cost": 0.00014205318637551447,
+        "backend": "scipy least_squares",
+        "validation_normalized_rmse": 0.009547469582500575
+      },
+      "network_parameters": [
+        -0.00010206374889429262,
+        -0.46453583952298244,
+        0.34673320074438185,
+        -0.00017357930335278727,
+        -0.00010133419191202653,
+        -0.0008942919094006058,
+        0.006573530200626014
+      ],
+      "extraction": {
+        "engine": "PySINDy.STLSQ",
+        "raw_stlsq": "((theta + 1)*(0.3445422795*sigma + 0.04886369503*theta**3 - 0.0916871298*theta**2 - 0.3652492001*theta + 0.9163601416) + 0.0835436173)/(theta + 1)",
+        "selected_expression": "0.3439354246*sigma - 0.4516698114*theta + 0.9998202519",
+        "surrogate_rmse": 0.00020713860303574763
+      },
+      "equation": {
+        "true_expression": "0.35*sigma - 0.45*theta + 1",
+        "expression": "0.3439354246*sigma - 0.4516698114*theta + 0.9998202519",
+        "curve_relative_rmse": 0.0007605114290584438,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_support": true,
+        "recovered_support": [
+          "1",
+          "sigma",
+          "theta"
+        ],
+        "coefficient_relative_errors": {
+          "1": 0.00017974809999998786,
+          "sigma": 0.01732735828571427,
+          "theta": 0.0037106919999999968
+        }
+      },
+      "network_prediction": {
+        "normalized_rmse": 0.0008495126177406191,
+        "current_nrmse": 0.000982847947546267,
+        "temperature_nrmse": 0.0008581849495178889,
+        "displacement_nrmse": 0.0006466176674752397
+      },
+      "symbolic_prediction": {
+        "normalized_rmse": 0.00047647270190710874,
+        "current_nrmse": 0.00033661147495965196,
+        "temperature_nrmse": 0.000528394592346643,
+        "displacement_nrmse": 0.00036338237163730224
+      },
+      "baseline_prediction": {
+        "normalized_rmse": 0.14781253928999422,
+        "current_nrmse": 0.21173412538022207,
+        "temperature_nrmse": 0.13407915559986902,
+        "displacement_nrmse": 0.11979591358687232
+      },
+      "network_curve_relative_rmse": 0.0011240830338572578
+    },
+    {
+      "noise": 0.05,
+      "train_count": 22,
+      "training": {
+        "nfev": 7,
+        "success": true,
+        "cost": 0.0035513421875835527,
+        "backend": "scipy least_squares",
+        "validation_normalized_rmse": 0.047737472784418984
+      },
+      "network_parameters": [
+        -0.0005070730118626163,
+        -0.5220010071244885,
+        0.3334802319550485,
+        -0.0008626763747120903,
+        -0.0005028569651722274,
+        -0.004590506985062985,
+        0.03273284723916447
+      ],
+      "extraction": {
+        "engine": "PySINDy.STLSQ",
+        "raw_stlsq": "((theta + 1)*(0.0297601849*sigma*theta + 0.3175052524*sigma + 0.2043807539*theta**3 - 0.458818252*theta**2 + 0.5531885222) + 0.4463073438)/(theta + 1)",
+        "selected_expression": "((theta + 1)*(0.0297601849*sigma*theta + 0.3175052524*sigma + 0.2043807539*theta**3 - 0.458818252*theta**2 + 0.5531885222) + 0.4463073438)/(theta + 1)",
+        "surrogate_rmse": 3.979153287164951e-05
+      },
+      "equation": {
+        "true_expression": "0.35*sigma - 0.45*theta + 1",
+        "expression": "((theta + 1)*(0.0297601849*sigma*theta + 0.3175052524*sigma + 0.2043807539*theta**3 - 0.458818252*theta**2 + 0.5531885222) + 0.4463073438)/(theta + 1)",
+        "curve_relative_rmse": 0.00556610306923602,
+        "precision": 0.3333333333333333,
+        "recall": 0.6666666666666666,
+        "exact_support": false,
+        "recovered_support": [
+          "1",
+          "1/(theta + 1)",
+          "sigma",
+          "sigma*theta",
+          "theta**2",
+          "theta**3"
+        ],
+        "coefficient_relative_errors": {
+          "1": 0.44681147779999997,
+          "sigma": 0.09284213599999996,
+          "theta": 1.0
+        }
+      },
+      "network_prediction": {
+        "normalized_rmse": 0.004208754089500072,
+        "current_nrmse": 0.004856838042348422,
+        "temperature_nrmse": 0.004254948216254812,
+        "displacement_nrmse": 0.0032053787379432343
+      },
+      "symbolic_prediction": {
+        "normalized_rmse": 0.004191224227749885,
+        "current_nrmse": 0.004836192454797387,
+        "temperature_nrmse": 0.004236454268246548,
+        "displacement_nrmse": 0.00319675251404436
+      },
+      "baseline_prediction": {
+        "normalized_rmse": 0.14781253928999422,
+        "current_nrmse": 0.21173412538022207,
+        "temperature_nrmse": 0.13407915559986902,
+        "displacement_nrmse": 0.11979591358687232
+      },
+      "network_curve_relative_rmse": 0.005594291958185022
+    }
+  ],
+  "efficiency": [
+    {
+      "noise": 0.001,
+      "train_count": 6,
+      "training": {
+        "nfev": 6,
+        "success": true,
+        "cost": 1.4149838450928996e-06,
+        "backend": "scipy least_squares",
+        "validation_normalized_rmse": 0.000976673031423924
+      },
+      "network_parameters": [
+        -7.88052590972518e-05,
+        -0.4444115503048173,
+        0.3549952892457373,
+        -4.9951075918342586e-05,
+        -6.820871665578426e-05,
+        -0.0013838192998280462,
+        0.0003733005342971095
+      ],
+      "extraction": {
+        "engine": "PySINDy.STLSQ",
+        "raw_stlsq": "0.3566893107*sigma - 0.4473101553*theta + 0.9998511677",
+        "selected_expression": "0.3566893107*sigma - 0.4473101553*theta + 0.9998511677",
+        "surrogate_rmse": 6.144810342507361e-05
+      },
+      "equation": {
+        "true_expression": "0.35*sigma - 0.45*theta + 1",
+        "expression": "0.3566893107*sigma - 0.4473101553*theta + 0.9998511677",
+        "curve_relative_rmse": 0.0008390959694016274,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_support": true,
+        "recovered_support": [
+          "1",
+          "sigma",
+          "theta"
+        ],
+        "coefficient_relative_errors": {
+          "1": 0.00014883229999995695,
+          "sigma": 0.019112316285714304,
+          "theta": 0.005977432666666665
+        }
+      },
+      "network_prediction": {
+        "normalized_rmse": 0.0004260587978387109,
+        "current_nrmse": 0.0002498088937977879,
+        "temperature_nrmse": 0.0004841051098983641,
+        "displacement_nrmse": 0.0002988663282394023
+      },
+      "symbolic_prediction": {
+        "normalized_rmse": 0.0004329029088606076,
+        "current_nrmse": 0.0002639462380183696,
+        "temperature_nrmse": 0.0004894246526233701,
+        "displacement_nrmse": 0.00031083113108853344
+      },
+      "baseline_prediction": {
+        "normalized_rmse": 0.14781253928999422,
+        "current_nrmse": 0.21173412538022207,
+        "temperature_nrmse": 0.13407915559986902,
+        "displacement_nrmse": 0.11979591358687232
+      },
+      "network_curve_relative_rmse": 0.0008643794904394316
+    },
+    {
+      "noise": 0.001,
+      "train_count": 12,
+      "training": {
+        "nfev": 7,
+        "success": true,
+        "cost": 1.3696181851472728e-06,
+        "backend": "scipy least_squares",
+        "validation_normalized_rmse": 0.0009519434405363079
+      },
+      "network_parameters": [
+        5.891812919777934e-05,
+        -0.44958982056579966,
+        0.34521086389163363,
+        -6.647272478845238e-06,
+        -7.09798127542382e-06,
+        -0.00045963357192578075,
+        0.00018607392360229827
+      ],
+      "extraction": {
+        "engine": "PySINDy.STLSQ",
+        "raw_stlsq": "0.3457598421*sigma - 0.4503827906*theta + 1.000038385",
+        "selected_expression": "0.3457598421*sigma - 0.4503827906*theta + 1.000038385",
+        "surrogate_rmse": 2.1205837045426283e-05
+      },
+      "equation": {
+        "true_expression": "0.35*sigma - 0.45*theta + 1",
+        "expression": "0.3457598421*sigma - 0.4503827906*theta + 1.000038385",
+        "curve_relative_rmse": 0.0005120737356876554,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_support": true,
+        "recovered_support": [
+          "1",
+          "sigma",
+          "theta"
+        ],
+        "coefficient_relative_errors": {
+          "1": 3.8385000000085157e-05,
+          "sigma": 0.012114736857142816,
+          "theta": 0.000850645777777813
+        }
+      },
+      "network_prediction": {
+        "normalized_rmse": 0.00013678522831422243,
+        "current_nrmse": 0.00027235437027981125,
+        "temperature_nrmse": 9.284243096385568e-05,
+        "displacement_nrmse": 6.004515925716215e-05
+      },
+      "symbolic_prediction": {
+        "normalized_rmse": 0.00014402354544395138,
+        "current_nrmse": 0.00028996013271462544,
+        "temperature_nrmse": 9.453706125544327e-05,
+        "displacement_nrmse": 6.80498896863957e-05
+      },
+      "baseline_prediction": {
+        "normalized_rmse": 0.14781253928999422,
+        "current_nrmse": 0.21173412538022207,
+        "temperature_nrmse": 0.13407915559986902,
+        "displacement_nrmse": 0.11979591358687232
+      },
+      "network_curve_relative_rmse": 0.0004980794631439918
+    },
+    {
+      "noise": 0.001,
+      "train_count": 22,
+      "training": {
+        "nfev": 7,
+        "success": true,
+        "cost": 1.4205307243324328e-06,
+        "backend": "scipy least_squares",
+        "validation_normalized_rmse": 0.0009547463752341408
+      },
+      "network_parameters": [
+        -1.0220856090613039e-05,
+        -0.45145665217513165,
+        0.3496741430540923,
+        -1.7381603383942686e-05,
+        -1.0150722354444334e-05,
+        -8.889244798241472e-05,
+        0.0006579635421836516
+      ],
+      "extraction": {
+        "engine": "PySINDy.STLSQ",
+        "raw_stlsq": "0.3493930804*sigma - 0.4501672811*theta + 0.9999820427",
+        "selected_expression": "0.3493930804*sigma - 0.4501672811*theta + 0.9999820427",
+        "surrogate_rmse": 2.0722908338566143e-05
+      },
+      "equation": {
+        "true_expression": "0.35*sigma - 0.45*theta + 1",
+        "expression": "0.3493930804*sigma - 0.4501672811*theta + 0.9999820427",
+        "curve_relative_rmse": 7.612130025970311e-05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_support": true,
+        "recovered_support": [
+          "1",
+          "sigma",
+          "theta"
+        ],
+        "coefficient_relative_errors": {
+          "1": 1.795729999998219e-05,
+          "sigma": 0.0017340559999999363,
+          "theta": 0.00037173577777771527
+        }
+      },
+      "network_prediction": {
+        "normalized_rmse": 8.512853393696324e-05,
+        "current_nrmse": 9.854663910342837e-05,
+        "temperature_nrmse": 8.598291461680396e-05,
+        "displacement_nrmse": 6.478824923515417e-05
+      },
+      "symbolic_prediction": {
+        "normalized_rmse": 4.77049724342108e-05,
+        "current_nrmse": 3.3712640515376284e-05,
+        "temperature_nrmse": 5.290173315593685e-05,
+        "displacement_nrmse": 3.6382286288331195e-05
+      },
+      "baseline_prediction": {
+        "normalized_rmse": 0.14781253928999422,
+        "current_nrmse": 0.21173412538022207,
+        "temperature_nrmse": 0.13407915559986902,
+        "displacement_nrmse": 0.11979591358687232
+      },
+      "network_curve_relative_rmse": 0.0001125277066705645,
+      "pysr": {
+        "expression": "0.3493931*sigma - 0.45016727*theta + 0.99998206",
+        "surrogate_rmse": 2.07229162444763e-05,
+        "equation": {
+          "true_expression": "0.35*sigma - 0.45*theta + 1",
+          "expression": "0.3493931*sigma - 0.45016727*theta + 0.99998206",
+          "curve_relative_rmse": 7.611086426471035e-05,
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact_support": true,
+          "recovered_support": [
+            "1",
+            "sigma",
+            "theta"
+          ],
+          "coefficient_relative_errors": {
+            "1": 1.7939999999994072e-05,
+            "sigma": 0.0017339999999999025,
+            "theta": 0.00037171111111110474
+          }
+        },
+        "prediction": {
+          "normalized_rmse": 4.768596105603153e-05,
+          "current_nrmse": 3.3687651436227015e-05,
+          "temperature_nrmse": 5.2882879812542705e-05,
+          "displacement_nrmse": 3.6365526569321975e-05
+        }
+      },
+      "wrong_equation": {
+        "equation": {
+          "true_expression": "0.35*sigma - 0.45*theta + 1",
+          "expression": "0.5207689831*theta**2 - 0.6761069245*theta + 0.9989101942",
+          "curve_relative_rmse": 0.03727289781941172,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "exact_support": false,
+          "recovered_support": [
+            "1",
+            "theta",
+            "theta**2"
+          ],
+          "coefficient_relative_errors": {
+            "1": 0.0010898057999999544,
+            "sigma": 1.0,
+            "theta": 0.5024598322222221
+          }
+        },
+        "train_prediction": {
+          "normalized_rmse": 0.00809962428717546,
+          "current_nrmse": 0.011686938054983984,
+          "temperature_nrmse": 0.007583912432300856,
+          "displacement_nrmse": 0.005193847257684119
+        },
+        "test_prediction": {
+          "normalized_rmse": 0.016108178395083786,
+          "current_nrmse": 0.022605830267787064,
+          "temperature_nrmse": 0.015418688648431631,
+          "displacement_nrmse": 0.009740280622341887
+        }
+      }
+    }
+  ]
+}

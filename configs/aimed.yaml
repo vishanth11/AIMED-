@@ -1,0 +1,93 @@
+seed: 42
+dtype: float64
+
+device:
+  name: "4H-SiC Vertical Power MOSFET (Reduced 2D Unit Cell)"
+  lx_um: 20.0
+  ly_um: 20.0
+  channel_width_frac: 0.45
+  channel_depth_frac: 0.15
+  drift_dop_cm3: 1.0e16
+  T0_K: 300.0
+  V0_V: 10.0
+  sigma0_MPa: 100.0
+
+material_sic:
+  # Literature-derived 4H-SiC reference values (at 300 K)
+  mu0_cm2_Vs: 950.0
+  gamma_T: 1.8
+  E_sat_V_cm: 2.0e5
+  k0_W_mK: 370.0
+  rho_kg_m3: 3210.0
+  cp_J_kgK: 690.0
+  E_GPa: 410.0
+  nu: 0.19
+  alpha_1_K: 4.2e-6
+  eps_r: 9.7
+  vth0_V: 2.5
+  vth_temp_coeff_V_K: -0.004
+
+boundary_conditions:
+  biot_heatsink: 0.6
+  mechanical_side_mode: "free"   # "free" or "clamped"
+  side_clamp_strain: 0.0
+  top_traction_MPa: 0.0
+
+solver:
+  nx: 17
+  ny: 17
+  steps: 6
+  end_time_nd: 0.4
+  picard_iters: 3
+  use_checkpoint: false
+  joule_scale: 0.35
+
+operating_defaults:
+  vds_V: 8.0
+  vgs_V: 12.0
+  tamb_K: 300.0
+  mech_clamp_MPa: 0.0
+
+planted_couplings:
+  default_law: "linear_interaction"
+  # Synthetic benchmark coefficients (not measured SiC constants)
+  a1: -0.45
+  a2: 0.35
+  a3: -0.12
+  gamma: 1.8
+  kappa: 1.1
+
+profiles:
+  quick:
+    nx: 7
+    ny: 7
+    steps: 2
+    picard_iters: 2
+    ensemble_members: 3
+    calibration_trials: 4
+    stage_a_steps: 2
+    stage_b_steps: 6
+    pysr_iterations: 15
+    pysr_n_seeds: 2
+  standard:
+    nx: 9
+    ny: 9
+    steps: 3
+    picard_iters: 2
+    ensemble_members: 5
+    calibration_trials: 12
+    stage_a_steps: 3
+    stage_b_steps: 8
+    pysr_iterations: 25
+    pysr_n_seeds: 3
+  full:
+    nx: 11
+    ny: 11
+    steps: 4
+    picard_iters: 2
+    ensemble_members: 8
+    calibration_trials: 25
+    stage_a_steps: 4
+    stage_b_steps: 10
+    pysr_iterations: 35
+    pysr_n_seeds: 4

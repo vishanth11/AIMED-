@@ -1,0 +1,5 @@
+device_id,condition_id,split,time_s,bias_V,ambient_K,pulse_fraction,carrier_scale,bend_nd,sink_resistance_nd,contact_resistance_nd,channel,sensor_id,value,unit,sd
+demo01,c01,train,0,1,300,1,1,0,0.04,0.1,I,I_terminal,0.0008,A,0.000008
+demo01,c01,train,0.0000000192,1,300,1,1,0,0.04,0.1,T,T_center,302,K,0.2
+demo01,c01,train,0.0000000192,1,300,1,1,0,0.04,0.1,U,U_top_mean,0.0000000001,m,0.00000000001
+demo01,c02,test,0,1.2,310,1,1,0,0.04,0.1,I,I_terminal,0.0009,A,0.000009

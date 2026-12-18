@@ -1,0 +1,110 @@
+[
+  {
+    "iteration": 0,
+    "n_experiments": 3,
+    "n_sensors": 4,
+    "coeffs": {
+      "a1": -0.5440514051037664,
+      "a2": 0.3033635906578716,
+      "a3": -0.09740853414284209
+    },
+    "expr": "-0.0978*sigma*theta + 0.3044*sigma - 0.5484*theta + 1.0003",
+    "pysr_expr": "0.2962281*sigma - 0.47595981*theta + 0.99425834",
+    "overall_identifiability": "Partially identifiable",
+    "term_status": {
+      "a1": "Identifiable",
+      "a2": "Identifiable",
+      "a3": "Non-identifiable"
+    },
+    "condition_number": 3040.088974475377,
+    "cramer_rao_se": {
+      "a1": 0.10102027974645723,
+      "a2": 0.05562980170959703,
+      "a3": 0.23604198212970132
+    },
+    "max_rel_se": 2.423216653517894,
+    "recommended_next": "Add displacement + stress-coupled sweep (12V, clamped+35MPa)",
+    "stop_reason": null
+  },
+  {
+    "iteration": 1,
+    "n_experiments": 4,
+    "n_sensors": 4,
+    "coeffs": {
+      "a1": -0.38661046387845627,
+      "a2": 0.3911392804920544,
+      "a3": -0.288788402600014
+    },
+    "expr": "-0.2887*sigma*theta + 0.39*sigma - 0.3829*theta + 0.9984",
+    "pysr_expr": "0.3603443*sigma - 0.13238415*theta + 0.97250134",
+    "overall_identifiability": "Partially identifiable",
+    "term_status": {
+      "a1": "Identifiable",
+      "a2": "Identifiable",
+      "a3": "Partially identifiable"
+    },
+    "condition_number": 7305.946175131937,
+    "cramer_rao_se": {
+      "a1": 0.025512625795867626,
+      "a2": 0.021528562561634903,
+      "a3": 0.10478096253993434
+    },
+    "max_rel_se": 0.36282953746262825,
+    "recommended_next": "Change ambient T (8V, Tamb=370K, free)",
+    "stop_reason": null
+  },
+  {
+    "iteration": 2,
+    "n_experiments": 5,
+    "n_sensors": 4,
+    "coeffs": {
+      "a1": -0.44017695945325264,
+      "a2": 0.3439435421247911,
+      "a3": -0.065978245822238
+    },
+    "expr": "0.0354*sigma**2 - 0.1333*sigma*theta + 0.4306*sigma - 0.1405*theta**2 - 0.447*theta + 1.0317",
+    "pysr_expr": "0.035681203*sigma**2 + 0.41443175*sigma + 0.9653705217693",
+    "overall_identifiability": "Partially identifiable",
+    "term_status": {
+      "a1": "Identifiable",
+      "a2": "Identifiable",
+      "a3": "Partially identifiable"
+    },
+    "condition_number": 844.0262574026215,
+    "cramer_rao_se": {
+      "a1": 0.01095976265180169,
+      "a2": 0.005908519435809209,
+      "a3": 0.034196070113749255
+    },
+    "max_rel_se": 0.5182931083963959,
+    "recommended_next": "Change voltage (14V, Tamb=300K, free)",
+    "stop_reason": null
+  },
+  {
+    "iteration": 3,
+    "n_experiments": 6,
+    "n_sensors": 4,
+    "coeffs": {
+      "a1": -0.43209059702155544,
+      "a2": 0.3393753522923959,
+      "a3": -0.04864889483450014
+    },
+    "expr": "0.0353*sigma**2 - 0.1243*sigma*theta + 0.4284*sigma - 0.1316*theta**2 - 0.4492*theta + 1.0315",
+    "pysr_expr": "0.2962044*sigma + 0.8997433",
+    "overall_identifiability": "Partially identifiable",
+    "term_status": {
+      "a1": "Identifiable",
+      "a2": "Identifiable",
+      "a3": "Non-identifiable"
+    },
+    "condition_number": 754.0976840538381,
+    "cramer_rao_se": {
+      "a1": 0.007670038270509537,
+      "a2": 0.0055857855538477596,
+      "a3": 0.029289440553995492
+    },
+    "max_rel_se": 0.6020576757937863,
+    "recommended_next": null,
+    "stop_reason": null
+  }
+]

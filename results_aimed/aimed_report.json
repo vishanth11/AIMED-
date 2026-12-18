@@ -1,0 +1,600 @@
+{
+  "true_expr": "-0.12*sigma*theta + 0.35*sigma - 0.45*theta + 1",
+  "true_coeffs": {
+    "1": 1.0,
+    "theta": -0.45,
+    "sigma": 0.35,
+    "theta*sigma": -0.12
+  },
+  "stage1_hybrid": {
+    "coeffs": {
+      "a1": -0.9510931590033432,
+      "a2": 0.2224943834284041,
+      "a3": 0.23185882948673364
+    },
+    "rel_errors": {
+      "a1": 1.1135403533407626,
+      "a2": 0.3643017616331311,
+      "a3": 2.932156912389447
+    },
+    "pysindy_expr": "0.2271*sigma*theta + 0.2294*sigma - 0.9453*theta + 1.0232",
+    "pysr_expr": null,
+    "precision": 1.0,
+    "recall": 1.0,
+    "train_nrmse": 0.02715123109125185,
+    "test_nrmse": 0.13224441745382828
+  },
+  "stage1_all_schedules": {
+    "hybrid": {
+      "coeffs": {
+        "a1": -0.9510931590033432,
+        "a2": 0.2224943834284041,
+        "a3": 0.23185882948673364
+      },
+      "rel_errors": {
+        "a1": 1.1135403533407626,
+        "a2": 0.3643017616331311,
+        "a3": 2.932156912389447
+      },
+      "pysindy_expr": "0.2271*sigma*theta + 0.2294*sigma - 0.9453*theta + 1.0232",
+      "pysr_expr": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "train_nrmse": 0.02715123109125185,
+      "test_nrmse": 0.13224441745382828
+    },
+    "staged": {
+      "coeffs": {
+        "a1": -2.3027094715710414,
+        "a2": 0.02444681474456486,
+        "a3": 0.2114235816465927
+      },
+      "rel_errors": {
+        "a1": 4.117132159046759,
+        "a2": 0.9301519578726719,
+        "a3": 2.7618631803882727
+      },
+      "pysindy_expr": "0.3676*sigma*theta - 2.2083*theta + 1.0083",
+      "pysr_expr": null,
+      "precision": 1.0,
+      "recall": 0.75,
+      "train_nrmse": 0.044831019151282916,
+      "test_nrmse": 0.24001589271308982
+    },
+    "joint": {
+      "coeffs": {
+        "a1": -0.3659157040067552,
+        "a2": 0.35958711618873046,
+        "a3": -0.09958420965237036
+      },
+      "rel_errors": {
+        "a1": 0.18685399109609954,
+        "a2": 0.02739176053922995,
+        "a3": 0.170131586230247
+      },
+      "pysindy_expr": "-0.1009*sigma*theta + 0.3588*sigma - 0.3664*theta + 0.9957",
+      "pysr_expr": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "train_nrmse": 0.005565836513643886,
+      "test_nrmse": 0.008283169873678402
+    }
+  },
+  "good_fit_wrong_equation": {
+    "good_fit_wrong_equation": true,
+    "train_nrmse": 0.04808137505311012,
+    "unseen_nrmse": 0.14107116271616746,
+    "precision": 1.0,
+    "recall": 0.5
+  },
+  "structural": {
+    "passive_rank": 2,
+    "active_rank": 3,
+    "num_params": 3,
+    "passive_symmetry": "a1 -> a1 + c_m*delta, a2 -> a2 - delta (collinear when s = c_m*theta)"
+  },
+  "identifiability_comparison": {
+    "passive_4sens": {
+      "status": "Partially identifiable",
+      "condition_number": 497.86859022001465,
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Partially identifiable"
+      }
+    },
+    "top2_5pct": {
+      "status": "Partially identifiable",
+      "condition_number": 483.33089962622125,
+      "term_status": {
+        "a1": "Partially identifiable",
+        "a2": "Partially identifiable",
+        "a3": "Non-identifiable"
+      }
+    },
+    "active_4sens": {
+      "status": "Partially identifiable",
+      "condition_number": 394.34470907766706,
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Partially identifiable"
+      }
+    }
+  },
+  "identifiability_full_detail": {
+    "overall_status": "Partially identifiable",
+    "message": "insufficient information for full law: only a subset of coupling terms is identifiable.",
+    "term_status": {
+      "a1": "Identifiable",
+      "a2": "Identifiable",
+      "a3": "Partially identifiable"
+    },
+    "cramer_rao_se": {
+      "a1": 0.022007388985789765,
+      "a2": 0.009514442326072034,
+      "a3": 0.038152046717382725
+    },
+    "condition_number": 394.34470907766706
+  },
+  "confounding": {
+    "true_mechanism": "stress_mobility",
+    "passive": {
+      "temp_mobility": {
+        "param": -0.7999999999999999,
+        "nrmse": 0.11102858431973592
+      },
+      "stress_mobility": {
+        "param": 0.3399999999999999,
+        "nrmse": 0.00701937385443215
+      },
+      "temp_contact": {
+        "param": 0.7999999999999999,
+        "nrmse": 0.18121700381712955
+      }
+    },
+    "intervention": {
+      "temp_mobility": {
+        "param": -0.7999999999999999,
+        "nrmse": 0.12990547418244458
+      },
+      "stress_mobility": {
+        "param": 0.35999999999999993,
+        "nrmse": 0.007044877404697784
+      },
+      "temp_contact": {
+        "param": 0.7999999999999999,
+        "nrmse": 0.18516426197434652
+      }
+    },
+    "passive_winner": "stress_mobility",
+    "intervention_winner": "stress_mobility",
+    "intervention_separation_margin": 0.1228605967777468
+  },
+  "hidden_fields": {
+    "experiment_a": {
+      "coeffs": {
+        "a1": -0.4499999999999983,
+        "a2": 0.35000000000000014,
+        "a3": -0.11999999999999973
+      },
+      "rel_errors": {
+        "a1": 3.824101529264428e-15,
+        "a2": 4.758098676964956e-16,
+        "a3": 2.1973164029039558e-15
+      }
+    },
+    "experiment_b": [
+      {
+        "n_sensors": 1,
+        "coeffs": {
+          "a1": -0.7419175325166132,
+          "a2": 0.25389510505217366,
+          "a3": 0.17584996381922288
+        },
+        "coeff_rel_errors": {
+          "a1": 0.648705627814696,
+          "a2": 0.2745854141366466,
+          "a3": 2.465416365160191
+        },
+        "theta_field_nrmse": 0.024546625221959727,
+        "sigma_h_field_nrmse": 0.020523859844935256,
+        "status": "insufficient information"
+      },
+      {
+        "n_sensors": 2,
+        "coeffs": {
+          "a1": -0.7187495437531289,
+          "a2": 0.2524071339080223,
+          "a3": 0.19281152504324262
+        },
+        "coeff_rel_errors": {
+          "a1": 0.5972212083402865,
+          "a2": 0.27883676026279347,
+          "a3": 2.6067627086936884
+        },
+        "theta_field_nrmse": 0.022953436703508235,
+        "sigma_h_field_nrmse": 0.01915608028930142,
+        "status": "insufficient information"
+      },
+      {
+        "n_sensors": 4,
+        "coeffs": {
+          "a1": -0.9352275927067221,
+          "a2": 0.21271183959100473,
+          "a3": 0.25749628542914005
+        },
+        "coeff_rel_errors": {
+          "a1": 1.0782835393482713,
+          "a2": 0.39225188688284357,
+          "a3": 3.145802378576167
+        },
+        "theta_field_nrmse": 0.039113229124743853,
+        "sigma_h_field_nrmse": 0.03273974127147432,
+        "status": "insufficient information"
+      },
+      {
+        "n_sensors": 6,
+        "coeffs": {
+          "a1": -0.9375660036891418,
+          "a2": 0.21265431668128318,
+          "a3": 0.25861297347087064
+        },
+        "coeff_rel_errors": {
+          "a1": 1.0834800081980929,
+          "a2": 0.3924162380534766,
+          "a3": 3.1551081122572553
+        },
+        "theta_field_nrmse": 0.03933788788584043,
+        "sigma_h_field_nrmse": 0.032939164025847546,
+        "status": "insufficient information"
+      }
+    ],
+    "failure_sensor_count": 1
+  },
+  "ensemble": {
+    "n_members": 3,
+    "coeff_summary": {
+      "a1": {
+        "mean": -1.1481458882164217,
+        "sd": 0.07343255626911928,
+        "ci90": [
+          -1.2205563936320805,
+          -1.1017521935881787
+        ]
+      },
+      "a2": {
+        "mean": 0.20397341793918108,
+        "sd": 0.014615281614946171,
+        "ci90": [
+          0.1906928977410825,
+          0.21699403714832233
+        ]
+      },
+      "a3": {
+        "mean": 0.17665389137597085,
+        "sd": 0.06479477852753997,
+        "ci90": [
+          0.11287636067737113,
+          0.22227013795966194
+        ]
+      }
+    },
+    "term_frequencies": {
+      "theta*sigma": 1.0,
+      "theta": 1.0,
+      "1": 1.0,
+      "sigma": 1.0
+    },
+    "form_counts": {
+      "1 + sigma + theta + theta*sigma": 3
+    },
+    "pysr_forms": []
+  },
+  "uncertainty": {
+    "noise_robustness": [
+      {
+        "noise_level": 0.0,
+        "a1_sd": 0.09072645295588246,
+        "a2_sd": 0.004932039369043252,
+        "a1_rel_error": 1.5185926968419459
+      },
+      {
+        "noise_level": 0.01,
+        "a1_sd": 0.0933413949827623,
+        "a2_sd": 0.01072587281676361,
+        "a1_rel_error": 1.5927318322069937
+      },
+      {
+        "noise_level": 0.05,
+        "a1_sd": 0.08478846852497973,
+        "a2_sd": 0.030027290756717125,
+        "a1_rel_error": 1.85971928888074
+      },
+      {
+        "noise_level": 0.1,
+        "a1_sd": 0.0257494048882566,
+        "a2_sd": 0.04857644176241172,
+        "a1_rel_error": 2.1178975492955487
+      }
+    ],
+    "calibration_nominal": 0.9,
+    "empirical_coverage": {
+      "a1": 0.3333333333333333,
+      "a2": 0.6666666666666666,
+      "a3": 0.6666666666666666
+    },
+    "trials": 3
+  },
+  "constraints_ablation": {
+    "truth": {
+      "positivity": true,
+      "monotonic_temperature": true,
+      "robin_energy_residual": 0.08252788597552622,
+      "energy_balance_ok": true,
+      "continuity_residual": 0.14340424788734782,
+      "current_continuity_ok": true,
+      "all_passed": true,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "admissible_full": true,
+      "admissible_ablate_positivity": true,
+      "admissible_ablate_monotonicity": true
+    },
+    "negative_mobility_decoy": {
+      "positivity": false,
+      "monotonic_temperature": true,
+      "robin_energy_residual": 0.06935459635257996,
+      "energy_balance_ok": true,
+      "continuity_residual": 0.11459719684370683,
+      "current_continuity_ok": true,
+      "all_passed": false,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "admissible_full": false,
+      "admissible_ablate_positivity": true,
+      "admissible_ablate_monotonicity": false
+    },
+    "wrong_monotonicity_decoy": {
+      "positivity": true,
+      "monotonic_temperature": false,
+      "robin_energy_residual": 0.09005443348254753,
+      "energy_balance_ok": true,
+      "continuity_residual": 0.16729239177955307,
+      "current_continuity_ok": true,
+      "all_passed": false,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "admissible_full": false,
+      "admissible_ablate_positivity": false,
+      "admissible_ablate_monotonicity": true
+    }
+  },
+  "oed": {
+    "policies": {
+      "D-optimal": {
+        "order": [
+          11,
+          15,
+          10,
+          8,
+          9,
+          7,
+          14,
+          13,
+          5,
+          4,
+          6,
+          2,
+          3,
+          0,
+          1,
+          12
+        ],
+        "max_rel_se_curve": [
+          0.4573622559401272,
+          0.19232909782813284,
+          0.15351585996564066,
+          0.15054301618685564,
+          0.13596432461958752,
+          0.12751947724643148,
+          0.11982650499260045,
+          0.11824783314550735,
+          0.11804701265687356,
+          0.11629316008279225,
+          0.1149623393297285,
+          0.11490924166763063,
+          0.11425633427101516,
+          0.1138498566499333,
+          0.11359127875923797,
+          0.11353738224300805
+        ],
+        "n_to_target": 2
+      },
+      "random": {
+        "order": [
+          12,
+          13,
+          14,
+          11,
+          0,
+          4,
+          2,
+          7,
+          6,
+          15,
+          3,
+          10,
+          5,
+          8,
+          1,
+          9
+        ],
+        "max_rel_se_curve": [
+          113.84758872476186,
+          4.650437446021943,
+          0.8428889834537264,
+          0.18195075704655672,
+          0.1796531841999099,
+          0.1692623261672324,
+          0.1674371149236319,
+          0.14607202437882028,
+          0.1426582758809005,
+          0.13524787385364573,
+          0.13409180955318906,
+          0.12300191315302574,
+          0.12274359696992272,
+          0.12019123126839572,
+          0.1198704574804492,
+          0.11353738224300813
+        ],
+        "n_to_target": 4
+      },
+      "grid": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_rel_se_curve": [
+          96.24215733243734,
+          4.005114662338674,
+          1.2103390349377052,
+          0.8851310804307696,
+          0.7404846109993007,
+          0.5664602923969143,
+          0.4879323316678674,
+          0.42478642205032774,
+          0.2684135790669799,
+          0.22844601636898992,
+          0.20893296636991113,
+          0.12529279903777654,
+          0.12520951857692747,
+          0.12260685319098488,
+          0.11543477404700601,
+          0.11353738224300818
+        ],
+        "n_to_target": 10
+      }
+    },
+    "failure_case_passive_10pct_max_rel_se": 1.2529279902268162,
+    "failure_case_identifiable": false
+  },
+  "top_recommended_experiment": {
+    "label": "Change ambient T (8V, Tamb=370K, free)",
+    "kind": "change_ambient",
+    "d_opt_gain": 2.50009021582526
+  },
+  "closed_loop": [
+    {
+      "iteration": 0,
+      "n_experiments": 3,
+      "coeffs": {
+        "a1": -1.2844422723667557,
+        "a2": 0.18201058730535816,
+        "a3": -0.08310640986501669
+      },
+      "expr": "-0.0848*sigma*theta + 0.1854*sigma - 1.2816*theta + 1.0154",
+      "overall_identifiability": "Partially identifiable",
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Partially identifiable",
+        "a3": "Non-identifiable"
+      },
+      "condition_number": 1361.0999146668607,
+      "cramer_rao_se": {
+        "a1": 0.07299290249897326,
+        "a2": 0.04022697946727427,
+        "a3": 0.33683036451722914
+      },
+      "recommended_next": "Change ambient T (8V, Tamb=370K, free)"
+    },
+    {
+      "iteration": 1,
+      "n_experiments": 4,
+      "coeffs": {
+        "a1": -0.5515349779558941,
+        "a2": 0.3468323503984763,
+        "a3": 0.02003010148974982
+      },
+      "expr": "0.0303*sigma**2 - 0.1024*sigma*theta + 0.4297*sigma - 0.6382*theta + 1.0498",
+      "overall_identifiability": "Partially identifiable",
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Non-identifiable"
+      },
+      "condition_number": 184.87527225490217,
+      "cramer_rao_se": {
+        "a1": 0.01706224723569101,
+        "a2": 0.014921756427575247,
+        "a3": 0.06405735710368081
+      },
+      "recommended_next": "Add sensor at max model-disagreement node"
+    },
+    {
+      "iteration": 2,
+      "n_experiments": 5,
+      "coeffs": {
+        "a1": -0.656320594130077,
+        "a2": 0.3121852764952423,
+        "a3": 0.009321910794753993
+      },
+      "expr": "-0.079*sigma*theta + 0.3187*sigma - 0.0429*theta**2 - 0.7088*theta + 1.0217",
+      "overall_identifiability": "Partially identifiable",
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Non-identifiable"
+      },
+      "condition_number": 256.8881402306708,
+      "cramer_rao_se": {
+        "a1": 0.01326505498750542,
+        "a2": 0.011321307329339688,
+        "a3": 0.055757578579881284
+      },
+      "recommended_next": null
+    }
+  ],
+  "validation": {
+    "level1_twin_unseen_nrmse": 0.12377284931911921,
+    "level2_independent_solver_unseen_nrmse": 0.09712456069874777,
+    "level3": {
+      "real_data_validated": false,
+      "status": "No real SiC MOSFET CSV provided; using ingestion interface check only."
+    }
+  },
+  "generalization": {
+    "high_regime_nrmse": 0.12377284931911921,
+    "geometry_bc_transfer_nrmse": 0.12485993131990705
+  },
+  "scaling": {
+    "coarse_coeffs": {
+      "a1": -0.9008537957062858,
+      "a2": 0.23364609912590079,
+      "a3": 0.20815043716978723
+    },
+    "fine_grid_test_nrmse": 0.1389041441881999,
+    "float32_id_check": 0.5749154090881348
+  },
+  "plots": [
+    "results_aimed\\true_vs_recovered_coupling.png",
+    "results_aimed\\error_vs_noise_and_sensors.png",
+    "results_aimed\\identifiability_map.png",
+    "results_aimed\\ensemble_term_frequency.png",
+    "results_aimed\\calibration_curve.png",
+    "results_aimed\\constraint_ablation_decoy.png",
+    "results_aimed\\active_learning_efficiency.png",
+    "results_aimed\\closed_loop_trajectory.png"
+  ]
+}

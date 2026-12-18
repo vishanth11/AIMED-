@@ -1,0 +1,30 @@
+{
+  "model_type": "FULL",
+  "expr": "-0.12*sigma*theta + 0.35*sigma - 0.45*theta + 1",
+  "active_edges": [
+    "E_to_T",
+    "T_to_E",
+    "T_to_M",
+    "M_to_E"
+  ],
+  "metadata": {
+    "seed": 42,
+    "nx": 9,
+    "ny": 9,
+    "steps": 3,
+    "dtype": "torch.float64",
+    "profile": "standard"
+  },
+  "diagnostics": {
+    "continuity_residual": 0.3634200811010169,
+    "energy_balance_residual": 0.061126387539494495,
+    "force_equilibrium_residual": 0.02747945377054962,
+    "picard_residual": 0.0005318348314676664,
+    "converged": true
+  },
+  "boundary_residuals": {
+    "thermal_robin": 0.061126387539494495,
+    "electrical_power_mismatch": 0.010658671722156676
+  },
+  "final_id_nd": 0.625191899135154
+}

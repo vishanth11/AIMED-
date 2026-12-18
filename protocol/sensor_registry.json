@@ -1,0 +1,8 @@
+{
+  "I_terminal": {"channel":"I"},
+  "T_center": {"channel":"T","x_nd":0.5,"y_nd":0.5},
+  "T_hot": {"channel":"T","x_nd":0.5,"y_nd":0.9},
+  "U_top_mean": {"channel":"U"},
+  "S_center": {"channel":"S","x_nd":0.5,"y_nd":0.5},
+  "N_bulk": {"channel":"N"}
+}

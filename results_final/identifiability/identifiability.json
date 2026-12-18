@@ -1,0 +1,186 @@
+{
+  "structural": {
+    "passive_rank": 2,
+    "active_rank": 3,
+    "num_params": 3,
+    "passive_symmetry": "a1 -> a1 + c_m*delta, a2 -> a2 - delta (collinear when s = c_m*theta)"
+  },
+  "comparison": {
+    "passive_4sens": {
+      "status": "Partially identifiable",
+      "condition_number": 1605.2982926527263,
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Partially identifiable"
+      }
+    },
+    "top2_5pct": {
+      "status": "Partially identifiable",
+      "condition_number": 1577.855918778153,
+      "term_status": {
+        "a1": "Non-identifiable",
+        "a2": "Partially identifiable",
+        "a3": "Non-identifiable"
+      }
+    },
+    "active_4sens": {
+      "status": "Partially identifiable",
+      "condition_number": 1568.700010258786,
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Partially identifiable"
+      }
+    }
+  },
+  "full_detail": {
+    "overall_status": "Partially identifiable",
+    "message": "insufficient information for full law: only a subset of coupling terms is identifiable.",
+    "term_status": {
+      "a1": "Identifiable",
+      "a2": "Identifiable",
+      "a3": "Partially identifiable"
+    },
+    "cramer_rao_se": {
+      "a1": 0.037330802201221466,
+      "a2": 0.013876379828194202,
+      "a3": 0.04314752668967445
+    },
+    "fisher_quadratic_intervals": {
+      "a1": [
+        -0.5231626581929744,
+        -0.37683734180702566
+      ],
+      "a2": [
+        0.3228044195553655,
+        0.37719558044463447
+      ],
+      "a3": [
+        -0.20456254784060332,
+        -0.03543745215939667
+      ]
+    },
+    "profile_intervals": {
+      "a1": [
+        -0.4952251336559521,
+        -0.3555017298577666
+      ],
+      "a2": [
+        0.338200325824049,
+        0.36298433226921484
+      ],
+      "a3": [
+        -0.17097797604232687,
+        -0.010755668959247323
+      ]
+    },
+    "profile_curves": {
+      "a1": {
+        "grid": [
+          -0.6054028084095662,
+          -0.5454028084095661,
+          -0.4854028084095662,
+          -0.4254028084095662,
+          -0.3654028084095662,
+          -0.3054028084095662,
+          -0.2454028084095662
+        ],
+        "delta_chi2": [
+          23.218753132510642,
+          10.309221152487112,
+          2.5748398553291736,
+          0.0,
+          2.5701196733250526,
+          10.271585650144061,
+          23.09169912757818
+        ]
+      },
+      "a2": {
+        "grid": [
+          0.1706649502942203,
+          0.2306649502942203,
+          0.2906649502942203,
+          0.3506649502942203,
+          0.41066495029422023,
+          0.47066495029422023,
+          0.5306649502942202
+        ],
+        "delta_chi2": [
+          164.56432201656014,
+          73.54057292935079,
+          18.489125007456664,
+          0.0,
+          18.70710726136906,
+          75.28505494637818,
+          170.44785604952756
+        ]
+      },
+      "a3": {
+        "grid": [
+          -0.2711442153584831,
+          -0.2111442153584831,
+          -0.1511442153584831,
+          -0.0911442153584831,
+          -0.031144215358483107,
+          0.02885578464151689,
+          0.08885578464151689
+        ],
+        "delta_chi2": [
+          17.453541960632833,
+          7.724874490739921,
+          1.923174520519865,
+          0.0,
+          1.907361827072691,
+          7.597727785677137,
+          17.024027375043488
+        ]
+      }
+    },
+    "profile_flat_flags": {
+      "a1": false,
+      "a2": false,
+      "a3": false
+    },
+    "condition_number": 1568.700010258786,
+    "eigenvalues": [
+      353.5403913426044,
+      1619.3871951999163,
+      554598.8155260388
+    ]
+  },
+  "confounding": {
+    "true_mechanism": "stress_mobility",
+    "passive": {
+      "temp_mobility": {
+        "param": -0.7999999999999999,
+        "nrmse": 0.018897320215626137
+      },
+      "stress_mobility": {
+        "param": 0.3399999999999999,
+        "nrmse": 0.004309274896449834
+      },
+      "temp_contact": {
+        "param": 0.7999999999999999,
+        "nrmse": 0.0991893025222687
+      }
+    },
+    "intervention": {
+      "temp_mobility": {
+        "param": -0.7999999999999999,
+        "nrmse": 0.0454051476883161
+      },
+      "stress_mobility": {
+        "param": 0.3399999999999999,
+        "nrmse": 0.004606091310990627
+      },
+      "temp_contact": {
+        "param": 0.7999999999999999,
+        "nrmse": 0.10627473048576098
+      }
+    },
+    "passive_winner": "stress_mobility",
+    "intervention_winner": "stress_mobility",
+    "intervention_separation_margin": 0.04079905637732547
+  }
+}

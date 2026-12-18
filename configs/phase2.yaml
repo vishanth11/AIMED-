@@ -1,0 +1,25 @@
+seed: 57
+grid: 5
+steps: 6
+end_time: 0.24
+noise: [0.001, 0.01, 0.05]
+replicates: 24
+profile_points: 13
+ensemble_members: 6
+pysr_iterations: 60
+pysr_timeout_seconds: 600
+target_relative_error: 0.05
+oed_noise: 0.005
+nuisance_sd: [0.015, 0.025, 0.025]
+# ambient offset (theta), thickness fractional shift, sink resistance offset
+material:
+  gamma: 1.5
+  beta: -0.45
+  eta: 0.35
+  c: 0.8
+  lambda: 1.0
+  shear: 0.7
+  alpha: 0.8
+  heat_capacity: 1.0
+  k0: 1.0
+  mu0: 1.0

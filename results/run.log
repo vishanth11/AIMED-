@@ -1,0 +1,22 @@
+START structural
+PASS execution structural
+START identifiability
+PASS execution identifiability
+START profiles
+PASS execution profiles
+START hidden
+PASS execution hidden
+START confounding
+PASS execution confounding
+START constraints
+PASS execution constraints
+START bayes
+PASS execution bayes
+START ensemble
+PASS execution ensemble
+START oed
+PASS execution oed
+START regime
+PASS execution regime
+START protocol
+PASS execution protocol

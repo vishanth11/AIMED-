@@ -1,0 +1,1567 @@
+{
+  "metadata": {
+    "profile": "standard",
+    "seed": 42,
+    "nx": 9,
+    "ny": 9,
+    "steps": 3,
+    "picard_iters": 2,
+    "use_pysr": true,
+    "runtime_s": 2581.819024800032
+  },
+  "true_expr": "-0.12*sigma*theta + 0.35*sigma - 0.45*theta + 1",
+  "true_coeffs": {
+    "1": 1.0,
+    "theta": -0.45,
+    "sigma": 0.35,
+    "theta*sigma": -0.12
+  },
+  "best_schedule": "joint",
+  "stage1_hybrid": {
+    "coeffs": {
+      "a1": -0.3493922304777863,
+      "a2": 0.3067710324932535,
+      "a3": 0.11351721354529692
+    },
+    "rel_errors": {
+      "a1": 0.22357282116047494,
+      "a2": 0.12351133573356139,
+      "a3": 1.9459767795441412
+    },
+    "pysindy_expr": "0.1122*sigma*theta + 0.3129*sigma - 0.3484*theta + 0.9905",
+    "pysr_expr": "0.3225641*sigma - 0.42189508*theta + 0.9968884",
+    "precision": 1.0,
+    "recall": 1.0,
+    "n_evals": 58,
+    "train_nrmse": 0.008842173946790205,
+    "test_nrmse": 0.018402757930728368
+  },
+  "stage1_all_schedules": {
+    "joint": {
+      "coeffs": {
+        "a1": -0.4236305955541409,
+        "a2": 0.34609150653016046,
+        "a3": -0.07775689954504224
+      },
+      "rel_errors": {
+        "a1": 0.05859867654635358,
+        "a2": 0.011167124199541467,
+        "a3": 0.35202583712464797
+      },
+      "pysindy_expr": "-0.0792*sigma*theta + 0.3463*sigma - 0.4273*theta + 1.0007",
+      "pysr_expr": "0.33957797*sigma - 0.33957797*theta + 0.99297816",
+      "precision": 1.0,
+      "recall": 1.0,
+      "n_evals": 50,
+      "train_nrmse": 0.0020973664074969275,
+      "test_nrmse": 0.004272789038404362
+    },
+    "hybrid": {
+      "coeffs": {
+        "a1": -0.3493922304777863,
+        "a2": 0.3067710324932535,
+        "a3": 0.11351721354529692
+      },
+      "rel_errors": {
+        "a1": 0.22357282116047494,
+        "a2": 0.12351133573356139,
+        "a3": 1.9459767795441412
+      },
+      "pysindy_expr": "0.1122*sigma*theta + 0.3129*sigma - 0.3484*theta + 0.9905",
+      "pysr_expr": "0.3225641*sigma - 0.42189508*theta + 0.9968884",
+      "precision": 1.0,
+      "recall": 1.0,
+      "n_evals": 58,
+      "train_nrmse": 0.008842173946790205,
+      "test_nrmse": 0.018402757930728368
+    },
+    "staged": {
+      "coeffs": {
+        "a1": -1.2419676321387136,
+        "a2": 0.09657780087554442,
+        "a3": 0.3753857827694799
+      },
+      "rel_errors": {
+        "a1": 1.7599280714193637,
+        "a2": 0.7240634260698731,
+        "a3": 4.128214856412333
+      },
+      "pysindy_expr": "0.3807*sigma*theta + 0.1308*sigma - 1.1415*theta + 1.0085",
+      "pysr_expr": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "n_evals": 65,
+      "train_nrmse": 0.013188050936036297,
+      "test_nrmse": 0.14430278745328357
+    }
+  },
+  "model_ab_variants": {
+    "BASELINE": {
+      "fair_comparison_verified": true,
+      "model_a": {
+        "type": "FULL",
+        "expr": "-0.12*sigma*theta + 0.35*sigma - 0.45*theta + 1",
+        "active_edges": [
+          "E_to_T",
+          "T_to_E",
+          "T_to_M",
+          "M_to_E"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.2556186395852033,
+        "mean_force_residual": 0.06394200287100266,
+        "runtime_s": 0.16264669998781756
+      },
+      "model_b": {
+        "type": "BASELINE",
+        "expr": "1 - 0.45*theta",
+        "active_edges": [
+          "E_to_T",
+          "T_to_E",
+          "T_to_M"
+        ],
+        "omitted_terms": [
+          "sigma",
+          "theta*sigma"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.28145396686587437,
+        "mean_force_residual": 0.06553777337400875,
+        "runtime_s": 0.16726650000782683
+      },
+      "discrepancy_b_vs_a": {
+        "current_id_nrmse": 0.17923607813240733,
+        "theta_field_nrmse": 0.024791492277616824,
+        "sigma_h_field_nrmse": 0.0216882626679592,
+        "phi_field_nrmse": 0.02155326723720847,
+        "max_abs_id_diff": 0.17758059653038033
+      }
+    },
+    "TEMPERATURE_ONLY": {
+      "fair_comparison_verified": true,
+      "model_a": {
+        "type": "FULL",
+        "expr": "-0.12*sigma*theta + 0.35*sigma - 0.45*theta + 1",
+        "active_edges": [
+          "E_to_T",
+          "T_to_E",
+          "T_to_M",
+          "M_to_E"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.2556186395852033,
+        "mean_force_residual": 0.06394200287100266,
+        "runtime_s": 0.16042200004449114
+      },
+      "model_b": {
+        "type": "TEMPERATURE_ONLY",
+        "expr": "1 - 0.45*theta",
+        "active_edges": [
+          "E_to_T",
+          "T_to_E",
+          "T_to_M"
+        ],
+        "omitted_terms": [
+          "sigma",
+          "theta*sigma"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.28145396686587437,
+        "mean_force_residual": 0.06553777337400875,
+        "runtime_s": 0.1661030999966897
+      },
+      "discrepancy_b_vs_a": {
+        "current_id_nrmse": 0.17923607813240733,
+        "theta_field_nrmse": 0.024791492277616824,
+        "sigma_h_field_nrmse": 0.0216882626679592,
+        "phi_field_nrmse": 0.02155326723720847,
+        "max_abs_id_diff": 0.17758059653038033
+      }
+    },
+    "STRESS_ONLY": {
+      "fair_comparison_verified": true,
+      "model_a": {
+        "type": "FULL",
+        "expr": "-0.12*sigma*theta + 0.35*sigma - 0.45*theta + 1",
+        "active_edges": [
+          "E_to_T",
+          "T_to_E",
+          "T_to_M",
+          "M_to_E"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.2556186395852033,
+        "mean_force_residual": 0.06394200287100266,
+        "runtime_s": 0.1646521000075154
+      },
+      "model_b": {
+        "type": "STRESS_ONLY",
+        "expr": "0.35*sigma + 1",
+        "active_edges": [
+          "E_to_T",
+          "T_to_M",
+          "M_to_E"
+        ],
+        "omitted_terms": [
+          "theta",
+          "theta*sigma"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.2696445262806683,
+        "mean_force_residual": 0.06477760804492594,
+        "runtime_s": 0.16581729997415096
+      },
+      "discrepancy_b_vs_a": {
+        "current_id_nrmse": 0.06629753861971753,
+        "theta_field_nrmse": 0.014036387733004346,
+        "sigma_h_field_nrmse": 0.01316249389535297,
+        "phi_field_nrmse": 0.00131589002851337,
+        "max_abs_id_diff": 0.06194332996417096
+      }
+    },
+    "NO_INTERACTION": {
+      "fair_comparison_verified": true,
+      "model_a": {
+        "type": "FULL",
+        "expr": "-0.12*sigma*theta + 0.35*sigma - 0.45*theta + 1",
+        "active_edges": [
+          "E_to_T",
+          "T_to_E",
+          "T_to_M",
+          "M_to_E"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.2556186395852033,
+        "mean_force_residual": 0.06394200287100266,
+        "runtime_s": 0.16750419995514676
+      },
+      "model_b": {
+        "type": "NO_INTERACTION",
+        "expr": "0.35*sigma - 0.45*theta + 1",
+        "active_edges": [
+          "E_to_T",
+          "T_to_E",
+          "T_to_M",
+          "M_to_E"
+        ],
+        "omitted_terms": [
+          "theta*sigma"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.2535132233080028,
+        "mean_force_residual": 0.06382017307690667,
+        "runtime_s": 0.16476539999712259
+      },
+      "discrepancy_b_vs_a": {
+        "current_id_nrmse": 0.01449268002485075,
+        "theta_field_nrmse": 0.002253033791272617,
+        "sigma_h_field_nrmse": 0.001965471885270143,
+        "phi_field_nrmse": 0.002173222237803131,
+        "max_abs_id_diff": 0.016467446237161176
+      }
+    },
+    "CONSTANT_PROPERTY": {
+      "fair_comparison_verified": true,
+      "model_a": {
+        "type": "FULL",
+        "expr": "-0.12*sigma*theta + 0.35*sigma - 0.45*theta + 1",
+        "active_edges": [
+          "E_to_T",
+          "T_to_E",
+          "T_to_M",
+          "M_to_E"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.2556186395852033,
+        "mean_force_residual": 0.06394200287100266,
+        "runtime_s": 0.1624125000089407
+      },
+      "model_b": {
+        "type": "CONSTANT_PROPERTY",
+        "expr": "1",
+        "active_edges": [
+          "E_to_T",
+          "T_to_M"
+        ],
+        "omitted_terms": [
+          "theta",
+          "sigma",
+          "theta*sigma"
+        ],
+        "converged_all": true,
+        "mean_continuity_residual": 0.2988994724337755,
+        "mean_force_residual": 0.0665613010001266,
+        "runtime_s": 0.1682615999598056
+      },
+      "discrepancy_b_vs_a": {
+        "current_id_nrmse": 0.26820761792298553,
+        "theta_field_nrmse": 0.041849747788653864,
+        "sigma_h_field_nrmse": 0.03755922998301304,
+        "phi_field_nrmse": 0.02078057152185027,
+        "max_abs_id_diff": 0.2687802300600702
+      }
+    }
+  },
+  "good_fit_wrong_equation": {
+    "good_fit_wrong_equation": true,
+    "train_nrmse": 0.011515377174226474,
+    "unseen_nrmse": 0.04617683746697283,
+    "precision": 1.0,
+    "recall": 0.5
+  },
+  "structural": {
+    "passive_rank": 2,
+    "active_rank": 3,
+    "num_params": 3,
+    "passive_symmetry": "a1 -> a1 + c_m*delta, a2 -> a2 - delta (collinear when s = c_m*theta)"
+  },
+  "identifiability_comparison": {
+    "passive_4sens": {
+      "status": "Partially identifiable",
+      "condition_number": 1605.2982926527263,
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Partially identifiable"
+      }
+    },
+    "top2_5pct": {
+      "status": "Partially identifiable",
+      "condition_number": 1577.855918778153,
+      "term_status": {
+        "a1": "Non-identifiable",
+        "a2": "Partially identifiable",
+        "a3": "Non-identifiable"
+      }
+    },
+    "active_4sens": {
+      "status": "Partially identifiable",
+      "condition_number": 1568.700010258786,
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Partially identifiable"
+      }
+    }
+  },
+  "identifiability_full_detail": {
+    "overall_status": "Partially identifiable",
+    "message": "insufficient information for full law: only a subset of coupling terms is identifiable.",
+    "term_status": {
+      "a1": "Identifiable",
+      "a2": "Identifiable",
+      "a3": "Partially identifiable"
+    },
+    "cramer_rao_se": {
+      "a1": 0.037330802201221466,
+      "a2": 0.013876379828194202,
+      "a3": 0.04314752668967445
+    },
+    "fisher_quadratic_intervals": {
+      "a1": [
+        -0.5231626581929744,
+        -0.37683734180702566
+      ],
+      "a2": [
+        0.3228044195553655,
+        0.37719558044463447
+      ],
+      "a3": [
+        -0.20456254784060332,
+        -0.03543745215939667
+      ]
+    },
+    "profile_intervals": {
+      "a1": [
+        -0.4952251336559521,
+        -0.3555017298577666
+      ],
+      "a2": [
+        0.338200325824049,
+        0.36298433226921484
+      ],
+      "a3": [
+        -0.17097797604232687,
+        -0.010755668959247323
+      ]
+    },
+    "profile_curves": {
+      "a1": {
+        "grid": [
+          -0.6054028084095662,
+          -0.5454028084095661,
+          -0.4854028084095662,
+          -0.4254028084095662,
+          -0.3654028084095662,
+          -0.3054028084095662,
+          -0.2454028084095662
+        ],
+        "delta_chi2": [
+          23.218753132510642,
+          10.309221152487112,
+          2.5748398553291736,
+          0.0,
+          2.5701196733250526,
+          10.271585650144061,
+          23.09169912757818
+        ]
+      },
+      "a2": {
+        "grid": [
+          0.1706649502942203,
+          0.2306649502942203,
+          0.2906649502942203,
+          0.3506649502942203,
+          0.41066495029422023,
+          0.47066495029422023,
+          0.5306649502942202
+        ],
+        "delta_chi2": [
+          164.56432201656014,
+          73.54057292935079,
+          18.489125007456664,
+          0.0,
+          18.70710726136906,
+          75.28505494637818,
+          170.44785604952756
+        ]
+      },
+      "a3": {
+        "grid": [
+          -0.2711442153584831,
+          -0.2111442153584831,
+          -0.1511442153584831,
+          -0.0911442153584831,
+          -0.031144215358483107,
+          0.02885578464151689,
+          0.08885578464151689
+        ],
+        "delta_chi2": [
+          17.453541960632833,
+          7.724874490739921,
+          1.923174520519865,
+          0.0,
+          1.907361827072691,
+          7.597727785677137,
+          17.024027375043488
+        ]
+      }
+    },
+    "profile_flat_flags": {
+      "a1": false,
+      "a2": false,
+      "a3": false
+    },
+    "condition_number": 1568.700010258786,
+    "eigenvalues": [
+      353.5403913426044,
+      1619.3871951999163,
+      554598.8155260388
+    ]
+  },
+  "confounding": {
+    "true_mechanism": "stress_mobility",
+    "passive": {
+      "temp_mobility": {
+        "param": -0.7999999999999999,
+        "nrmse": 0.018897320215626137
+      },
+      "stress_mobility": {
+        "param": 0.3399999999999999,
+        "nrmse": 0.004309274896449834
+      },
+      "temp_contact": {
+        "param": 0.7999999999999999,
+        "nrmse": 0.0991893025222687
+      }
+    },
+    "intervention": {
+      "temp_mobility": {
+        "param": -0.7999999999999999,
+        "nrmse": 0.0454051476883161
+      },
+      "stress_mobility": {
+        "param": 0.3399999999999999,
+        "nrmse": 0.004606091310990627
+      },
+      "temp_contact": {
+        "param": 0.7999999999999999,
+        "nrmse": 0.10627473048576098
+      }
+    },
+    "passive_winner": "stress_mobility",
+    "intervention_winner": "stress_mobility",
+    "intervention_separation_margin": 0.04079905637732547
+  },
+  "hidden_fields": {
+    "experiment_a": {
+      "coeffs": {
+        "a1": -0.44999999999999996,
+        "a2": 0.3500000000000001,
+        "a3": -0.12000000000000018
+      },
+      "rel_errors": {
+        "a1": 1.2335811384723962e-16,
+        "a2": 3.1720657846433045e-16,
+        "a3": 1.503427012513233e-15
+      }
+    },
+    "experiment_b": [
+      {
+        "experiment": "Experiment C (very sparse)",
+        "n_sensors": 1,
+        "coeffs": {
+          "a1": -0.36380811039132077,
+          "a2": 0.3734049582754047,
+          "a3": 0.035558300515321384
+        },
+        "coeff_rel_errors": {
+          "a1": 0.19153753246373165,
+          "a2": 0.06687130935829923,
+          "a3": 1.2963191709610116
+        },
+        "theta_field_nrmse": 0.06001421415706079,
+        "sigma_h_field_nrmse": 0.11098497653063043,
+        "sensor_residual_nrmse": 0.16504075119329537,
+        "pde_continuity_residual": 0.34520983221886153,
+        "identifiability_status": "Partially identifiable",
+        "cramer_rao_se": {
+          "a1": 0.07180361885459723,
+          "a2": 0.02508233994242453,
+          "a3": 0.07720904894743462
+        },
+        "status": "insufficient information"
+      },
+      {
+        "experiment": "Experiment C (very sparse)",
+        "n_sensors": 2,
+        "coeffs": {
+          "a1": -0.4106840330225295,
+          "a2": 0.3538890457999365,
+          "a3": 0.09815934084864317
+        },
+        "coeff_rel_errors": {
+          "a1": 0.08736881550549007,
+          "a2": 0.011111559428390119,
+          "a3": 1.8179945070720265
+        },
+        "theta_field_nrmse": 0.06146776945774315,
+        "sigma_h_field_nrmse": 0.10290968499324248,
+        "sensor_residual_nrmse": 0.17379347282578508,
+        "pde_continuity_residual": 0.3422533744593491,
+        "identifiability_status": "Partially identifiable",
+        "cramer_rao_se": {
+          "a1": 0.06697906733556253,
+          "a2": 0.023200845183726827,
+          "a3": 0.07121977137109597
+        },
+        "status": "insufficient information"
+      },
+      {
+        "experiment": "Experiment B (hidden fields)",
+        "n_sensors": 4,
+        "coeffs": {
+          "a1": -0.44786797704906256,
+          "a2": 0.3692461026260414,
+          "a3": -0.05026505169126106
+        },
+        "coeff_rel_errors": {
+          "a1": 0.0047378287798610025,
+          "a2": 0.05498886464583266,
+          "a3": 0.5811245692394912
+        },
+        "theta_field_nrmse": 0.07494849116489126,
+        "sigma_h_field_nrmse": 0.1509728872950416,
+        "sensor_residual_nrmse": 0.1780776630774185,
+        "pde_continuity_residual": 0.3442982712606226,
+        "identifiability_status": "Partially identifiable",
+        "cramer_rao_se": {
+          "a1": 0.037884885628315525,
+          "a2": 0.014331932693210515,
+          "a3": 0.04568045781065685
+        },
+        "status": "insufficient information"
+      },
+      {
+        "experiment": "Experiment B (hidden fields)",
+        "n_sensors": 6,
+        "coeffs": {
+          "a1": -0.4250015150896932,
+          "a2": 0.338040728044822,
+          "a3": 0.159724176434072
+        },
+        "coeff_rel_errors": {
+          "a1": 0.0555521886895707,
+          "a2": 0.03416934844336567,
+          "a3": 2.331034803617267
+        },
+        "theta_field_nrmse": 0.08005997793688929,
+        "sigma_h_field_nrmse": 0.1690494457087692,
+        "sensor_residual_nrmse": 0.17473557737580664,
+        "pde_continuity_residual": 0.34118853264920357,
+        "identifiability_status": "Partially identifiable",
+        "cramer_rao_se": {
+          "a1": 0.03642025734511195,
+          "a2": 0.013776628991675583,
+          "a3": 0.04393686588042404
+        },
+        "status": "insufficient information"
+      }
+    ],
+    "failure_sensor_count": 1
+  },
+  "ensemble": {
+    "n_members": 5,
+    "schedule": "joint",
+    "coeff_summary": {
+      "a1": {
+        "mean": -0.4293662345882693,
+        "sd": 0.09963373688727618,
+        "samples": [
+          -0.4359348743274622,
+          -0.5337802597075172,
+          -0.40832860844633667,
+          -0.2742246321660246,
+          -0.49456279829400546
+        ],
+        "intervals": {
+          "50": {
+            "quantile": [
+              -0.49456279829400546,
+              -0.40832860844633667
+            ],
+            "gaussian": [
+              -0.49656816889247035,
+              -0.3621643002840682
+            ]
+          },
+          "80": {
+            "quantile": [
+              -0.5180932751421125,
+              -0.3278662226781494
+            ],
+            "gaussian": [
+              -0.5570520060772168,
+              -0.3016804630993217
+            ]
+          },
+          "90": {
+            "quantile": [
+              -0.5259367674248149,
+              -0.30104542742208706
+            ],
+            "gaussian": [
+              -0.5932491480740342,
+              -0.2654833211025044
+            ]
+          },
+          "95": {
+            "quantile": [
+              -0.529858513566166,
+              -0.2876350297940558
+            ],
+            "gaussian": [
+              -0.6246447705324705,
+              -0.2340876986440681
+            ]
+          }
+        },
+        "ci90": [
+          -0.5259367674248149,
+          -0.30104542742208706
+        ]
+      },
+      "a2": {
+        "mean": 0.34032635272742434,
+        "sd": 0.030418891763082483,
+        "samples": [
+          0.3374565655019596,
+          0.3004148329139603,
+          0.35829733769329003,
+          0.379836296280226,
+          0.32562673124768576
+        ],
+        "intervals": {
+          "50": {
+            "quantile": [
+              0.32562673124768576,
+              0.35829733769329003
+            ],
+            "gaussian": [
+              0.31980912202090117,
+              0.3608435834339475
+            ]
+          },
+          "80": {
+            "quantile": [
+              0.3104995922474505,
+              0.3712207128454516
+            ],
+            "gaussian": [
+              0.30134297436631424,
+              0.37930973108853444
+            ]
+          },
+          "90": {
+            "quantile": [
+              0.3054572125807054,
+              0.3755285045628388
+            ],
+            "gaussian": [
+              0.29029172828307387,
+              0.3903609771717748
+            ]
+          },
+          "95": {
+            "quantile": [
+              0.3029360227473329,
+              0.37768240042153245
+            ],
+            "gaussian": [
+              0.28070642042216054,
+              0.39994628503268814
+            ]
+          }
+        },
+        "ci90": [
+          0.3054572125807054,
+          0.3755285045628388
+        ]
+      },
+      "a3": {
+        "mean": -0.0360417480644996,
+        "sd": 0.06569463235904399,
+        "samples": [
+          -0.030989075729638643,
+          0.06139332251927131,
+          -0.10130716221803066,
+          -0.09201392984347105,
+          -0.017291895050628912
+        ],
+        "intervals": {
+          "50": {
+            "quantile": [
+              -0.09201392984347105,
+              -0.017291895050628912
+            ],
+            "gaussian": [
+              -0.08035210423357461,
+              0.008268608104575408
+            ]
+          },
+          "80": {
+            "quantile": [
+              -0.09758986926820681,
+              0.02991923549131123
+            ],
+            "gaussian": [
+              -0.1202328070121094,
+              0.0481493108831102
+            ]
+          },
+          "90": {
+            "quantile": [
+              -0.09944851574311873,
+              0.04565627900529125
+            ],
+            "gaussian": [
+              -0.14409980237151665,
+              0.07201630624251747
+            ]
+          },
+          "95": {
+            "quantile": [
+              -0.10037783898057469,
+              0.05352480076228128
+            ],
+            "gaussian": [
+              -0.16480086146582545,
+              0.09271736533682624
+            ]
+          }
+        },
+        "ci90": [
+          -0.09944851574311873,
+          0.04565627900529125
+        ]
+      }
+    },
+    "term_frequencies": {
+      "theta": 1.0,
+      "theta*sigma": 0.8,
+      "sigma": 1.0,
+      "1": 1.0
+    },
+    "form_counts": {
+      "1 + sigma + theta + theta*sigma": 4,
+      "1 + sigma + theta": 1
+    },
+    "pysr_forms": [
+      "0.3364407*sigma - 0.42878655*theta + 1.0039482",
+      "0.30207074*sigma - 0.54403067*theta + 0.999012985454658",
+      "-(0.17936097*sigma + 0.50032663)*(theta - 2.0178957)",
+      "0.36962435*sigma - 0.2345219*theta + 1.0007111",
+      "0.32140797418313*sigma - 0.47685695*theta + 1.00021562499941"
+    ]
+  },
+  "uncertainty": {
+    "noise_robustness": [
+      {
+        "noise_level": 0.0,
+        "a1_sd": 0.017764693011948704,
+        "a2_sd": 0.02863706488017327,
+        "a3_sd": 0.09577431333825934,
+        "a1_rel_error": 0.11116174673695127,
+        "a2_rel_error": 0.016127635731543032
+      },
+      {
+        "noise_level": 0.01,
+        "a1_sd": 0.10707362919302581,
+        "a2_sd": 0.033818817813051065,
+        "a3_sd": 0.07488589686562618,
+        "a1_rel_error": 0.08207312519592182,
+        "a2_rel_error": 0.017139262578974263
+      },
+      {
+        "noise_level": 0.05,
+        "a1_sd": 0.18246402462058472,
+        "a2_sd": 0.04410415542694966,
+        "a3_sd": 0.11888094239015767,
+        "a1_rel_error": 0.19976117670313204,
+        "a2_rel_error": 0.2689151162505602
+      },
+      {
+        "noise_level": 0.1,
+        "a1_sd": 0.27393606524208897,
+        "a2_sd": 0.12516402767622753,
+        "a3_sd": 0.42507651912486316,
+        "a1_rel_error": 0.30014991679191677,
+        "a2_rel_error": 0.5983443294123529
+      }
+    ],
+    "calibration_nominal": 0.9,
+    "empirical_coverage": {
+      "a1": 0.5833333333333334,
+      "a2": 0.5,
+      "a3": 0.5833333333333334
+    },
+    "coverage_by_level_quantile": {
+      "50": {
+        "a1": 0.25,
+        "a2": 0.08333333333333333,
+        "a3": 0.4166666666666667
+      },
+      "80": {
+        "a1": 0.5,
+        "a2": 0.5,
+        "a3": 0.5833333333333334
+      },
+      "90": {
+        "a1": 0.5833333333333334,
+        "a2": 0.5,
+        "a3": 0.5833333333333334
+      },
+      "95": {
+        "a1": 0.5833333333333334,
+        "a2": 0.6666666666666666,
+        "a3": 0.6666666666666666
+      }
+    },
+    "coverage_by_level_gaussian": {
+      "50": {
+        "a1": 0.4166666666666667,
+        "a2": 0.25,
+        "a3": 0.4166666666666667
+      },
+      "80": {
+        "a1": 0.5833333333333334,
+        "a2": 0.75,
+        "a3": 0.5833333333333334
+      },
+      "90": {
+        "a1": 0.75,
+        "a2": 0.8333333333333334,
+        "a3": 0.6666666666666666
+      },
+      "95": {
+        "a1": 0.8333333333333334,
+        "a2": 0.9166666666666666,
+        "a3": 0.8333333333333334
+      }
+    },
+    "mean_width_90": {
+      "a1": 0.14108445677634116,
+      "a2": 0.04321386146577335,
+      "a3": 0.17926428765329963
+    },
+    "calibration_error_90": {
+      "a1": 0.31666666666666665,
+      "a2": 0.4,
+      "a3": 0.31666666666666665
+    },
+    "bias": {
+      "a1": 0.011589761683460598,
+      "a2": -0.01548306979324171,
+      "a3": 0.07213363092223224
+    },
+    "variance": {
+      "a1": 0.006538262693739492,
+      "a2": 0.0003806197422701987,
+      "a3": 0.004029781368122569
+    },
+    "trials": 12,
+    "n_ensemble": 5
+  },
+  "constraints_ablation": {
+    "truth": {
+      "positivity": true,
+      "monotonic_temperature": true,
+      "energy_balance_ok": true,
+      "current_continuity_ok": false,
+      "force_equilibrium_ok": true,
+      "dimensional_consistency_ok": true,
+      "limiting_behavior_ok": true,
+      "robin_energy_residual": 0.08693550667934045,
+      "continuity_residual": 0.4058367444140268,
+      "force_equilibrium_residual": 0.06938122945048963,
+      "all_passed": false,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "taxonomy": {
+        "enforced_architecturally_in_training": [
+          "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+        ],
+        "soft_penalties_in_training": [
+          "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+          "robin_heat_flux (boundary residual)"
+        ],
+        "post_hoc_checks": [
+          "positivity",
+          "monotonic_temperature",
+          "energy_balance",
+          "current_continuity",
+          "force_equilibrium",
+          "dimensional_consistency",
+          "limiting_behavior"
+        ]
+      },
+      "admissible_full": false,
+      "admissible_ablate_positivity": false,
+      "admissible_ablate_monotonicity": false,
+      "admissible_ablate_dimensional": false,
+      "admissible_ablate_energy": false,
+      "admissible_ablate_continuity": true
+    },
+    "negative_mobility_decoy": {
+      "positivity": false,
+      "monotonic_temperature": true,
+      "energy_balance_ok": true,
+      "current_continuity_ok": false,
+      "force_equilibrium_ok": true,
+      "dimensional_consistency_ok": true,
+      "limiting_behavior_ok": true,
+      "robin_energy_residual": 0.0684034904641424,
+      "continuity_residual": 0.31103438908119485,
+      "force_equilibrium_residual": 0.061892616261407796,
+      "all_passed": false,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "taxonomy": {
+        "enforced_architecturally_in_training": [
+          "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+        ],
+        "soft_penalties_in_training": [
+          "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+          "robin_heat_flux (boundary residual)"
+        ],
+        "post_hoc_checks": [
+          "positivity",
+          "monotonic_temperature",
+          "energy_balance",
+          "current_continuity",
+          "force_equilibrium",
+          "dimensional_consistency",
+          "limiting_behavior"
+        ]
+      },
+      "admissible_full": false,
+      "admissible_ablate_positivity": false,
+      "admissible_ablate_monotonicity": false,
+      "admissible_ablate_dimensional": false,
+      "admissible_ablate_energy": false,
+      "admissible_ablate_continuity": false
+    },
+    "wrong_temp_dependence_decoy": {
+      "positivity": true,
+      "monotonic_temperature": false,
+      "energy_balance_ok": true,
+      "current_continuity_ok": false,
+      "force_equilibrium_ok": true,
+      "dimensional_consistency_ok": true,
+      "limiting_behavior_ok": true,
+      "robin_energy_residual": 0.09988564639023868,
+      "continuity_residual": 0.48347210349054154,
+      "force_equilibrium_residual": 0.07535278825839327,
+      "all_passed": false,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "taxonomy": {
+        "enforced_architecturally_in_training": [
+          "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+        ],
+        "soft_penalties_in_training": [
+          "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+          "robin_heat_flux (boundary residual)"
+        ],
+        "post_hoc_checks": [
+          "positivity",
+          "monotonic_temperature",
+          "energy_balance",
+          "current_continuity",
+          "force_equilibrium",
+          "dimensional_consistency",
+          "limiting_behavior"
+        ]
+      },
+      "admissible_full": false,
+      "admissible_ablate_positivity": false,
+      "admissible_ablate_monotonicity": false,
+      "admissible_ablate_dimensional": false,
+      "admissible_ablate_energy": false,
+      "admissible_ablate_continuity": false
+    },
+    "wrong_stress_interaction_decoy": {
+      "positivity": true,
+      "monotonic_temperature": false,
+      "energy_balance_ok": true,
+      "current_continuity_ok": false,
+      "force_equilibrium_ok": true,
+      "dimensional_consistency_ok": true,
+      "limiting_behavior_ok": false,
+      "robin_energy_residual": 0.113966990037768,
+      "continuity_residual": 0.5977254981209953,
+      "force_equilibrium_residual": 0.08219012493521172,
+      "all_passed": false,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "taxonomy": {
+        "enforced_architecturally_in_training": [
+          "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+        ],
+        "soft_penalties_in_training": [
+          "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+          "robin_heat_flux (boundary residual)"
+        ],
+        "post_hoc_checks": [
+          "positivity",
+          "monotonic_temperature",
+          "energy_balance",
+          "current_continuity",
+          "force_equilibrium",
+          "dimensional_consistency",
+          "limiting_behavior"
+        ]
+      },
+      "admissible_full": false,
+      "admissible_ablate_positivity": false,
+      "admissible_ablate_monotonicity": false,
+      "admissible_ablate_dimensional": false,
+      "admissible_ablate_energy": false,
+      "admissible_ablate_continuity": false
+    },
+    "dimensionally_inconsistent_decoy": {
+      "positivity": true,
+      "monotonic_temperature": true,
+      "energy_balance_ok": true,
+      "current_continuity_ok": false,
+      "force_equilibrium_ok": true,
+      "dimensional_consistency_ok": false,
+      "limiting_behavior_ok": true,
+      "robin_energy_residual": 0.08660003689574075,
+      "continuity_residual": 0.40266380029277943,
+      "force_equilibrium_residual": 0.06916062341967558,
+      "all_passed": false,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "taxonomy": {
+        "enforced_architecturally_in_training": [
+          "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+        ],
+        "soft_penalties_in_training": [
+          "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+          "robin_heat_flux (boundary residual)"
+        ],
+        "post_hoc_checks": [
+          "positivity",
+          "monotonic_temperature",
+          "energy_balance",
+          "current_continuity",
+          "force_equilibrium",
+          "dimensional_consistency",
+          "limiting_behavior"
+        ]
+      },
+      "admissible_full": false,
+      "admissible_ablate_positivity": false,
+      "admissible_ablate_monotonicity": false,
+      "admissible_ablate_dimensional": false,
+      "admissible_ablate_energy": false,
+      "admissible_ablate_continuity": false
+    },
+    "energy_violation_decoy": {
+      "positivity": true,
+      "monotonic_temperature": true,
+      "energy_balance_ok": false,
+      "current_continuity_ok": false,
+      "force_equilibrium_ok": true,
+      "dimensional_consistency_ok": true,
+      "limiting_behavior_ok": true,
+      "robin_energy_residual": 0.4133375568039397,
+      "continuity_residual": 0.4058367444140268,
+      "force_equilibrium_residual": 0.06938122945048963,
+      "all_passed": false,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "taxonomy": {
+        "enforced_architecturally_in_training": [
+          "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+        ],
+        "soft_penalties_in_training": [
+          "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+          "robin_heat_flux (boundary residual)"
+        ],
+        "post_hoc_checks": [
+          "positivity",
+          "monotonic_temperature",
+          "energy_balance",
+          "current_continuity",
+          "force_equilibrium",
+          "dimensional_consistency",
+          "limiting_behavior"
+        ]
+      },
+      "admissible_full": false,
+      "admissible_ablate_positivity": false,
+      "admissible_ablate_monotonicity": false,
+      "admissible_ablate_dimensional": false,
+      "admissible_ablate_energy": false,
+      "admissible_ablate_continuity": false
+    },
+    "continuity_violation_decoy": {
+      "positivity": true,
+      "monotonic_temperature": true,
+      "energy_balance_ok": true,
+      "current_continuity_ok": false,
+      "force_equilibrium_ok": true,
+      "dimensional_consistency_ok": true,
+      "limiting_behavior_ok": true,
+      "robin_energy_residual": 0.08693550667934045,
+      "continuity_residual": 1.0058367444140268,
+      "force_equilibrium_residual": 0.06938122945048963,
+      "all_passed": false,
+      "onsager_note": "Onsager reciprocity (L_ij = L_ji) applies to near-equilibrium linear irreversible-thermodynamics constitutive fluxes (e.g. coupled Peltier-Seebeck or Dufour-Soret matrices), NOT to nonlinear device-level effective mobility closures mu(T, sigma).",
+      "taxonomy": {
+        "enforced_architecturally_in_training": [
+          "positivity (LearnableCoupling softplus lower bound >= 0.05)"
+        ],
+        "soft_penalties_in_training": [
+          "monotonic_temperature (ReLU(dmu/dtheta)^2)",
+          "robin_heat_flux (boundary residual)"
+        ],
+        "post_hoc_checks": [
+          "positivity",
+          "monotonic_temperature",
+          "energy_balance",
+          "current_continuity",
+          "force_equilibrium",
+          "dimensional_consistency",
+          "limiting_behavior"
+        ]
+      },
+      "admissible_full": false,
+      "admissible_ablate_positivity": false,
+      "admissible_ablate_monotonicity": false,
+      "admissible_ablate_dimensional": false,
+      "admissible_ablate_energy": false,
+      "admissible_ablate_continuity": true
+    }
+  },
+  "oed": {
+    "policies": {
+      "D-optimal": {
+        "order": [
+          11,
+          15,
+          10,
+          9,
+          7,
+          8,
+          14,
+          13,
+          5,
+          4,
+          6,
+          2,
+          3,
+          0,
+          1,
+          12
+        ],
+        "max_rel_se_curve": [
+          0.4469712897512036,
+          0.30087964841057,
+          0.12170612778469103,
+          0.10076014706250216,
+          0.09296963350612192,
+          0.09252022512522096,
+          0.08785460996779909,
+          0.08746897755142694,
+          0.08722237061685446,
+          0.08602108745582376,
+          0.08520197168717743,
+          0.08515562063848563,
+          0.085004079193872,
+          0.08488964906928861,
+          0.08478525739558382,
+          0.08474944880568268
+        ],
+        "n_to_target": 3
+      },
+      "model_discrimination": {
+        "order": [
+          15,
+          11,
+          8,
+          10,
+          13,
+          14,
+          5,
+          7,
+          9,
+          2,
+          4,
+          6,
+          1,
+          12,
+          3,
+          0
+        ],
+        "max_rel_se_curve": [
+          1.2934286010969973,
+          0.30087964841057,
+          0.2301823733364898,
+          0.12013157649191829,
+          0.11881206543970478,
+          0.10980882634825431,
+          0.10883088291277605,
+          0.09835546981623579,
+          0.08722237061685481,
+          0.08716989091791506,
+          0.08597236402928102,
+          0.08515562063848575,
+          0.08505014670605494,
+          0.08501397399019553,
+          0.08486325908412984,
+          0.08474944880568282
+        ],
+        "n_to_target": 3
+      },
+      "random": {
+        "order": [
+          12,
+          13,
+          14,
+          11,
+          0,
+          4,
+          2,
+          7,
+          6,
+          15,
+          3,
+          10,
+          5,
+          8,
+          1,
+          9
+        ],
+        "max_rel_se_curve": [
+          144.80203081128823,
+          5.020910335820342,
+          0.8635455624927652,
+          0.21168023772133449,
+          0.209295207191923,
+          0.18627780585430523,
+          0.18451653973079454,
+          0.13142396386620409,
+          0.12705169196357402,
+          0.12451376534948212,
+          0.12392377346669975,
+          0.0957746436126842,
+          0.09530031514853274,
+          0.09469413578065013,
+          0.09453976544887253,
+          0.08474944880568237
+        ],
+        "n_to_target": 4
+      },
+      "grid": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_rel_se_curve": [
+          155.45400681524546,
+          5.799721633310886,
+          1.5593505424318232,
+          1.2331587764892535,
+          0.9654735094167204,
+          0.5658378136148297,
+          0.48753218155648764,
+          0.3894443621462257,
+          0.2211107425700424,
+          0.1799121639417636,
+          0.16649260587624548,
+          0.0932864821703182,
+          0.09322209520905132,
+          0.09017517814897578,
+          0.08500077692397645,
+          0.08474944880568255
+        ],
+        "n_to_target": 9
+      },
+      "passive": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "max_rel_se_curve": [
+          155.45400681524546,
+          5.799721633310886,
+          1.5593505424318232,
+          1.2331587764892535,
+          0.9654735094167204,
+          0.5658378136148297,
+          0.48753218155648764,
+          0.3894443621462257,
+          0.2211107425700424,
+          0.1799121639417636,
+          0.16649260587624548,
+          0.0932864821703182
+        ],
+        "n_to_target": 9
+      }
+    },
+    "failure_case_passive_10pct_max_rel_se": 0.9328648216370861,
+    "failure_case_identifiable": false
+  },
+  "top_recommended_experiment": {
+    "label": "Add displacement + stress-coupled sweep (12V, clamped+35MPa)",
+    "kind": "add_displacement",
+    "d_opt_gain": 4.676663028724814
+  },
+  "closed_loop": [
+    {
+      "iteration": 0,
+      "n_experiments": 3,
+      "n_sensors": 4,
+      "coeffs": {
+        "a1": -0.5440514051037664,
+        "a2": 0.3033635906578716,
+        "a3": -0.09740853414284209
+      },
+      "expr": "-0.0978*sigma*theta + 0.3044*sigma - 0.5484*theta + 1.0003",
+      "pysr_expr": "0.2962281*sigma - 0.47595981*theta + 0.99425834",
+      "overall_identifiability": "Partially identifiable",
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Non-identifiable"
+      },
+      "condition_number": 3040.088974475377,
+      "cramer_rao_se": {
+        "a1": 0.10102027974645723,
+        "a2": 0.05562980170959703,
+        "a3": 0.23604198212970132
+      },
+      "max_rel_se": 2.423216653517894,
+      "recommended_next": "Add displacement + stress-coupled sweep (12V, clamped+35MPa)",
+      "stop_reason": null
+    },
+    {
+      "iteration": 1,
+      "n_experiments": 4,
+      "n_sensors": 4,
+      "coeffs": {
+        "a1": -0.38661046387845627,
+        "a2": 0.3911392804920544,
+        "a3": -0.288788402600014
+      },
+      "expr": "-0.2887*sigma*theta + 0.39*sigma - 0.3829*theta + 0.9984",
+      "pysr_expr": "0.3603443*sigma - 0.13238415*theta + 0.97250134",
+      "overall_identifiability": "Partially identifiable",
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Partially identifiable"
+      },
+      "condition_number": 7305.946175131937,
+      "cramer_rao_se": {
+        "a1": 0.025512625795867626,
+        "a2": 0.021528562561634903,
+        "a3": 0.10478096253993434
+      },
+      "max_rel_se": 0.36282953746262825,
+      "recommended_next": "Change ambient T (8V, Tamb=370K, free)",
+      "stop_reason": null
+    },
+    {
+      "iteration": 2,
+      "n_experiments": 5,
+      "n_sensors": 4,
+      "coeffs": {
+        "a1": -0.44017695945325264,
+        "a2": 0.3439435421247911,
+        "a3": -0.065978245822238
+      },
+      "expr": "0.0354*sigma**2 - 0.1333*sigma*theta + 0.4306*sigma - 0.1405*theta**2 - 0.447*theta + 1.0317",
+      "pysr_expr": "0.035681203*sigma**2 + 0.41443175*sigma + 0.9653705217693",
+      "overall_identifiability": "Partially identifiable",
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Partially identifiable"
+      },
+      "condition_number": 844.0262574026215,
+      "cramer_rao_se": {
+        "a1": 0.01095976265180169,
+        "a2": 0.005908519435809209,
+        "a3": 0.034196070113749255
+      },
+      "max_rel_se": 0.5182931083963959,
+      "recommended_next": "Change voltage (14V, Tamb=300K, free)",
+      "stop_reason": null
+    },
+    {
+      "iteration": 3,
+      "n_experiments": 6,
+      "n_sensors": 4,
+      "coeffs": {
+        "a1": -0.43209059702155544,
+        "a2": 0.3393753522923959,
+        "a3": -0.04864889483450014
+      },
+      "expr": "0.0353*sigma**2 - 0.1243*sigma*theta + 0.4284*sigma - 0.1316*theta**2 - 0.4492*theta + 1.0315",
+      "pysr_expr": "0.2962044*sigma + 0.8997433",
+      "overall_identifiability": "Partially identifiable",
+      "term_status": {
+        "a1": "Identifiable",
+        "a2": "Identifiable",
+        "a3": "Non-identifiable"
+      },
+      "condition_number": 754.0976840538381,
+      "cramer_rao_se": {
+        "a1": 0.007670038270509537,
+        "a2": 0.0055857855538477596,
+        "a3": 0.029289440553995492
+      },
+      "max_rel_se": 0.6020576757937863,
+      "recommended_next": null,
+      "stop_reason": null
+    }
+  ],
+  "validation": {
+    "level1_twin_unseen_nrmse": 0.006147700202923675,
+    "level1_model_b_unseen_nrmse": 0.314350734491927,
+    "level2_independent_solver_unseen_nrmse": 0.0055020787306386395,
+    "level2_by_mesh": {
+      "9x9": {
+        "ai_vs_model_a_nrmse": 0.0055020787306386395,
+        "model_b_vs_model_a_nrmse": 0.3188065290365099
+      },
+      "11x11": {
+        "ai_vs_model_a_nrmse": 0.005599509593250599,
+        "model_b_vs_model_a_nrmse": 0.30501010999883676
+      }
+    },
+    "level3": {
+      "real_data_validated": false,
+      "n_rows": 4,
+      "is_synthetic_template": true,
+      "status": "Synthetic template CSV only (no real hardware measurements)."
+    }
+  },
+  "generalization": {
+    "interpolation_val_nrmse": 0.0027297570386724088,
+    "high_regime_nrmse": 0.006147700202923675,
+    "extrapolation_high_v": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 0.2458962725086794,
+      "ai_discovered_nrmse": 0.004341643627932124
+    },
+    "extrapolation_high_t": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 0.6421225337338042,
+      "ai_discovered_nrmse": 0.011159459994173115
+    },
+    "extrapolation_combined": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 2.321232126870402,
+      "ai_discovered_nrmse": 0.0383593038249512
+    },
+    "geometry_bc_transfer": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 0.3887965797328131,
+      "ai_discovered_nrmse": 0.005210546190686804
+    },
+    "geometry_bc_transfer_nrmse": 0.005210546190686804,
+    "sensor_layout_transfer_nrmse": 0.006147700202923675,
+    "mesh_refinement_transfer": {
+      "model_a_self_nrmse": 0.0,
+      "model_b_nrmse": 0.2790475904977801,
+      "ai_discovered_nrmse": 0.005665113487153552
+    },
+    "independent_solver_transfer_nrmse": 0.006306350965621533
+  },
+  "scaling": {
+    "coarse_coeffs": {
+      "a1": -0.37624407774053104,
+      "a2": 0.32662000670682023,
+      "a3": 0.021786426981667887
+    },
+    "fine_grid_test_nrmse": 0.01047682547679402,
+    "float32_id_check": 0.5709290504455566,
+    "float64_id_check": 0.5709296966688959,
+    "float32_vs_float64_rel_diff": 1.1318790090160332e-06
+  },
+  "plots": [
+    "results_final\\plots\\true_vs_recovered_coupling.png",
+    "results_final\\plots\\model_a_vs_b_discrepancy.png",
+    "results_final\\plots\\error_vs_noise_and_sensors.png",
+    "results_final\\plots\\identifiability_map.png",
+    "results_final\\plots\\profile_likelihoods.png",
+    "results_final\\plots\\ensemble_term_frequency.png",
+    "results_final\\plots\\calibration_curve.png",
+    "results_final\\plots\\constraint_ablation_decoy.png",
+    "results_final\\plots\\active_learning_efficiency.png",
+    "results_final\\plots\\closed_loop_trajectory.png"
+  ]
+}

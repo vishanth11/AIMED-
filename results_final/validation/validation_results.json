@@ -1,0 +1,21 @@
+{
+  "level1_twin_unseen_nrmse": 0.006147700202923675,
+  "level1_model_b_unseen_nrmse": 0.314350734491927,
+  "level2_independent_solver_unseen_nrmse": 0.0055020787306386395,
+  "level2_by_mesh": {
+    "9x9": {
+      "ai_vs_model_a_nrmse": 0.0055020787306386395,
+      "model_b_vs_model_a_nrmse": 0.3188065290365099
+    },
+    "11x11": {
+      "ai_vs_model_a_nrmse": 0.005599509593250599,
+      "model_b_vs_model_a_nrmse": 0.30501010999883676
+    }
+  },
+  "level3": {
+    "real_data_validated": false,
+    "n_rows": 4,
+    "is_synthetic_template": true,
+    "status": "Synthetic template CSV only (no real hardware measurements)."
+  }
+}

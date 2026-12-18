@@ -1,0 +1,117 @@
+{
+  "experiment_a": {
+    "coeffs": {
+      "a1": -0.44999999999999996,
+      "a2": 0.3500000000000001,
+      "a3": -0.12000000000000018
+    },
+    "rel_errors": {
+      "a1": 1.2335811384723962e-16,
+      "a2": 3.1720657846433045e-16,
+      "a3": 1.503427012513233e-15
+    }
+  },
+  "experiment_b": [
+    {
+      "experiment": "Experiment C (very sparse)",
+      "n_sensors": 1,
+      "coeffs": {
+        "a1": -0.36380811039132077,
+        "a2": 0.3734049582754047,
+        "a3": 0.035558300515321384
+      },
+      "coeff_rel_errors": {
+        "a1": 0.19153753246373165,
+        "a2": 0.06687130935829923,
+        "a3": 1.2963191709610116
+      },
+      "theta_field_nrmse": 0.06001421415706079,
+      "sigma_h_field_nrmse": 0.11098497653063043,
+      "sensor_residual_nrmse": 0.16504075119329537,
+      "pde_continuity_residual": 0.34520983221886153,
+      "identifiability_status": "Partially identifiable",
+      "cramer_rao_se": {
+        "a1": 0.07180361885459723,
+        "a2": 0.02508233994242453,
+        "a3": 0.07720904894743462
+      },
+      "status": "insufficient information"
+    },
+    {
+      "experiment": "Experiment C (very sparse)",
+      "n_sensors": 2,
+      "coeffs": {
+        "a1": -0.4106840330225295,
+        "a2": 0.3538890457999365,
+        "a3": 0.09815934084864317
+      },
+      "coeff_rel_errors": {
+        "a1": 0.08736881550549007,
+        "a2": 0.011111559428390119,
+        "a3": 1.8179945070720265
+      },
+      "theta_field_nrmse": 0.06146776945774315,
+      "sigma_h_field_nrmse": 0.10290968499324248,
+      "sensor_residual_nrmse": 0.17379347282578508,
+      "pde_continuity_residual": 0.3422533744593491,
+      "identifiability_status": "Partially identifiable",
+      "cramer_rao_se": {
+        "a1": 0.06697906733556253,
+        "a2": 0.023200845183726827,
+        "a3": 0.07121977137109597
+      },
+      "status": "insufficient information"
+    },
+    {
+      "experiment": "Experiment B (hidden fields)",
+      "n_sensors": 4,
+      "coeffs": {
+        "a1": -0.44786797704906256,
+        "a2": 0.3692461026260414,
+        "a3": -0.05026505169126106
+      },
+      "coeff_rel_errors": {
+        "a1": 0.0047378287798610025,
+        "a2": 0.05498886464583266,
+        "a3": 0.5811245692394912
+      },
+      "theta_field_nrmse": 0.07494849116489126,
+      "sigma_h_field_nrmse": 0.1509728872950416,
+      "sensor_residual_nrmse": 0.1780776630774185,
+      "pde_continuity_residual": 0.3442982712606226,
+      "identifiability_status": "Partially identifiable",
+      "cramer_rao_se": {
+        "a1": 0.037884885628315525,
+        "a2": 0.014331932693210515,
+        "a3": 0.04568045781065685
+      },
+      "status": "insufficient information"
+    },
+    {
+      "experiment": "Experiment B (hidden fields)",
+      "n_sensors": 6,
+      "coeffs": {
+        "a1": -0.4250015150896932,
+        "a2": 0.338040728044822,
+        "a3": 0.159724176434072
+      },
+      "coeff_rel_errors": {
+        "a1": 0.0555521886895707,
+        "a2": 0.03416934844336567,
+        "a3": 2.331034803617267
+      },
+      "theta_field_nrmse": 0.08005997793688929,
+      "sigma_h_field_nrmse": 0.1690494457087692,
+      "sensor_residual_nrmse": 0.17473557737580664,
+      "pde_continuity_residual": 0.34118853264920357,
+      "identifiability_status": "Partially identifiable",
+      "cramer_rao_se": {
+        "a1": 0.03642025734511195,
+        "a2": 0.013776628991675583,
+        "a3": 0.04393686588042404
+      },
+      "status": "insufficient information"
+    }
+  ],
+  "failure_sensor_count": 1
+}
