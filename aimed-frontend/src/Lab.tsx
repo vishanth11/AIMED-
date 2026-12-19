@@ -1,31 +1,70 @@
 import { useEffect, useRef, useState } from "react";
-import { Minus, Plus, Maximize, Layers3, Play, Download } from "lucide-react";
-import { Device, layers } from "./Device";
-import { request, download, useSchema } from "./api";
+import { Minus, Plus, Maximize, Layers3, Play, Download, Cpu } from "lucide-react";
+import { Device, getDeviceLayers, getDeviceSpec, type BlueprintData } from "./Device";
+import { request, download, useDeviceDetail, useSchema } from "./api";
 import type { Run } from "./contracts";
-const details = [
-  "Bottom electrical terminal",
-  "Heavily doped n-type base",
-  "Lightly doped n-type region",
-  "P-type body region",
-  "Heavily doped n-type source",
-  "Insulator beneath the gate",
-  "Gate control terminal",
-  "Upper electrical terminal",
-];
-export function Viewer() {
-  const [sel, S] = useState("N− drift"),
+
+export type LabConfig = {
+  vds_V: number;
+  vgs_V: number;
+  tamb_K: number;
+  top_traction_MPa: number;
+  side_mode: string;
+};
+
+export function Viewer({
+  designId = "sic_planar_mosfet",
+  onInspect,
+}: {
+  designId?: string;
+  onInspect?: (info: { deviceId: string; deviceName: string; selectedRegion: string; regionDetail: string }) => void;
+}) {
+  const detailQuery = useDeviceDetail(designId);
+  const detail = detailQuery.data;
+  const blueprint = detail?.geometry_blueprint as BlueprintData | undefined;
+  const spec = getDeviceSpec(designId, blueprint);
+  const activeLayers = getDeviceLayers(designId, blueprint);
+  const [sel, S] = useState(activeLayers[0]?.name || "N− drift"),
     [zoom, Z] = useState(1),
     [exp, E] = useState(false),
     [hide, H] = useState<string[]>([]),
     [pan, P] = useState([0, 0]);
   const drag = useRef<number[] | null>(null);
+
+  useEffect(() => {
+    const first = activeLayers[0]?.name || "";
+    if (!activeLayers.some((l) => l.name === sel)) {
+      S(first);
+    }
+  }, [designId, detail?.id]);
+
+  const currentLayer = activeLayers.find((l) => l.name === sel) || activeLayers[0];
+
+  useEffect(() => {
+    if (currentLayer) {
+      onInspect?.({
+        deviceId: designId,
+        deviceName: detail?.name || spec.label,
+        selectedRegion: currentLayer.name,
+        regionDetail: currentLayer.detail,
+      });
+    }
+  }, [designId, detail?.name, spec.label, currentLayer?.name, currentLayer?.detail]);
+
   return (
     <section className="panel">
       <div className="panelhead">
-        <h3>Device cross-section</h3>
-        <span className="tag">Schematic</span>
+        <div>
+          <small>ARCHITECTURE EXPLORER · {(detail?.category || "device").replace(/_/g, " ").toUpperCase()}</small>
+          <h3>{detail?.name || spec.label}</h3>
+        </div>
+        <span className="tag">{detail?.design_level || "Schematic"}</span>
       </div>
+      {detail?.operating_principle && (
+        <div className="inset" style={{ paddingTop: 12, paddingBottom: 12, borderBottom: "1px solid #2c353e" }}>
+          <p>{detail.operating_principle}</p>
+        </div>
+      )}
       <div
         className="viewport"
         onPointerDown={(e) => {
@@ -43,8 +82,10 @@ export function Viewer() {
           style={{ transform: "translate(" + pan[0] + "px," + pan[1] + "px)" }}
         >
           <Device
+            designId={designId}
+            blueprint={blueprint}
             select={S}
-            selected={sel}
+            selected={currentLayer?.name || sel}
             explode={exp}
             zoom={zoom}
             hidden={hide}
@@ -73,31 +114,44 @@ export function Viewer() {
         <button onClick={() => E(!exp)}>
           <Layers3 /> {exp ? "Assemble" : "Explode"} layers
         </button>
+        <a className="btn" href="#/library">
+          <Cpu /> Switch chip
+        </a>
       </div>
       <div className="inset">
         <small>REGION INSPECTOR</small>
-        <h3>{sel}</h3>
+        <h3>{currentLayer?.name || sel}</h3>
         <p>
-          {details[layers.indexOf(sel)]}. Physical dimensions require a device
-          record.
+          {currentLayer?.detail || "Structural region"}.{" "}
+          {detail?.physics_modules?.length
+            ? `Coupled physics: ${detail.physics_modules.join(", ")}.`
+            : "Physical dimensions require a calibrated device record."}
         </p>
-        <details>
-          <summary>Layer visibility</summary>
-          {layers.map((l) => (
-            <label key={l}>
+        <details open>
+          <summary>Layers &amp; visibility ({activeLayers.length} regions)</summary>
+          {activeLayers.map((l) => (
+            <div key={l.name} style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
               <input
                 type="checkbox"
-                checked={!hide.includes(l)}
+                checked={!hide.includes(l.name)}
+                aria-label={`Show ${l.name}`}
                 onChange={() =>
                   H(
-                    hide.includes(l)
-                      ? hide.filter((x) => x !== l)
-                      : [...hide, l],
+                    hide.includes(l.name)
+                      ? hide.filter((x) => x !== l.name)
+                      : [...hide, l.name],
                   )
                 }
-              />{" "}
-              {l}
-            </label>
+              />
+              <button
+                type="button"
+                className={currentLayer?.name === l.name ? "primary" : ""}
+                style={{ padding: "3px 9px", fontSize: 12 }}
+                onClick={() => S(l.name)}
+              >
+                {l.name}
+              </button>
+            </div>
           ))}
         </details>
       </div>
@@ -177,9 +231,15 @@ export function Field({ run }: { run: Run }) {
     </div>
   );
 }
-export function Lab({ save }: { save: (e: Entry) => void }) {
+export function Lab({
+  save,
+  onContextUpdate,
+}: {
+  save: (e: Entry) => void;
+  onContextUpdate?: (cfg: LabConfig, run: Entry | null) => void;
+}) {
   const api = useSchema();
-  const [cfg, Q] = useState({
+  const [cfg, Q] = useState<LabConfig>({
       vds_V: 8,
       vgs_V: 12,
       tamb_K: 300,
@@ -191,6 +251,9 @@ export function Lab({ save }: { save: (e: Entry) => void }) {
     [err, X] = useState("");
   const ctrl = useRef<AbortController | null>(null);
   useEffect(() => () => ctrl.current?.abort(), []);
+  useEffect(() => {
+    onContextUpdate?.(cfg, run);
+  }, [cfg, run]);
   async function execute() {
     if (ctrl.current) return;
     ctrl.current = new AbortController();

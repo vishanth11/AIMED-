@@ -91,6 +91,28 @@ try {
     await page.locator("svg.editor").waitFor();
   });
 
+  await test("Device library renders distinct chip structures", async () => {
+    await go("library");
+    await page.locator(".catalog-grid .catalog").first().waitFor();
+    const svgs = await page.locator(".catalog-grid .catalog svg.device").evaluateAll((els) =>
+      els.slice(0, 12).map((el) => el.querySelectorAll("polygon").length + ":" + el.getAttribute("aria-label")),
+    );
+    assert.ok(new Set(svgs).size >= 6, `Expected distinct chip SVGs, got: ${svgs.join(", ")}`);
+    await go("device?id=finfet");
+    await page.getByRole("heading", { name: "FinFET", exact: false }).first().waitFor();
+    await page.getByRole("button", { name: "Fin channel" }).last().click();
+    await page.getByRole("heading", { name: "Fin channel" }).waitFor();
+  });
+
+  await test("Gemini reasoning overlay explains what and why", async () => {
+    await page.getByRole("button", { name: "Open Gemini reasoning assistant" }).click();
+    await page.getByRole("dialog", { name: "Gemini reasoning overlay" }).waitFor();
+    await page.getByRole("button", { name: /Analyze view/i }).click();
+    await page.getByText("WHAT IS HAPPENING", { exact: true }).waitFor({ timeout: 15000 });
+    await page.getByText("WHY IT IS HAPPENING", { exact: true }).waitFor({ timeout: 15000 });
+    await page.getByRole("button", { name: /Show thinking/i }).click();
+  });
+
   assert.deepEqual(failures, []);
   console.log(count + " passed");
 } finally {

@@ -1,6 +1,8 @@
-import { useState } from "react";
-import { download } from "./api";
-type Region = {
+import { useEffect, useState } from "react";
+import { download, useDevices, type DeviceSummary } from "./api";
+import { Device, getDeviceSpec } from "./Device";
+
+export type Region = {
   id: string;
   name: string;
   x: number;
@@ -10,23 +12,34 @@ type Region = {
   material: string;
   doping: string;
   terminal: string;
+  role?: string;
 };
-type Draft = {
+
+export type Draft = {
   id: string;
   name: string;
+  templateId?: string;
+  backendDesignId?: string;
   version: number;
   date: string;
   regions: Region[];
 };
+
 const key = "aimed.schematic.designs";
-function read(): Draft[] {
+
+export function readDrafts(): Draft[] {
   try {
     return JSON.parse(localStorage.getItem(key) || "[]");
   } catch {
     return [];
   }
 }
-const seed = [
+
+export function saveDrafts(v: Draft[]) {
+  localStorage.setItem(key, JSON.stringify(v));
+}
+
+const seed: Region[] = [
   "N+ substrate",
   "N− drift",
   "P-body",
@@ -44,23 +57,113 @@ const seed = [
   doping: "",
   terminal: "",
 }));
-export default function Studio({ page }: { page: string }) {
-  const [list, L] = useState(read),
+
+export function regionsFromDevice(device?: DeviceSummary): Region[] {
+  if (!device) return structuredClone(seed);
+  const shapes = device.geometry_blueprint?.shapes || [];
+  if (shapes.length) {
+    const cw = device.geometry_blueprint?.coordinate_space?.width || 1000;
+    const ch = device.geometry_blueprint?.coordinate_space?.height || 700;
+    return shapes.map((s, i) => ({
+      id: s.shape_id || `${device.id}-${i}`,
+      name: (s.region_id || s.block_id || s.shape_id || `Region ${i + 1}`).replace(/_/g, " "),
+      x: Math.round((s.x / cw) * 280 + 10),
+      y: Math.round((s.y / ch) * 156 + 12),
+      width: Math.max(12, Math.round((s.width / cw) * 280)),
+      height: Math.max(8, Math.round((s.height / ch) * 156)),
+      material: (device.material_slots && device.material_slots[i % device.material_slots.length]) || "",
+      doping: "",
+      terminal: "",
+      role: s.role,
+    }));
+  }
+  const spec = getDeviceSpec(device.id);
+  return spec.blocks.map((blk, i) => ({
+    id: `${device.id}-${i}`,
+    name: blk.name,
+    x: Math.round((blk.x / 225) * 260 + 20),
+    y: Math.round((1 - (blk.z + blk.h) / 105) * 140 + 15),
+    width: Math.max(14, Math.round((blk.w / 225) * 260)),
+    height: Math.max(8, Math.round((blk.h / 105) * 140)),
+    material: "",
+    doping: "",
+    terminal: "",
+  }));
+}
+
+export function createDraftFromDevice(
+  device: DeviceSummary,
+  customName?: string,
+  backendDesignId?: string,
+): Draft {
+  const id = crypto.randomUUID();
+  const draft: Draft = {
+    id,
+    name: (customName || `${device.name} copy`).trim(),
+    templateId: device.id,
+    backendDesignId,
+    version: 1,
+    date: new Date().toISOString(),
+    regions: regionsFromDevice(device),
+  };
+  const current = readDrafts();
+  saveDrafts([...current, draft]);
+  sessionStorage.setItem("aimed.edit", id);
+  return draft;
+}
+
+const COLORS = [
+  "#52768e",
+  "#4597a6",
+  "#9983b6",
+  "#77b49a",
+  "#bfd7d7",
+  "#c89759",
+  "#e69d73",
+  "#79b2e8",
+];
+
+export default function Studio({
+  page,
+  onDraftChange,
+}: {
+  page: string;
+  onDraftChange?: (draft: Draft, selectedRegion?: Region) => void;
+}) {
+  const devicesQuery = useDevices("");
+  const devices = devicesQuery.data?.items || [];
+  const [list, L] = useState(readDrafts),
     [draft, D] = useState<Draft>(
       () =>
-        read().find((x) => x.id === sessionStorage.getItem("aimed.edit")) || {
+        readDrafts().find((x) => x.id === sessionStorage.getItem("aimed.edit")) || {
           id: crypto.randomUUID(),
           name: "Planar MOSFET sketch",
+          templateId: "sic_planar_mosfet",
           version: 0,
           date: "",
           regions: structuredClone(seed),
         },
     ),
-    [sel, S] = useState("1"),
+    [addTemplateId, setAddTemplateId] = useState("sic_planar_mosfet"),
+    [sel, S] = useState(() => draft.regions[0]?.id || "1"),
     [past, P] = useState<Draft[]>([]),
     [future, F] = useState<Draft[]>([]),
     [msg, M] = useState("");
+
+  useEffect(() => {
+    const edited = readDrafts().find((x) => x.id === sessionStorage.getItem("aimed.edit"));
+    if (edited && edited.id !== draft.id) {
+      D(edited);
+      S(edited.regions[0]?.id || "");
+    }
+  }, [page]);
+
   const r = draft.regions.find((x) => x.id === sel);
+
+  useEffect(() => {
+    onDraftChange?.(draft, r);
+  }, [draft, r?.id, r?.name, r?.x, r?.y, r?.width, r?.height, r?.material]);
+
   function change(v: Draft) {
     P([...past, draft]);
     F([]);
@@ -74,19 +177,20 @@ export default function Studio({ page }: { page: string }) {
     });
   }
   function persist(v: Draft[]) {
-    localStorage.setItem(key, JSON.stringify(v));
+    saveDrafts(v);
     L(v);
   }
   function open(id: string) {
     sessionStorage.setItem("aimed.edit", id);
     location.hash = "/studio";
   }
+
   if (page === "designs")
     return (
       <section className="panel inset">
         <small>BROWSER WORKSPACE</small>
         <h3>Local schematic drafts</h3>
-        <p>Backend design management is unavailable.</p>
+        <p>Each cloned chip or custom design keeps its own geometry and region list.</p>
         <a className="btn" href="#/add">
           Add design
         </a>
@@ -94,7 +198,8 @@ export default function Studio({ page }: { page: string }) {
           <div className="result" key={d.id}>
             <h3>{d.name}</h3>
             <p>
-              Version {d.version} · {d.date}
+              {d.templateId ? `Architecture: ${d.templateId} · ` : ""}
+              {d.regions.length} regions · Version {d.version} · {d.date}
             </p>
             <div className="actions">
               <button onClick={() => open(d.id)}>Edit</button>
@@ -127,27 +232,34 @@ export default function Studio({ page }: { page: string }) {
         ))}
       </section>
     );
+
   if (page === "add")
     return (
       <form
         className="panel inset"
         onSubmit={(e) => {
           e.preventDefault();
+          const chosen = devices.find((d) => d.id === addTemplateId);
+          const newRegions =
+            addTemplateId === "sic_planar_mosfet" && !chosen?.geometry_blueprint?.shapes?.length
+              ? structuredClone(seed)
+              : chosen
+                ? regionsFromDevice(chosen)
+                : structuredClone(seed);
           const id = crypto.randomUUID();
-          persist([
-            ...list,
-            {
-              ...draft,
-              id,
-              regions: structuredClone(seed),
-              version: 1,
-              date: new Date().toISOString(),
-            },
-          ]);
+          const next: Draft = {
+            ...draft,
+            id,
+            templateId: addTemplateId,
+            regions: newRegions,
+            version: 1,
+            date: new Date().toISOString(),
+          };
+          persist([...list, next]);
           open(id);
         }}
       >
-        <small>NEW LOCAL SCHEMATIC</small>
+        <small>NEW ARCHITECTURE DRAFT</small>
         <label>
           Design name
           <input
@@ -156,16 +268,38 @@ export default function Studio({ page }: { page: string }) {
             onChange={(e) => D({ ...draft, name: e.target.value })}
           />
         </label>
+        <label>
+          Base architecture template
+          <select
+            value={addTemplateId}
+            onChange={(e) => setAddTemplateId(e.target.value)}
+          >
+            <option value="sic_planar_mosfet">4H-SiC Planar MOSFET (default)</option>
+            {devices
+              .filter((d) => d.id !== "sic_planar_mosfet")
+              .map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name} ({d.category?.replace(/_/g, " ")})
+                </option>
+              ))}
+          </select>
+        </label>
         <p>
-          Start with an editable planar MOSFET sketch. Geometry uses drawing
-          coordinates.
+          Start with a unique 2D + 3D architectural layout seeded from the chosen template.
         </p>
         <button className="primary">Create draft</button>
       </form>
     );
+
   return (
     <section className="panel inset">
-      <small>LOCAL SCHEMATIC EDITOR</small>
+      <div className="panelhead">
+        <div>
+          <small>ARCHITECTURE & SCHEMATIC EDITOR</small>
+          {draft.templateId && <span className="tag" style={{ marginLeft: 10 }}>{draft.templateId}</span>}
+        </div>
+        {draft.backendDesignId && <span className="tag">Backend ID: {draft.backendDesignId}</span>}
+      </div>
       <label>
         Design name
         <input
@@ -173,35 +307,65 @@ export default function Studio({ page }: { page: string }) {
           onChange={(e) => change({ ...draft, name: e.target.value })}
         />
       </label>
-      <svg className="editor" viewBox="0 0 300 180">
-        {draft.regions.map((v, i) => (
-          <rect
-            key={v.id}
-            role="button"
-            aria-label={v.name}
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") S(v.id);
+      <div className="labgrid">
+        <svg className="editor" viewBox="0 0 300 180">
+          {draft.regions.map((v, i) => (
+            <g key={v.id}>
+              <rect
+                role="button"
+                aria-label={v.name}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") S(v.id);
+                }}
+                onClick={() => S(v.id)}
+                x={v.x}
+                y={v.y}
+                width={v.width}
+                height={v.height}
+                fill={COLORS[i % COLORS.length]}
+                stroke={v.id === sel ? "white" : "#19222b"}
+                strokeWidth={v.id === sel ? 2 : 1}
+              />
+              {v.width >= 38 && v.height >= 14 && (
+                <text
+                  x={v.x + v.width / 2}
+                  y={v.y + v.height / 2 + 3}
+                  textAnchor="middle"
+                  fontSize="7"
+                  fill="#0b1116"
+                  fontWeight="600"
+                  pointerEvents="none"
+                >
+                  {v.name.slice(0, 14)}
+                </text>
+              )}
+            </g>
+          ))}
+        </svg>
+        <div className="viewport" style={{ minHeight: 220 }}>
+          <Device
+            designId={draft.templateId}
+            selected={r?.name}
+            select={(name) => {
+              const hit = draft.regions.find((reg) => reg.name === name);
+              if (hit) S(hit.id);
             }}
-            onClick={() => S(v.id)}
-            x={v.x}
-            y={v.y}
-            width={v.width}
-            height={v.height}
-            fill={
-              [
-                "#52768e",
-                "#4597a6",
-                "#9983b6",
-                "#77b49a",
-                "#bfd7d7",
-                "#c89759",
-              ][i % 6]
-            }
-            stroke={v.id === sel ? "white" : "#19222b"}
+            blueprint={{
+              coordinate_space: { width: 300, height: 180 },
+              shapes: draft.regions.map((reg) => ({
+                shape_id: reg.id,
+                region_id: reg.name,
+                x: reg.x,
+                y: reg.y,
+                width: reg.width,
+                height: reg.height,
+                role: reg.role,
+              })),
+            }}
           />
-        ))}
-      </svg>
+        </div>
+      </div>
       <div className="toolbar">
         <button
           disabled={!past.length}
@@ -234,10 +398,10 @@ export default function Studio({ page }: { page: string }) {
                   ...seed[0],
                   id,
                   name: "New region",
-                  x: 0,
-                  y: 0,
-                  width: 30,
-                  height: 15,
+                  x: 10,
+                  y: 10,
+                  width: 36,
+                  height: 18,
                 },
               ],
             });
@@ -302,7 +466,7 @@ export default function Studio({ page }: { page: string }) {
             date: new Date().toISOString(),
             version: draft.version + 1,
           };
-          persist([...read().filter((x) => x.id !== v.id), v]);
+          persist([...readDrafts().filter((x) => x.id !== v.id), v]);
           D(v);
           sessionStorage.setItem("aimed.edit", v.id);
           M("Saved version " + v.version);

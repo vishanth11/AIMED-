@@ -20,7 +20,7 @@ from .aimed_library.repositories.catalog_repo import CatalogRepository
 from .aimed_library.repositories.design_repo import DesignRepository
 from .aimed_library.repositories.material_repo import MaterialRepository
 from .aimed_library.routes import catalog_routes, design_routes, import_routes, material_routes
-from . import research_routes
+from . import research_routes, assistant_routes
 from .aimed_library.routes.responses import fail, ok
 from .aimed_library.services.catalog_service import CatalogService
 from .aimed_library.services.cloning_service import CloningService
@@ -101,6 +101,7 @@ def create_app(config: BackendConfig | None = None) -> Starlette:
         *design_routes.ROUTES,
         *import_routes.ROUTES,
         *research_routes.ROUTES,
+        *assistant_routes.ROUTES,
     ]
 
     async def health(request: Request):

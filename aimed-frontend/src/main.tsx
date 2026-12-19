@@ -28,11 +28,13 @@ import {
   X,
 } from "lucide-react";
 import { Home } from "./Home";
-import { Lab, Viewer, Field, type Entry } from "./Lab";
-import { Device } from "./Device";
+import { Lab, Viewer, Field, type Entry, type LabConfig } from "./Lab";
+import { Device, type BlueprintData } from "./Device";
 import { download, request, useDevices, useMaterials, useSchema } from "./api";
 import { saveEntry, entries } from "./archive";
 import { RunComparison } from "./RunComparison";
+import { GeminiOverlay, type AssistantContext } from "./GeminiOverlay";
+import { createDraftFromDevice, type Draft, type Region } from "./Studio";
 import "./style.css";
 const Research = lazy(() => import("./Research")),
   Studio = lazy(() => import("./Studio"));
@@ -89,17 +91,41 @@ const scenes = [
   ["reports", "Export the evidence collected during this session."],
 ];
 function App() {
-  const page = useLocation().pathname.slice(1),
-    title = titles[page] || "Overview";
+  const loc = useLocation(),
+    page = loc.pathname.slice(1),
+    deviceParam = new URLSearchParams(loc.search).get("id") || undefined;
   const [menu, M] = useState(false),
     [scene, S] = useState(-1),
     [runs, R] = useState<Entry[]>([]),
     [ix, I] = useState(0),
-    [search, Q] = useState("");
+    [search, Q] = useState(""),
+    [categoryFilter, setCategoryFilter] = useState("all"),
+    [cloneStatus, setCloneStatus] = useState("");
   const api = useSchema();
   const catalog = useDevices(search);
   const materialCatalog = useMaterials();
   const [storageError, W] = useState("");
+  const [inspectInfo, setInspectInfo] = useState<{
+    deviceId?: string;
+    deviceName?: string;
+    selectedRegion?: string;
+    regionDetail?: string;
+  }>({});
+  const [labCtx, setLabCtx] = useState<{
+    cfg?: LabConfig;
+    run?: Entry | null;
+  }>({});
+  const [studioCtx, setStudioCtx] = useState<{
+    draft?: Draft;
+    region?: Region;
+  }>({});
+
+  const activeDeviceId = deviceParam || "sic_planar_mosfet";
+  const matchedDevice = (catalog.data?.items || []).find((d) => d.id === activeDeviceId);
+  const title =
+    page === "device"
+      ? matchedDevice?.name || inspectInfo.deviceName || titles.device
+      : titles[page] || "Overview";
   useEffect(() => {
     entries()
       .then((list) =>
@@ -215,45 +241,113 @@ function App() {
                         ),
                       );
                     }}
+                    onContextUpdate={(cfg, run) => setLabCtx({ cfg, run })}
                   />
                 )}
-                {page === "device" && <Viewer />}
-                {page === "library" && (
-                  <>
-                    <div className="panel inset">
-                      <small>ARCHITECTURE EXPLORER</small>
-                      <label>
-                        Search devices
-                        <input
-                          value={search}
-                          onChange={(e) => Q(e.target.value)}
-                          placeholder="Architecture or material"
-                        />
-                      </label>
-                      <p>Catalog source: {api.data?.info.title || "Connecting to AIMED backend"}</p>
-                    </div>
-                    {catalog.isLoading && <p>Loading device catalog…</p>}
-                    {catalog.error && <p role="alert">Catalog unavailable: {catalog.error.message}</p>}
-                    {(catalog.data?.items || []).map((item) => (
-                      <article className="catalog panel" key={item.id}>
-                        <a href="#/device"><Device /></a>
-                        <h3>{item.name} <ArrowUpRight size={16} /></h3>
-                        <p>{item.category} · {item.short_description}</p>
-                        <p>Catalog: {item.capability?.catalog_status || "status not supplied"} · Solver: {item.capability?.solver_status || "status not supplied"}</p>
-                        <button className="btn" onClick={async () => {
-                          try {
-                            const cloned = await request<{design_id: string}>(`/api/v1/designs/from-template/${encodeURIComponent(item.id)}`, undefined, {name: `${item.name} copy`});
-                            location.hash = "/studio";
-                            window.alert(`Design cloned to backend as ${cloned.design_id}`);
-                          } catch (error) { window.alert(error instanceof Error ? error.message : "Template clone failed"); }
-                        }}>Clone design</button>
-                      </article>
-                    ))}
-                    {!catalog.isLoading && !catalog.error && !catalog.data?.items?.length && <p>No catalog entries match this search.</p>}
-                  </>
+                {page === "device" && (
+                  <Viewer
+                    designId={activeDeviceId}
+                    onInspect={(info) => setInspectInfo(info)}
+                  />
                 )}
+                {page === "library" && (() => {
+                  const allItems = catalog.data?.items || [];
+                  const categories = Array.from(new Set(allItems.map((i) => i.category || "other"))).sort();
+                  const visibleItems =
+                    categoryFilter === "all"
+                      ? allItems
+                      : allItems.filter((i) => (i.category || "other") === categoryFilter);
+                  return (
+                    <>
+                      <div className="panel inset">
+                        <small>ARCHITECTURE EXPLORER · CATALOG BENCHMARK</small>
+                        <h3>Semiconductor, memory &amp; chip templates</h3>
+                        <p>Each architecture keeps its own layer geometry, material slots, and coupled physics modules.</p>
+                        <div className="formrow">
+                          <label>
+                            Search devices
+                            <input
+                              value={search}
+                              onChange={(e) => Q(e.target.value)}
+                              placeholder="Architecture or material"
+                            />
+                          </label>
+                          <label>
+                            Category
+                            <select
+                              value={categoryFilter}
+                              onChange={(e) => setCategoryFilter(e.target.value)}
+                            >
+                              <option value="all">All categories ({allItems.length})</option>
+                              {categories.map((cat) => (
+                                <option key={cat} value={cat}>
+                                  {cat.replace(/_/g, " ")}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                        </div>
+                        <p>
+                          <span className="tag">{api.data?.info.title || "Connecting to AIMED backend"}</span>{" "}
+                          <span className="tag">{visibleItems.length} architectures shown</span>
+                        </p>
+                        {cloneStatus && <p role="status">{cloneStatus}</p>}
+                      </div>
+                      {catalog.isLoading && <p>Loading device catalog…</p>}
+                      {catalog.error && <p role="alert">Catalog unavailable: {catalog.error.message}</p>}
+                      <div className="catalog-grid">
+                        {visibleItems.map((item) => (
+                          <article className="catalog panel" key={item.id}>
+                            <div className="panelhead" style={{ padding: "12px 16px" }}>
+                              <small>{(item.category || "device").replace(/_/g, " ").toUpperCase()}</small>
+                              <span className="tag">{item.design_level || "device"}</span>
+                            </div>
+                            <a className="viewport" href={`#/device?id=${encodeURIComponent(item.id)}`}>
+                              <Device
+                                designId={item.id}
+                                blueprint={item.geometry_blueprint as BlueprintData}
+                              />
+                            </a>
+                            <div className="inset" style={{ padding: 16, display: "flex", flexDirection: "column", flex: 1 }}>
+                              <h3>
+                                <a href={`#/device?id=${encodeURIComponent(item.id)}`}>
+                                  {item.name} <ArrowUpRight size={15} />
+                                </a>
+                              </h3>
+                              <p>{item.short_description}</p>
+                              <p>
+                                <span className="tag">Catalog: {item.capability?.catalog_status || "n/a"}</span>{" "}
+                                <span className="tag">Solver: {item.capability?.solver_status || "n/a"}</span>
+                              </p>
+                              <div className="actions">
+                                <a className="primary" href={`#/device?id=${encodeURIComponent(item.id)}`}>Inspect 3D</a>
+                                <button className="btn" onClick={async () => {
+                                  try {
+                                    const cloned = await request<{design_id: string}>(`/api/v1/designs/from-template/${encodeURIComponent(item.id)}`, undefined, {name: `${item.name} copy`});
+                                    createDraftFromDevice(item, `${item.name} copy`, cloned.design_id);
+                                    setCloneStatus(`Cloned ${item.name} (${cloned.design_id})`);
+                                    location.hash = "/studio";
+                                  } catch (error) {
+                                    createDraftFromDevice(item, `${item.name} copy`);
+                                    setCloneStatus(error instanceof Error ? `Local draft created (${error.message})` : "Opened local draft");
+                                    location.hash = "/studio";
+                                  }
+                                }}>Clone design</button>
+                              </div>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                      {!catalog.isLoading && !catalog.error && !visibleItems.length && <p>No catalog entries match this search.</p>}
+                    </>
+                  );
+                })()}
                 {["studio", "designs", "add"].includes(page) && (
-                  <Studio page={page} key={page} />
+                  <Studio
+                    page={page}
+                    key={page}
+                    onDraftChange={(draft, region) => setStudioCtx({ draft, region })}
+                  />
                 )}
                 {[
                   "discovery",
@@ -365,6 +459,53 @@ function App() {
           <span>Virtual Semiconductor Lab</span>
         </footer>
       </main>
+      <GeminiOverlay
+        context={(() => {
+          const r = labCtx.run?.run;
+          const tempVals = r?.fields?.[0]?.[1]?.flat() || [];
+          const stressVals = r?.fields?.[0]?.[2]?.flat() || [];
+          const ctxObj: AssistantContext = {
+            page: page || "overview",
+            device_id:
+              page === "studio"
+                ? studioCtx.draft?.templateId || "sic_planar_mosfet"
+                : activeDeviceId,
+            device_name:
+              page === "studio"
+                ? studioCtx.draft?.name
+                : matchedDevice?.name || inspectInfo.deviceName,
+            selected_region:
+              page === "studio"
+                ? studioCtx.region?.name
+                : inspectInfo.selectedRegion,
+            region_detail: inspectInfo.regionDetail,
+            lab_config: labCtx.cfg,
+            last_run: r
+              ? {
+                  id: r.id,
+                  mode: r.mode,
+                  units: r.units,
+                  field_ranges: {
+                    temp_max: tempVals.length ? Math.max(...tempVals).toPrecision(4) : "N/A",
+                    stress_min: stressVals.length ? Math.min(...stressVals).toPrecision(4) : "N/A",
+                    stress_max: stressVals.length ? Math.max(...stressVals).toPrecision(4) : "N/A",
+                  },
+                }
+              : null,
+            studio_draft: studioCtx.draft
+              ? {
+                  name: studioCtx.draft.name,
+                  templateId: studioCtx.draft.templateId,
+                  regions: studioCtx.draft.regions.map((reg) => ({
+                    name: reg.name,
+                    material: reg.material,
+                  })),
+                }
+              : null,
+          };
+          return ctxObj;
+        })()}
+      />
     </div>
   );
 }

@@ -38,7 +38,34 @@ export const schema = z.object({
   info: z.object({ title: z.string(), version: z.string().optional() }),
   paths: z.record(z.string(), z.unknown()),
 });
-export type DeviceSummary = { id: string; name: string; category?: string; short_description?: string; material_slots?: string[]; physics_modules?: string[]; capability?: { catalog_status?: string; solver_status?: string; geometry_status?: string }; [key: string]: unknown };
+export type DeviceSummary = {
+  id: string;
+  name: string;
+  display_name?: string;
+  category?: string;
+  design_level?: string;
+  short_description?: string;
+  operating_principle?: string;
+  material_slots?: string[];
+  physics_modules?: string[];
+  coupling_candidates?: string[];
+  geometry_blueprint?: {
+    coordinate_space?: { width?: number; height?: number };
+    shapes?: Array<{
+      shape_id?: string;
+      region_id?: string;
+      block_id?: string;
+      kind?: string;
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      role?: string;
+    }>;
+  };
+  capability?: { catalog_status?: string; solver_status?: string; geometry_status?: string };
+  [key: string]: unknown;
+};
 export type CatalogResponse = { items?: DeviceSummary[]; devices?: DeviceSummary[]; total?: number; [key: string]: unknown };
 export type MaterialSummary = { material_id: string; name: string; family?: string; [key: string]: unknown };
 
@@ -49,6 +76,14 @@ export function useDevices(search: string) {
   return useQuery({
     queryKey: ["devices", search],
     queryFn: ({ signal }) => request<CatalogResponse>(`/api/v1/library/devices?q=${encodeURIComponent(search)}&limit=50`, signal),
+    staleTime: 60000,
+  });
+}
+export function useDeviceDetail(deviceId: string | undefined) {
+  return useQuery({
+    queryKey: ["device", deviceId],
+    enabled: Boolean(deviceId),
+    queryFn: ({ signal }) => request<DeviceSummary>(`/api/v1/library/devices/${encodeURIComponent(deviceId!)}`, signal),
     staleTime: 60000,
   });
 }
