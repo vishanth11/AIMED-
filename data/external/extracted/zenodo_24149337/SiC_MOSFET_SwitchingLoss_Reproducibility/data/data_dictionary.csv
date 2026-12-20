@@ -1,0 +1,39 @@
+column,file,description,unit
+row_id,all,Unique record identifier (R###),
+device_key,all,Manufacturer-prefixed device identifier,
+manufacturer,all,Device manufacturer,
+device,all,Manufacturer part number,
+curve_id,all,Identifier of the datasheet curve or table the point belongs to (grouping unit for curve-group CV and curve-level conformal calibration),
+source_type,raw,"datasheet_table, datasheet_curve or application_note_curve",
+source_quality,all,A = value printed in the electrical-characteristics table; B = value digitized from a datasheet graph,
+training_use,raw,YES = usable for modeling; NO = excluded (2 records),
+varied_parameter,raw,"Parameter swept along the curve (e.g., ID, Rg, T, VDD)",
+VDD_V,all,DC-link (drain-source) voltage of the switching test,V
+ID_A,all,Drain current at switching,A
+temperature_C,all,Junction or case temperature of the test,°C
+temperature_type,all,"Temperature definition stated in the datasheet (TJ, Tvj, TC, ...)",
+Rg_ext_ohm / Rg_on_ext_ohm / Rg_off_ext_ohm,model / raw,External gate resistance (turn-on / turn-off where reported separately),Ω
+"VGS_on_V, VGS_off_V",all,Gate drive voltages,V
+rds_on_typ_mohm,model,Typical on-state resistance,mΩ
+"ciss_pF, coss_pF, crss_pF",model,"Input, output and reverse-transfer capacitance at the datasheet bias",pF
+"qg_nC, qgd_nC",model,Total gate charge and gate-drain charge,nC
+rg_internal_ohm,model,Internal gate resistance (missing for one device),Ω
+eoss_uJ,model,Datasheet Coss stored energy where reported,µJ
+"Eon_uJ, Eoff_uJ",all,Turn-on and turn-off switching energy,µJ
+Etot_reported_uJ,raw,Total switching energy where printed by the manufacturer,µJ
+Etot_calc_uJ,all,Target E_sw = Eon + Eoff (verified by data_audit),µJ
+extraction_method,raw,How the value was obtained (table transcription or graph digitization),
+estimated_digitization_uncertainty_pct / digitization_unc_pct,raw / model,Estimated relative uncertainty of digitized values (used in the Monte Carlo perturbation),%
+conflict_flag,raw,Flag for values that conflict between sources,
+commutation_context,all,"Commutation partner stated in the datasheet (e.g., body diode, SiC SBD)",
+source_url,all,URL of the datasheet used,
+page_figure,raw,Page and figure/table of the source,
+notes,raw,Curator notes,
+voltage_class_V,all,"Voltage class used for cohorting (600 = 650 V class, 1200, 1700)",V
+voltage_rating_V,all,Rated blocking voltage,V
+VxI_kW,model,Physics-aware feature VDD·ID/1000,kW
+"QgV_uJ, QgdV_uJ",model,Physics-aware features Qg·VDD/1000 and Qgd·VDD/1000,µJ
+ECoss_linear_uJ,model,Physics-aware feature 0.5·Coss·VDD² (linear-capacitance approximation),µJ
+Rg_total_ohm,model,Physics-aware feature Rg_ext + rg_internal,Ω
+Rds_I2_W,model,Physics-aware feature RDS(on)·ID²,W
+VDD_over_Vrating,model,Physics-aware feature VDD / rated voltage,–

@@ -1,21 +1,21 @@
-"""Service boundary bridging validated UserDeviceDesign objects to the existing AIMED solver."""
+"""Service boundary translating UserDeviceDesign objects via typed config builder and SolverAdapterRegistry."""
 
 from __future__ import annotations
 
-from copy import deepcopy
 from typing import Any
 
-from aimed.config import load_config
-from aimed.data import OperatingCondition
-from aimed.models import compare_model_a_vs_b, run_simulation
+from .config_builder import SimulationConfigSpec, build_simulation_config
+from .solver_registry import SolverAdapterRegistry, compute_device_capabilities
 
 
 class SimulationBridgeService:
-    """Translates a validated SiC MOSFET design into AIMED simulator config and enforces preflight gates."""
+    """Translates validated designs into typed AIMED solver configs and enforces preflight gates."""
 
-    def __init__(self, material_service: Any, physics_service: Any) -> None:
+    def __init__(self, material_service: Any, physics_service: Any, design_repo: Any = None) -> None:
         self.materials = material_service
         self.physics = physics_service
+        self.design_repo = design_repo
+        self.registry = SolverAdapterRegistry()
 
     def preflight(
         self,
@@ -29,12 +29,10 @@ class SimulationBridgeService:
         errors: list[str] = []
         warnings: list[str] = []
 
-        tpl = design.get("architecture_template_id")
-        level = design.get("design_level")
-        if level == "chip":
-            errors.append("[SOLVER] Chip floorplan designs cannot be submitted to the 2D semiconductor device solver.")
-        elif tpl != "sic_planar_mosfet":
-            errors.append(f"[SOLVER] No compatible AIMED 2D solver adapter exists for template {tpl!r}; only 'sic_planar_mosfet' is currently integrated.")
+        adapter = self.registry.get_adapter(design)
+        cap_info = compute_device_capabilities(design)
+        if not cap_info["capabilities"]["solver_adapter_implemented"]:
+            errors.append(f"[SOLVER] {cap_info['domain_note']}")
 
         if not geometry_ready:
             errors.append("[SOLVER] Preflight blocked: geometry is not ready.")
@@ -47,6 +45,11 @@ class SimulationBridgeService:
         if not mesh_ready:
             errors.append("[SOLVER] Preflight blocked: mesh is not generated.")
 
+        if not errors:
+            val = adapter.validate_design(design, self.materials, self.physics)
+            if not val["valid"]:
+                errors.extend(f"[SOLVER] {e}" for e in val["errors"])
+
         phys_rep = self.physics.check_compatibility(design)
         if phys_rep["unimplemented_modules"]:
             warnings.append(
@@ -55,50 +58,17 @@ class SimulationBridgeService:
 
         return {"ready": len(errors) == 0, "errors": errors, "warnings": warnings}
 
+    def build_config_spec(
+        self,
+        design: dict[str, Any],
+        experiment_config: dict[str, Any] | None = None,
+    ) -> SimulationConfigSpec:
+        adapter = self.registry.get_adapter(design)
+        return adapter.build_configuration(design, experiment_config or {}, self.materials, self.physics)
+
     def build_aimed_config(self, design: dict[str, Any]) -> dict[str, Any]:
-        """Build an AIMED YAML-compatible solver configuration strictly from design parameters & materials."""
-        cfg = deepcopy(load_config())
-        params = design.get("geometry", {}).get("parameters", {})
-        cell_pitch = params.get("cell_pitch_um")
-        drift_thick = params.get("drift_thickness_um")
-        gate_len = params.get("gate_length_um")
-        drift_dop = params.get("drift_doping_cm3")
-
-        if cell_pitch is None or drift_thick is None:
-            raise ValueError("Cannot build simulator config: cell_pitch_um and drift_thickness_um are required.")
-
-        cfg["device"]["lx_um"] = float(cell_pitch)
-        cfg["device"]["ly_um"] = float(drift_thick)
-        if gate_len is not None:
-            cfg["device"]["channel_width_frac"] = max(0.15, min(0.85, float(gate_len) / float(cell_pitch)))
-        if drift_dop is not None:
-            cfg["device"]["drift_dop_cm3"] = float(drift_dop)
-
-        # Lookup 4H-SiC semiconductor properties from MaterialService (must exist!)
-        semi_reg = next((r for r in design.get("regions", []) if r["region_id"] in ("n_drift", "channel")), None)
-        if semi_reg and semi_reg.get("material_id"):
-            mid = semi_reg["material_id"]
-            mu = self.materials.lookup_property_value(mid, "electron_mobility", 300.0)
-            k = self.materials.lookup_property_value(mid, "thermal_conductivity", 300.0)
-            eps = self.materials.lookup_property_value(mid, "permittivity", 300.0)
-            if not (mu["available"] and k["available"] and eps["available"]):
-                raise ValueError(f"Missing required properties on {mid!r} for simulation.")
-            cfg["material_sic"]["mu0_cm2_Vs"] = float(mu["value"])
-            cfg["material_sic"]["k0_W_mK"] = float(k["value"])
-            cfg["material_sic"]["eps_r"] = float(eps["value"])
-
-        mesh = design.get("mesh", {})
-        cfg["solver"]["nx"] = int(mesh.get("nx", 9))
-        cfg["solver"]["ny"] = int(mesh.get("ny", 9))
-        cfg["solver"]["steps"] = int(mesh.get("steps", 3))
-        cfg["solver"]["picard_iters"] = int(mesh.get("picard_iters", 2))
-
-        bc = design.get("boundary_conditions", {})
-        if "mechanical_side_mode" in bc:
-            cfg["boundary_conditions"]["mechanical_side_mode"] = str(bc["mechanical_side_mode"])
-        if "biot_heatsink" in bc:
-            cfg["boundary_conditions"]["biot_heatsink"] = float(bc["biot_heatsink"])
-        return cfg
+        """Backward-compatible wrapper returning raw AIMED dict."""
+        return self.build_config_spec(design).aimed_cfg
 
     def execute_simulation(
         self,
@@ -108,35 +78,48 @@ class SimulationBridgeService:
         vds_V: float = 10.0,
         vgs_V: float = 12.0,
         tamb_K: float = 300.0,
+        top_traction_MPa: float | None = None,
+        side_mode: str | None = None,
         compare_with_baseline: bool = False,
+        owner_id: str | None = None,
     ) -> dict[str, Any]:
-        """Run existing AIMED Model A / Model B simulation only if solver_ready preflight passed."""
+        """Run validated design through SolverAdapterRegistry, record ExperimentRecord, and return field outputs."""
         if not readiness_report["readiness"]["solver_ready"]:
             raise ValueError("Design failed solver_ready preflight; simulation blocked.")
 
-        cfg = self.build_aimed_config(design)
-        bc = design.get("boundary_conditions", {})
-        cond = OperatingCondition(
-            vds_V=float(vds_V),
-            vgs_V=float(vgs_V),
-            tamb_K=float(tamb_K),
-            side_mode=str(bc.get("mechanical_side_mode", "free")),
-            top_traction_MPa=float(bc.get("top_traction_MPa", 0.0)),
-        )
-        res = run_simulation(model_type, [cond], cfg)
-        out = res.outputs[0]
-        payload: dict[str, Any] = {
-            "design_id": design["design_id"],
-            "model_type": res.model_type,
-            "sympy_expr": str(res.spec.sympy_expr),
-            "final_current_id_nd": float(out.current_id[-1].item()),
-            "peak_temperature_K": float(out.theta[-1].max().item() * cfg["device"]["T0_K"] + cfg["device"]["T0_K"]),
-            "max_abs_sigma_h_MPa": float(out.sigma_h[-1].abs().max().item() * cfg["device"]["sigma0_MPa"]),
-            "diagnostics": out.diagnostics,
-            "boundary_residuals": out.boundary_residuals,
-            "runtime_s": res.runtime_s,
+        adapter = self.registry.get_adapter(design)
+        exp_cfg: dict[str, Any] = {
+            "model_type": model_type,
+            "vds_V": float(vds_V),
+            "vgs_V": float(vgs_V),
+            "tamb_K": float(tamb_K),
         }
-        if compare_with_baseline:
-            cmp_ab = compare_model_a_vs_b(cfg, model_b_type="BASELINE", conditions=[cond])
-            payload["model_a_vs_b_discrepancy"] = cmp_ab["discrepancy_b_vs_a"]
+        if top_traction_MPa is not None:
+            exp_cfg["top_traction_MPa"] = float(top_traction_MPa)
+        if side_mode is not None:
+            exp_cfg["side_mode"] = str(side_mode)
+
+        spec = adapter.build_configuration(design, exp_cfg, self.materials, self.physics)
+        payload = adapter.run(spec, compare_with_baseline=compare_with_baseline)
+
+        if self.design_repo is not None:
+            exp_rec = self.design_repo.save_experiment_record({
+                "owner_id": owner_id or design.get("owner_id", "demo_user"),
+                "design_id": design["design_id"],
+                "design_version": int(design.get("version", 1)),
+                "model_type": payload["model_type"],
+                "solver_adapter_id": adapter.adapter_id,
+                "config_hash": spec.config_hash,
+                "config": spec.to_record(),
+                "result_summary": {
+                    "run_id": payload["run_id"],
+                    "final_current_id_nd": payload["final_current_id_nd"],
+                    "peak_temperature_K": payload["peak_temperature_K"],
+                    "max_abs_sigma_h_MPa": payload["max_abs_sigma_h_MPa"],
+                    "diagnostics": payload["diagnostics"],
+                    "model_a_vs_b_discrepancy": payload.get("model_a_vs_b_discrepancy"),
+                },
+            })
+            payload["experiment_id"] = exp_rec["experiment_id"]
+
         return payload

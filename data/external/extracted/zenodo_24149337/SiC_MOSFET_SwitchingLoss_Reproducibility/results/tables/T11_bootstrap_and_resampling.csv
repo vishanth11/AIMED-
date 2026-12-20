@@ -1,0 +1,18 @@
+analysis,statistic,estimate,ci95_low,ci95_high,replicates,resampling_unit,improved_devices,wilcoxon_p,sign_test_p,sd
+thesis replication: XGBoost manufacturer-held-out,MAE,163.028,108.932,245.969,1000,curve (cluster bootstrap),,,,
+thesis replication: XGBoost manufacturer-held-out,RMSE,360.712,183.5,563.553,1000,curve (cluster bootstrap),,,,
+thesis replication: XGBoost manufacturer-held-out,R2,0.603933,0.497962,0.782245,1000,curve (cluster bootstrap),,,,
+"physics-aware vs raw features (XGBoost, manufacturer-held-out)",MAE reduction (uJ),27.7987,7.12986,52.0818,2000,curve (cluster bootstrap),,,,
+one-shot scaling law vs zero-shot XGBoost,device-level geometric-mean MAE ratio,0.596776,0.379311,0.957354,5000,device (15 devices),11,0.072998,0.118469,
+one-shot scaling law vs zero-shot XGBoost,device-level mean MAE difference (uJ),83.2692,3.00094,194.757,5000,device (15 devices),,,,
+physics-aware vs raw features,device-level geometric-mean MAE ratio,0.881198,0.720029,1.09102,5000,device (15 devices),9,0.207764,0.607239,
+physics-aware vs raw features,device-level mean MAE difference (uJ),29.7792,-1.17321,70.5381,5000,device (15 devices),,,,
+"digitization Monte Carlo (XGBoost, manufacturer-held-out)",median MAE (uJ),165.379,159.079,171.258,30,perturbation of digitized values,,,,
+"digitization Monte Carlo (XGBoost, manufacturer-held-out)","mean MAE (uJ) (as quoted in the text, mean ± sd)",165.144,,,30,perturbation of digitized values,,,,3.08632
+"digitization Monte Carlo (XGBoost, manufacturer-held-out)",median R2,0.60574,0.577149,0.622905,30,perturbation of digitized values,,,,
+"digitization Monte Carlo (XGBoost, manufacturer-held-out)","mean R2 (as quoted in the text, mean ± sd)",0.602512,,,30,perturbation of digitized values,,,,0.0148955
+random-anchor sensitivity: one-shot anchored XGBoost (ratio target),median MAE (uJ),204.484,151.945,436.28,20,random anchor per device,,,,
+random-anchor sensitivity: one-shot anchored XGBoost (rescaled),median MAE (uJ),165.522,124.718,300.812,20,random anchor per device,,,,
+random-anchor sensitivity: one-shot fitted scaling law,median MAE (uJ),92.3491,69.6173,138.382,20,random anchor per device,,,,
+random-anchor sensitivity: one-shot V·I rule,median MAE (uJ),227.518,188.293,331.469,20,random anchor per device,,,,
+random-anchor sensitivity: zero-shot XGBoost,median MAE (uJ),165.713,157.32,171.32,20,random anchor per device,,,,

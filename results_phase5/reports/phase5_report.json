@@ -1,0 +1,876 @@
+{
+  "run_id": "phase5_controlled_mechanical_readiness",
+  "generated_at": "2026-12-20T09:25:13.219172+00:00",
+  "validation_flags": {
+    "electrical_real_data_validated": true,
+    "thermal_real_data_validated": false,
+    "mechanical_real_data_validated": false,
+    "coupled_real_data_validated": false,
+    "real_data_validated": false
+  },
+  "levels": {
+    "level1_synthetic_digital_twin": {
+      "validated": true,
+      "source": "results_phase3/reports/phase3_report.json"
+    },
+    "level2_independent_numerical": {
+      "validated": true,
+      "source": "results_final/reports/final_report.json"
+    },
+    "level3a_public_electrical": {
+      "validated": true,
+      "dataset_id": "zenodo_7238382"
+    },
+    "level3b_public_thermal": {
+      "validated": false,
+      "status": "THERMAL_PARTIAL",
+      "selected_model": "M1_Lumped_1RC_Joule",
+      "heldout_rmse_K": 3.620685309867847
+    },
+    "level3c_public_mechanical": {
+      "validated": false,
+      "status": "MECHANICAL_DATA_UNAVAILABLE",
+      "reason": "No public SiC MOSFET dataset includes measured strain/displacement under independent loading."
+    },
+    "level3d_coupled_etm_experimental": {
+      "validated": false,
+      "status": "BLOCKED_MISSING_LAB_CAMPAIGN",
+      "reason": "Requires synchronized E0-E5 controlled temperature + four-point bending I-V campaign."
+    }
+  },
+  "stress_reconstruction_audit": {
+    "anisotropic_4deg_plane_strain": {
+      "orientation": "c_axis_4deg_offcut",
+      "offcut_deg": 4.0,
+      "mode": "plane_strain",
+      "provenance": "Kamitani et al. 1997 (DOI: 10.1063/1.366100)",
+      "inferred_top_traction_MPa": 0.0,
+      "inferred_bending_MPa": 40.0,
+      "channel_hydrostatic_stress_MPa": 17.83482699434731,
+      "channel_sigma_h_std_MPa": 3.6949845498805063,
+      "channel_sigma_h_ci90_MPa": [
+        13.598636138896081,
+        24.860916517311626
+      ],
+      "top_surface_sigma_h_mean_MPa": 19.988278633658336,
+      "plane_strain_vs_plane_stress_rmse_MPa": 12.258026979755678,
+      "equilibrium_residual_MPa_per_um": 1.9522277833711672,
+      "surface_strain_assimilation_residual": 0.0,
+      "x_coords_um": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0
+      ],
+      "y_coords_um": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0
+      ],
+      "distinction_note": "Measured inputs are surface displacement/strain only; internal 2D stress tensors and hydrostatic stress sigma_h = (sxx+syy+szz)/3 are model-reconstructed quantities with Monte Carlo material/geometry uncertainty."
+    },
+    "isotropic_plane_strain": {
+      "orientation": "isotropic_approx",
+      "offcut_deg": 0.0,
+      "mode": "plane_strain",
+      "provenance": "Isotropic SiC reference",
+      "inferred_top_traction_MPa": 0.0,
+      "inferred_bending_MPa": 40.0,
+      "channel_hydrostatic_stress_MPa": 16.22480754905456,
+      "channel_sigma_h_std_MPa": 4.951879916210094,
+      "channel_sigma_h_ci90_MPa": [
+        11.03853919043183,
+        24.416060340459786
+      ],
+      "top_surface_sigma_h_mean_MPa": 18.271657186237693,
+      "plane_strain_vs_plane_stress_rmse_MPa": 7.508088824499836,
+      "equilibrium_residual_MPa_per_um": 1.8630803576786086,
+      "surface_strain_assimilation_residual": 0.0,
+      "x_coords_um": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0
+      ],
+      "y_coords_um": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0
+      ],
+      "distinction_note": "Measured inputs are surface displacement/strain only; internal 2D stress tensors and hydrostatic stress sigma_h = (sxx+syy+szz)/3 are model-reconstructed quantities with Monte Carlo material/geometry uncertainty."
+    },
+    "anisotropic_plane_stress": {
+      "orientation": "c_axis_4deg_offcut",
+      "offcut_deg": 4.0,
+      "mode": "plane_stress",
+      "provenance": "Kamitani et al. 1997 (DOI: 10.1063/1.366100)",
+      "inferred_top_traction_MPa": 0.0,
+      "inferred_bending_MPa": 40.0,
+      "channel_hydrostatic_stress_MPa": 12.101889659987805,
+      "channel_sigma_h_std_MPa": 4.818113122984968,
+      "channel_sigma_h_ci90_MPa": [
+        5.999037233846078,
+        18.623454847422458
+      ],
+      "top_surface_sigma_h_mean_MPa": 13.775777794385245,
+      "plane_strain_vs_plane_stress_rmse_MPa": 12.258026979755678,
+      "equilibrium_residual_MPa_per_um": 1.5176228648900154,
+      "surface_strain_assimilation_residual": 0.0,
+      "x_coords_um": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0
+      ],
+      "y_coords_um": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0
+      ],
+      "distinction_note": "Measured inputs are surface displacement/strain only; internal 2D stress tensors and hydrostatic stress sigma_h = (sxx+syy+szz)/3 are model-reconstructed quantities with Monte Carlo material/geometry uncertainty."
+    },
+    "inverse_surface_strain_recovery": {
+      "target_surface_strain_xx": 0.00046941228408823937,
+      "inferred_bending_MPa": 39.99999999999999,
+      "recovered_channel_sigma_h_MPa": 17.83482699434731,
+      "surface_strain_residual": 0.0
+    }
+  },
+  "synchronized_schema_check": {
+    "dataset_id": "zenodo_7238382",
+    "n_observations": 59,
+    "missing_counts": {
+      "electrical_id": 0,
+      "thermal_tdie": 0,
+      "mechanical_strain": 59,
+      "displacement": 59
+    },
+    "data_sha256": "d7eed21fd3d533d9997e2290b15fdce395ec52ca15528216409496ae72271ab9",
+    "registration": {
+      "device_domain_um": [
+        20.0,
+        20.0
+      ],
+      "dic_origin_px": [
+        10.0,
+        10.0
+      ],
+      "dic_scale_um_per_px": 0.2,
+      "dic_rotation_deg": 0.0,
+      "fixture_offset_mm": [
+        0.0,
+        0.0
+      ],
+      "invertible": true
+    }
+  },
+  "real_data_stress_identifiability": {
+    "status": "INSUFFICIENT_INFORMATION",
+    "verdict_code": "STRESS_COUPLING_NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA",
+    "stress_identifiable": false,
+    "interaction_identifiable": false,
+    "reason": "Zero independent mechanical stress excitation (std(s) <= 1e-4); Fisher columns for a2*s and a3*theta*s are zero.",
+    "corr_theta_stress": null,
+    "hypotheses": {
+      "H0_temp_only": {
+        "rmse": 0.00959325134027701,
+        "coeffs": {
+          "a0": 1.0290395332684474,
+          "a1": -0.8145805857808774
+        }
+      }
+    },
+    "fim": {
+      "rank": 2,
+      "condition_number": null,
+      "eigenvalues": []
+    },
+    "profile_ci_95": {
+      "a1": null,
+      "a2": null,
+      "a3": null
+    }
+  },
+  "controlled_synthetic_mechanical_benchmark": {
+    "is_synthetic_verification_only": true,
+    "passive_confounded_benchmark": {
+      "status": "NON_IDENTIFIABLE",
+      "verdict_code": "STRESS_COUPLING_NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA",
+      "stress_identifiable": false,
+      "interaction_identifiable": false,
+      "corr_theta_stress": 0.993313851500353,
+      "best_by_bic": "H0_temp_only",
+      "hypotheses": {
+        "H0_temp_only": {
+          "name": "H0_temp_only",
+          "terms": [
+            "1",
+            "theta"
+          ],
+          "coeffs": {
+            "1": 1.001659514692782,
+            "theta": -0.18429709663317992
+          },
+          "rmse": 0.008760958417623806,
+          "chi2": 9.211272188415837,
+          "bic": -164.7674554623101
+        },
+        "H0b_temp_quad": {
+          "name": "H0b_temp_quad",
+          "terms": [
+            "1",
+            "theta",
+            "theta^2"
+          ],
+          "coeffs": {
+            "1": 1.0013770815167007,
+            "theta": -0.17829507991610552,
+            "theta^2": -0.020007197660470745
+          },
+          "rmse": 0.00875968314777271,
+          "chi2": 9.208596874936886,
+          "bic": -161.8823243475204
+        },
+        "H1_stress_only": {
+          "name": "H1_stress_only",
+          "terms": [
+            "1",
+            "s"
+          ],
+          "coeffs": {
+            "1": 1.0006194051971256,
+            "s": -0.2232405460805397
+          },
+          "rmse": 0.009154146343935696,
+          "chi2": 10.056638861638916,
+          "bic": -163.18699708401053
+        },
+        "H1b_additive": {
+          "name": "H1b_additive",
+          "terms": [
+            "1",
+            "theta",
+            "s"
+          ],
+          "coeffs": {
+            "1": 1.001884288618364,
+            "theta": -0.2634339558311869,
+            "s": 0.09772076821548557
+          },
+          "rmse": 0.008720389660042781,
+          "chi2": 9.12616949208647,
+          "bic": -162.04417355220812
+        },
+        "H2_interaction": {
+          "name": "H2_interaction",
+          "terms": [
+            "1",
+            "theta",
+            "s",
+            "theta*s"
+          ],
+          "coeffs": {
+            "1": 1.0018992541519935,
+            "theta": -0.26367929732633466,
+            "s": 0.097626737205951,
+            "theta*s": 0.0013396570858143454
+          },
+          "rmse": 0.008720386390935125,
+          "chi2": 9.126162394123405,
+          "bic": -159.15381529002747
+        },
+        "H_contact_nuisance": {
+          "name": "H_contact_nuisance",
+          "terms": [
+            "1",
+            "theta",
+            "|s|"
+          ],
+          "coeffs": {
+            "1": 1.001884288618364,
+            "theta": -0.2634339558311869,
+            "|s|": 0.09772076821548557
+          },
+          "rmse": 0.008720389660042781,
+          "chi2": 9.12616949208647,
+          "bic": -162.04417355220812
+        }
+      },
+      "fim": {
+        "rank": 4,
+        "condition_number": 32990.12122588966,
+        "eigenvalues": [
+          3.775502558444947,
+          5.436197376847507,
+          1664.6347192873302,
+          124554.28709175537
+        ],
+        "cramer_rao_se": {
+          "a0": 0.007927346985945782,
+          "a1": 0.2882074143612064,
+          "a2": 0.336831399542199,
+          "a3": 0.50283648245672
+        },
+        "rel_se": {
+          "a1": 1.0930225364053336,
+          "a2": 3.4501962185997024,
+          "a3": 375.3471599420965
+        }
+      },
+      "profile_ci_95": {
+        "a1": [
+          -0.8184785699716567,
+          0.29111997531898726
+        ],
+        "a2": [
+          -0.5507737069127822,
+          0.7460271813246842
+        ],
+        "a3": [
+          -0.9666205716433673,
+          0.9692998858149959
+        ]
+      }
+    },
+    "factorial_e0_e3_reconstruction_discovery": {
+      "status": "DISCOVERED_WITH_PROPAGATED_UQ",
+      "identifiability": {
+        "status": "PARTIALLY_IDENTIFIABLE",
+        "verdict_code": "STRESS_COUPLING_NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA",
+        "stress_identifiable": true,
+        "interaction_identifiable": false,
+        "corr_theta_stress": 0.17031133739719345,
+        "best_by_bic": "H2_interaction",
+        "hypotheses": {
+          "H0_temp_only": {
+            "name": "H0_temp_only",
+            "terms": [
+              "1",
+              "theta"
+            ],
+            "coeffs": {
+              "1": 0.9876821158208071,
+              "theta": -0.33249440282271314
+            },
+            "rmse": 0.03681542644736383,
+            "chi2": 84.9222433945977,
+            "bic": -113.08543617364194
+          },
+          "H0b_temp_quad": {
+            "name": "H0b_temp_quad",
+            "terms": [
+              "1",
+              "theta",
+              "theta^2"
+            ],
+            "coeffs": {
+              "1": 0.9818809659008272,
+              "theta": -0.10803465050269101,
+              "theta^2": -0.8595764363163688
+            },
+            "rmse": 0.03739908015577993,
+            "chi2": 82.08510254733781,
+            "bic": -109.62881483296809
+          },
+          "H1_stress_only": {
+            "name": "H1_stress_only",
+            "terms": [
+              "1",
+              "s"
+            ],
+            "coeffs": {
+              "1": 0.9377533444198872,
+              "s": 0.1975346360295687
+            },
+            "rmse": 0.04780538140301678,
+            "chi2": 134.71786298563237,
+            "bic": -103.68147079427348
+          },
+          "H1b_additive": {
+            "name": "H1b_additive",
+            "terms": [
+              "1",
+              "theta",
+              "s"
+            ],
+            "coeffs": {
+              "1": 0.9991417330016292,
+              "theta": -0.44602691761996877,
+              "s": 0.33389270442391655
+            },
+            "rmse": 0.006051611971691107,
+            "chi2": 2.5347682860211154,
+            "bic": -175.19638635607672
+          },
+          "H2_interaction": {
+            "name": "H2_interaction",
+            "terms": [
+              "1",
+              "theta",
+              "s",
+              "theta*s"
+            ],
+            "coeffs": {
+              "1": 1.000877998810859,
+              "theta": -0.4475997887303938,
+              "s": 0.3947907858262545,
+              "theta*s": -0.4345153858035859
+            },
+            "rmse": 0.0038035452737454865,
+            "chi2": 0.9857997463205189,
+            "bic": -189.02409346345138
+          },
+          "H_contact_nuisance": {
+            "name": "H_contact_nuisance",
+            "terms": [
+              "1",
+              "theta",
+              "|s|"
+            ],
+            "coeffs": {
+              "1": 0.975275372208444,
+              "theta": -0.33406363114311244,
+              "|s|": 0.13657452031726722
+            },
+            "rmse": 0.03571493235916869,
+            "chi2": 80.90665480571292,
+            "bic": -111.28759528047766
+          }
+        },
+        "fim": {
+          "rank": 4,
+          "condition_number": 9250.716982708698,
+          "eigenvalues": [
+            8.044107702210146,
+            526.7656257186339,
+            1039.5883415933854,
+            74413.76373157324
+          ],
+          "cramer_rao_se": {
+            "a0": 0.006663796347573767,
+            "a1": 0.03881534279232382,
+            "a2": 0.06121596270376102,
+            "a3": 0.34912734075106283
+          },
+          "rel_se": {
+            "a1": 0.08671885860898777,
+            "a2": 0.15505924885162306,
+            "a3": 0.8034867168291228
+          }
+        },
+        "profile_ci_95": {
+          "a1": [
+            -0.5225997887303937,
+            -0.3725997887303938
+          ],
+          "a2": [
+            0.2822907858262545,
+            0.5072907858262545
+          ],
+          "a3": [
+            -1.1065855167493819,
+            0.2375547451422102
+          ]
+        }
+      },
+      "discovered_expression": "-0.2233*s*theta + 0.3318*s - 0.036*theta**2 - 0.4293*theta + 0.9994",
+      "stress_terms_supported": true,
+      "coefficient_summary": {
+        "1": {
+          "mean": 0.9994265069322195,
+          "sd": 0.011264146588420539,
+          "ci90": [
+            0.9852823412284126,
+            1.0175022844721067
+          ],
+          "inclusion_freq": 1.0
+        },
+        "theta": {
+          "mean": -0.42934354535439956,
+          "sd": 0.17828512586855952,
+          "ci90": [
+            -0.6719874355710229,
+            -0.16042229292378984
+          ],
+          "inclusion_freq": 1.0
+        },
+        "s": {
+          "mean": 0.33179384141785706,
+          "sd": 0.07868153786769677,
+          "ci90": [
+            0.22383644382331036,
+            0.4721884309786581
+          ],
+          "inclusion_freq": 1.0
+        },
+        "theta*s": {
+          "mean": -0.22332454966700754,
+          "sd": 0.6004005244123839,
+          "ci90": [
+            -0.9504627186721731,
+            0.7720769369307555
+          ],
+          "inclusion_freq": 1.0
+        },
+        "theta^2": {
+          "mean": -0.036045760406244944,
+          "sd": 0.6071334144659328,
+          "ci90": [
+            -0.952294886827301,
+            0.6882685085955277
+          ],
+          "inclusion_freq": 0.88
+        }
+      },
+      "term_frequencies": {
+        "1": 1.0,
+        "theta": 1.0,
+        "s": 1.0,
+        "theta*s": 1.0,
+        "theta^2": 0.88
+      },
+      "form_counts": {
+        "1 + theta + s + theta*s + theta^2": 22,
+        "1 + theta + s + theta*s": 3
+      },
+      "heldout_group_nrmse_mean": 0.39326637579831053,
+      "physical_admissibility_positivity_ok": true
+    }
+  },
+  "thermal_hierarchy": {
+    "dataset_id": "zenodo_20395811",
+    "models": [
+      {
+        "model_id": "M1_Lumped_1RC_Joule",
+        "n_params": 3,
+        "physical_note": "Single RC driven only by I_rms^2",
+        "train": {
+          "rmse": 3.9652461560953416,
+          "mae": 3.3289044102333465,
+          "nrmse": 0.22400319691062773,
+          "rel_rmse": 0.012889635854227607,
+          "bias": 0.019161174804935215,
+          "n": 311
+        },
+        "calibration": {
+          "rmse": 3.7657069119646733,
+          "mae": 3.2258594573455066,
+          "nrmse": 0.2651906276031462,
+          "rel_rmse": 0.012231464976047853,
+          "bias": 0.3318219870524928,
+          "n": 124
+        },
+        "heldout_test": {
+          "rmse": 3.620685309867847,
+          "mae": 3.0877977936185617,
+          "nrmse": 0.23823705371752385,
+          "rel_rmse": 0.01182166763759286,
+          "bias": 1.6713448176868946,
+          "n": 187,
+          "steady_tail_bias_K": 3.428524994958346,
+          "lag1_autocorr": 0.9517842532624314,
+          "conformal_90_halfwidth_K": 5.584596337424134,
+          "conformal_90_coverage": 0.8502673796791443,
+          "wilson_ci_95": [
+            0.7921052209799252,
+            0.8943284334760574
+          ],
+          "heldout_bic": 496.905407544997
+        }
+      },
+      {
+        "model_id": "M2_Lumped_1RC_Joule_Switching",
+        "n_params": 4,
+        "physical_note": "Single RC driven by conduction I_rms^2 + switching proxy Vdc*I_rms",
+        "train": {
+          "rmse": 3.9652462110903204,
+          "mae": 3.3288717960900187,
+          "nrmse": 0.2240032000173834,
+          "rel_rmse": 0.012889636032997151,
+          "bias": 0.018764873686119843,
+          "n": 311
+        },
+        "calibration": {
+          "rmse": 3.7657658178666433,
+          "mae": 3.2258683788046736,
+          "nrmse": 0.26519477590610185,
+          "rel_rmse": 0.012231656309439875,
+          "bias": 0.3313681431287114,
+          "n": 124
+        },
+        "heldout_test": {
+          "rmse": 3.6204803562585632,
+          "mae": 3.0876253882548834,
+          "nrmse": 0.23822356799870387,
+          "rel_rmse": 0.01182099845669402,
+          "bias": 1.6707448955638617,
+          "n": 187,
+          "steady_tail_bias_K": 3.4280655241603313,
+          "lag1_autocorr": 0.951786724677456,
+          "conformal_90_halfwidth_K": 5.585156836078167,
+          "conformal_90_coverage": 0.8502673796791443,
+          "wilson_ci_95": [
+            0.7921052209799252,
+            0.8943284334760574
+          ],
+          "heldout_bic": 502.11534480535266
+        }
+      },
+      {
+        "model_id": "M3_TwoNode_Foster_PackageNetwork",
+        "n_params": 6,
+        "physical_note": "Two-time-constant DBC/package + water-heatsink Foster RC network",
+        "train": {
+          "rmse": 4.0313133509072845,
+          "mae": 3.3523967786395925,
+          "nrmse": 0.22773544007188598,
+          "rel_rmse": 0.013104397321615252,
+          "bias": -0.056194774618833404,
+          "n": 311
+        },
+        "calibration": {
+          "rmse": 3.7368035825471444,
+          "mae": 3.17977247494813,
+          "nrmse": 0.2631551818695174,
+          "rel_rmse": 0.01213758351641051,
+          "bias": 0.32863930501316835,
+          "n": 124
+        },
+        "heldout_test": {
+          "rmse": 3.704045020965631,
+          "mae": 3.1387994586109573,
+          "nrmse": 0.24372202970164353,
+          "rel_rmse": 0.012093840089663745,
+          "bias": 1.7812839577454385,
+          "n": 187,
+          "steady_tail_bias_K": 3.7316338303812686,
+          "lag1_autocorr": 0.9529918890514595,
+          "conformal_90_halfwidth_K": 5.638814441501574,
+          "conformal_90_coverage": 0.8288770053475936,
+          "wilson_ci_95": [
+            0.7684153262113161,
+            0.876098715758805
+          ],
+          "heldout_bic": 521.111778004133
+        }
+      }
+    ],
+    "selected_by_heldout_bic": "M1_Lumped_1RC_Joule",
+    "selected_params": {
+      "M1": {
+        "tau_s": 6.201704667661772,
+        "alpha_c": 8.562874839326468e-06,
+        "q_bias": 6.121489930684451
+      },
+      "M2": {
+        "tau_s": 6.2016931910238045,
+        "alpha_c": 8.566630177827726e-06,
+        "alpha_sw": 1.515422613890998e-15,
+        "q_bias": 6.120214246936168
+      },
+      "M3": {
+        "tau_fast_s": 4.573985652952199,
+        "tau_slow_s": 5.765090004990842,
+        "k_fast": 9.07190339433893e-15,
+        "k_slow": 1.7642344110900946e-06,
+        "k_sw": 3.5030246832327706e-06,
+        "q_bias": 5.4914416410790405
+      }
+    },
+    "package_vs_die_warning": "Measured channels are module thermocouples (26.4-50.5C). Even with multi-node Foster dynamics, direct internal 2D semiconductor junction temperature Tj cannot be validated without die IR/TSEP calibration."
+  },
+  "mechanical_oed_protocol": {
+    "requires_researcher_approval": true,
+    "recommended_order": [
+      {
+        "candidate_id": "E3_factorial_highT_4pb",
+        "label": "E3: Cross-Factorial Elevated Chuck + 4PB (375 K, +40 MPa)",
+        "mechanical_config": "Heated chuck + ceramic 4PB pushers, DIC speckle + IR map",
+        "electrical": "Vds=8 V pulsed, Vgs=12 V",
+        "thermal_K": 375.0,
+        "peak_stress_MPa": 40.0,
+        "target_params": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "required_sensors": [
+          "Kelvin SMU",
+          "IR Camera",
+          "High-T DIC speckle",
+          "Load cell"
+        ],
+        "reason": "Excites both theta > 0 and s > 0 independently to identify interaction coefficient a3*theta*s.",
+        "feasible": true,
+        "feasibility_status": "FEASIBLE_PENDING_LAB_REVIEW",
+        "predicted_d_opt_gain": 13.167485756852471,
+        "predicted_a_opt_reduction": 999.9980558327441,
+        "predicted_model_discrimination": 0.6000000000000001,
+        "requires_researcher_approval": true,
+        "prediction_disclaimer": "Predicted Fisher gain prior to hardware measurement; NOT experimentally achieved."
+      },
+      {
+        "candidate_id": "E2_isothermal_4pb_load",
+        "label": "E2: Isothermal Four-Point Bending Sweep (dT=0, +/-40 MPa peak)",
+        "mechanical_config": "Four-point bending jig, pulsed I-V (100 us), DIC + Kelvin 4-wire",
+        "electrical": "Vds=8 V pulsed, Vgs=12 V",
+        "thermal_K": 300.0,
+        "peak_stress_MPa": 40.0,
+        "target_params": [
+          "a2"
+        ],
+        "required_sensors": [
+          "Kelvin 4-wire SMU",
+          "DIC optical strain",
+          "Load cell",
+          "Chuck RTD"
+        ],
+        "reason": "Isolates pure mechanical stress dependence (s != 0 at theta ~ 0) without thermal drift.",
+        "feasible": true,
+        "feasibility_status": "FEASIBLE_PENDING_LAB_REVIEW",
+        "predicted_d_opt_gain": 13.1068613586433,
+        "predicted_a_opt_reduction": 999.9978322274387,
+        "predicted_model_discrimination": 0.4,
+        "requires_researcher_approval": true,
+        "prediction_disclaimer": "Predicted Fisher gain prior to hardware measurement; NOT experimentally achieved."
+      },
+      {
+        "candidate_id": "E5_clamped_torque_nuisance",
+        "label": "E5: Controlled Clamp Torque Intervention (+25 MPa package clamp)",
+        "mechanical_config": "Torque wrench mounting intervention with thermal grease monitor",
+        "electrical": "Vds=10 V, Vgs=12 V",
+        "thermal_K": 330.0,
+        "peak_stress_MPa": 25.0,
+        "target_params": [
+          "a2",
+          "h_eff",
+          "Rc"
+        ],
+        "required_sensors": [
+          "Torque gauge",
+          "Thermocouples",
+          "Kelvin 4-wire Rc monitor"
+        ],
+        "reason": "Tests whether apparent shift originates from heatsink contact conductance h_eff vs channel mobility.",
+        "feasible": true,
+        "feasibility_status": "FEASIBLE_PENDING_LAB_REVIEW",
+        "predicted_d_opt_gain": 12.176807592859795,
+        "predicted_a_opt_reduction": 999.9946703846432,
+        "predicted_model_discrimination": 0.3,
+        "requires_researcher_approval": true,
+        "prediction_disclaimer": "Predicted Fisher gain prior to hardware measurement; NOT experimentally achieved."
+      },
+      {
+        "candidate_id": "E1_thermal_chuck_unloaded",
+        "label": "E1: Unloaded Controlled Thermal Chuck Sweep (300-375 K, free)",
+        "mechanical_config": "Unclamped thermal expansion on low-friction carrier",
+        "electrical": "Vds=8 V pulsed, Vgs=12 V",
+        "thermal_K": 375.0,
+        "peak_stress_MPa": 0.0,
+        "target_params": [
+          "a1"
+        ],
+        "required_sensors": [
+          "Kelvin SMU",
+          "Chuck RTD",
+          "Surface micro-TC"
+        ],
+        "reason": "Refines lattice temperature mobility law a1 without mechanical contact nuisance.",
+        "feasible": true,
+        "feasibility_status": "FEASIBLE_PENDING_LAB_REVIEW",
+        "predicted_d_opt_gain": 0.016808695858745892,
+        "predicted_a_opt_reduction": 9.53177732299082e-08,
+        "predicted_model_discrimination": 0.0,
+        "requires_researcher_approval": true,
+        "prediction_disclaimer": "Predicted Fisher gain prior to hardware measurement; NOT experimentally achieved."
+      },
+      {
+        "candidate_id": "E_unsafe_overstress_check",
+        "label": "Rejected Unsafe Candidate (+95 MPa edge bending @ 450 K)",
+        "mechanical_config": "Excessive four-point flexural load beyond lab proof margin",
+        "electrical": "Vds=15 V DC",
+        "thermal_K": 450.0,
+        "peak_stress_MPa": 95.0,
+        "target_params": [
+          "a3"
+        ],
+        "required_sensors": [
+          "N/A"
+        ],
+        "reason": "Exceeds safe flexural stress / chuck thermal limits; filtered infeasible.",
+        "feasible": false,
+        "feasibility_status": "INFEASIBLE_EXCEEDS_SAFETY_LIMIT",
+        "predicted_d_opt_gain": null,
+        "predicted_a_opt_reduction": null,
+        "predicted_model_discrimination": null,
+        "requires_researcher_approval": true,
+        "prediction_disclaimer": "Predicted Fisher gain prior to hardware measurement; NOT experimentally achieved."
+      }
+    ],
+    "top_recommendation": {
+      "candidate_id": "E3_factorial_highT_4pb",
+      "label": "E3: Cross-Factorial Elevated Chuck + 4PB (375 K, +40 MPa)",
+      "mechanical_config": "Heated chuck + ceramic 4PB pushers, DIC speckle + IR map",
+      "electrical": "Vds=8 V pulsed, Vgs=12 V",
+      "thermal_K": 375.0,
+      "peak_stress_MPa": 40.0,
+      "target_params": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "required_sensors": [
+        "Kelvin SMU",
+        "IR Camera",
+        "High-T DIC speckle",
+        "Load cell"
+      ],
+      "reason": "Excites both theta > 0 and s > 0 independently to identify interaction coefficient a3*theta*s.",
+      "feasible": true,
+      "feasibility_status": "FEASIBLE_PENDING_LAB_REVIEW",
+      "predicted_d_opt_gain": 13.167485756852471,
+      "predicted_a_opt_reduction": 999.9980558327441,
+      "predicted_model_discrimination": 0.6000000000000001,
+      "requires_researcher_approval": true,
+      "prediction_disclaimer": "Predicted Fisher gain prior to hardware measurement; NOT experimentally achieved."
+    }
+  },
+  "plots": [
+    "results_phase5\\plots\\phase5_stress_reconstruction_uq.png",
+    "results_phase5\\plots\\phase5_thermal_hierarchy_comparison.png",
+    "results_phase5\\plots\\phase5_identifiability_and_discovery.png"
+  ]
+}

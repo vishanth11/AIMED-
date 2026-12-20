@@ -1,0 +1,142 @@
+                      subset component                                     method     N  MAE_uJ  MAPE_pct  median_APE_pct  max_APE_pct  geo_mean_pred_over_meas
+0   all 26 non-anchor points       Esw                     anchor value unchanged  26.0  1485.8      87.4            57.8        386.8                      1.0
+1   all 26 non-anchor points       Esw                      V-I proportional rule  26.0   749.6      26.2            22.9         40.2                      0.8
+2   all 26 non-anchor points       Esw        scaling law fitted on 1200 V cohort  26.0   472.2      22.4            17.6         67.2                      0.9
+3   all 26 non-anchor points       Esw  in-device power law (LOO, reference only)  26.0   221.3      11.1             7.9         33.5                      1.0
+4   all 26 non-anchor points       Esw        sum of E_on and E_off laws (1200 V)  26.0   456.4      21.6            16.3         64.3                      0.9
+5   all 26 non-anchor points       Eon                     anchor value unchanged  26.0  1168.8      89.5            56.8        382.8                      1.0
+6   all 26 non-anchor points       Eon                      V-I proportional rule  26.0   626.5      30.0            27.6         54.4                      0.8
+7   all 26 non-anchor points       Eon        scaling law fitted on 1200 V cohort  26.0   434.7      25.2            19.1         72.3                      0.9
+8   all 26 non-anchor points       Eon  in-device power law (LOO, reference only)  26.0   179.6      12.4             7.4         41.2                      1.0
+9   all 26 non-anchor points      Eoff                     anchor value unchanged  26.0   326.9      87.4            53.1        400.0                      1.1
+10  all 26 non-anchor points      Eoff                      V-I proportional rule  26.0   136.0      18.4            19.2         36.7                      0.9
+11  all 26 non-anchor points      Eoff        scaling law fitted on 1200 V cohort  26.0    46.0      11.9             6.9         40.4                      0.9
+12  all 26 non-anchor points      Eoff  in-device power law (LOO, reference only)  26.0    52.1       9.9             8.4         27.2                      1.0
+   component                                     method  count   mean    std   min   25%    50%    75%    max
+0        Esw                     anchor value unchanged   27.0  144.5  111.4  62.5  65.7   99.2  179.5  426.3
+1        Esw                      V-I proportional rule   27.0   30.4    7.3  22.1  22.7   32.2   35.2   43.5
+2        Esw        scaling law fitted on 1200 V cohort   27.0   42.9   41.8  22.4  23.1   27.3   36.0  194.0
+3        Esw  in-device power law (LOO, reference only)   27.0   12.2    0.4  11.1  12.1   12.4   12.4   12.7
+4        Esw        sum of E_on and E_off laws (1200 V)   27.0   41.2   43.3  20.6  21.6   25.3   32.7  201.2
+5        Eon                     anchor value unchanged   27.0  148.8  113.7  63.1  65.9  101.2  185.3  431.8
+6        Eon                      V-I proportional rule   27.0   36.2    9.0  26.9  28.3   34.9   42.7   56.2
+7        Eon        scaling law fitted on 1200 V cohort   27.0   49.3   52.3  25.2  25.6   30.3   40.1  246.6
+8        Eon  in-device power law (LOO, reference only)   27.0   13.7    0.5  12.4  13.5   14.0   14.1   14.2
+9       Eoff                     anchor value unchanged   27.0  141.1  112.0  61.2  72.0   81.0  192.4  432.9
+10      Eoff                      V-I proportional rule   27.0   21.6    7.3  15.8  16.4   18.4   26.2   40.6
+11      Eoff        scaling law fitted on 1200 V cohort   27.0   18.7   13.6  10.3  10.5   12.5   19.6   58.7
+12      Eoff  in-device power law (LOO, reference only)   27.0   10.4    0.3   9.8  10.4   10.5   10.6   10.8
+   component                           exponent  external_in_device  external_ci95_low  external_ci95_high  cohort_1200V  cohort_LOMO_min  cohort_LOMO_max
+0        Esw                                  V               1.444              1.313               1.576         1.990            1.936            2.028
+1        Esw                                  I               0.992              0.861               1.123         0.762            0.711            0.796
+2        Esw                                  T              -0.002             -0.003              -0.000         0.003            0.002            0.003
+3        Esw   V local 500->1000 V (25 C, 20 A)               0.601                NaN                 NaN           NaN              NaN              NaN
+4        Esw  V local 1000->1500 V (25 C, 20 A)               2.086                NaN                 NaN           NaN              NaN              NaN
+5        Eon                                  V               1.513              1.360               1.665         2.100            2.045            2.168
+6        Eon                                  I               0.919              0.766               1.072         0.645            0.552            0.706
+7        Eon                                  T              -0.002             -0.004              -0.000         0.004            0.002            0.004
+8        Eon   V local 500->1000 V (25 C, 20 A)               0.575                NaN                 NaN           NaN              NaN              NaN
+9        Eon  V local 1000->1500 V (25 C, 20 A)               2.188                NaN                 NaN           NaN              NaN              NaN
+10      Eoff                                  V               1.249              1.151               1.346         1.497            1.383            1.744
+11      Eoff                                  I               1.219              1.122               1.316         1.221            1.008            1.356
+12      Eoff                                  T              -0.000             -0.001               0.001         0.001            0.001            0.001
+13      Eoff   V local 500->1000 V (25 C, 20 A)               0.684                NaN                 NaN           NaN              NaN              NaN
+14      Eoff  V local 1000->1500 V (25 C, 20 A)               1.737                NaN                 NaN           NaN              NaN              NaN
+{
+ "primary_PI90_coverage": {
+  "Esw": 88.5,
+  "Eon": 88.5,
+  "Eoff": 100.0
+ },
+ "all_anchor_wins": {
+  "Eoff": {
+   "vs V-I rule": 20,
+   "vs anchor value unchanged": 27,
+   "anchors": 27
+  },
+  "Eon": {
+   "vs V-I rule": 18,
+   "vs anchor value unchanged": 24,
+   "anchors": 27
+  },
+  "Esw": {
+   "vs V-I rule": 12,
+   "vs anchor value unchanged": 24,
+   "anchors": 27
+  }
+ },
+ "all_anchor_PI90_coverage": {
+  "Esw": {
+   "mean": 73.4,
+   "min": 7.7,
+   "max": 88.5
+  },
+  "Eon": {
+   "mean": 75.8,
+   "min": 7.7,
+   "max": 88.5
+  },
+  "Eoff": {
+   "mean": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  }
+ },
+ "primary_subsets": {
+  "Esw": {
+   "differs in 1 condition": {
+    "scaling law fitted on 1200 V cohort": 20.3,
+    "V-I proportional rule": 21.7,
+    "anchor value unchanged": 40.7
+   },
+   "differs in >=2 conditions": {
+    "scaling law fitted on 1200 V cohort": 23.0,
+    "V-I proportional rule": 27.6,
+    "anchor value unchanged": 101.4
+   }
+  },
+  "Eon": {
+   "differs in 1 condition": {
+    "scaling law fitted on 1200 V cohort": 23.0,
+    "V-I proportional rule": 23.7,
+    "anchor value unchanged": 40.3
+   },
+   "differs in >=2 conditions": {
+    "scaling law fitted on 1200 V cohort": 25.9,
+    "V-I proportional rule": 32.0,
+    "anchor value unchanged": 104.3
+   }
+  },
+  "Eoff": {
+   "differs in 1 condition": {
+    "scaling law fitted on 1200 V cohort": 12.3,
+    "V-I proportional rule": 14.4,
+    "anchor value unchanged": 42.2
+   },
+   "differs in >=2 conditions": {
+    "scaling law fitted on 1200 V cohort": 11.8,
+    "V-I proportional rule": 19.6,
+    "anchor value unchanged": 101.0
+   }
+  }
+ },
+ "all_anchor_subset_MAPE": {
+  "Eoff|V-I proportional rule|1": 16.7,
+  "Eoff|V-I proportional rule|>=2": 23.1,
+  "Eoff|scaling law fitted on 1200 V cohort|1": 14.1,
+  "Eoff|scaling law fitted on 1200 V cohort|>=2": 20.0,
+  "Eon|V-I proportional rule|1": 24.4,
+  "Eon|V-I proportional rule|>=2": 39.7,
+  "Eon|scaling law fitted on 1200 V cohort|1": 35.4,
+  "Eon|scaling law fitted on 1200 V cohort|>=2": 53.5,
+  "Esw|V-I proportional rule|1": 20.1,
+  "Esw|V-I proportional rule|>=2": 33.5,
+  "Esw|scaling law fitted on 1200 V cohort|1": 31.0,
+  "Esw|scaling law fitted on 1200 V cohort|>=2": 46.5
+ },
+ "conformal_interval_factor": {
+  "Esw": 1.619,
+  "Eon": 1.84,
+  "Eoff": 2.603
+ }
+}

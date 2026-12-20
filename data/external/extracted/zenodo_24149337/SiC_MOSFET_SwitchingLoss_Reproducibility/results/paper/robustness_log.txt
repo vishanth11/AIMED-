@@ -1,0 +1,75 @@
+                                                      variant      N  devices  MAE_zero_shot_XGB  R2_zero_shot_XGB  MAE_scaling_rule_VI  R2_scaling_rule_VI  MAE_scaling_law_fitted  R2_scaling_law_fitted  reduction_pct_vs_zero_shot
+0                                       all non-anchor points  225.0     15.0             167.72              0.60               184.01                0.62                   86.62                   0.94                       48.35
+1             devices with a datasheet-table anchor only (14)  217.0     14.0             168.29              0.60               184.86                0.63                   89.12                   0.94                       47.04
+2               excluding curves through the anchor condition  217.0     15.0             171.17              0.60               185.71                0.63                   86.80                   0.94                       49.29
+3   only points at the anchor condition (0 conditions differ)    1.0      1.0              33.71               NaN                 3.00                 NaN                    3.67                    NaN                       89.12
+4    only points differing from anchor in exactly 1 condition  160.0     15.0             180.21              0.56               161.50                0.69                   65.79                   0.97                       63.49
+5         only points differing from anchor in >=2 conditions   64.0      8.0             138.59              0.78               243.12                0.33                  140.02                   0.82                       -1.03
+6              excluding E_sw above source-manufacturer range  220.0     15.0             127.10              0.75               159.25                0.56                   84.29                   0.89                       33.69
+7                           excluding top 5% E_sw (> 1712 uJ)  214.0     15.0             109.66              0.76               150.51                0.43                   78.72                   0.85                       28.21
+8      excluding worst zero-shot device (ONS_NTH4L014N120M3P)  210.0     14.0             107.81              0.79               153.65                0.47                   75.00                   0.88                       30.43
+9    excluding worst scaling-law device (ONS_NTH4L014N120M3P)  210.0     14.0             107.81              0.79               153.65                0.47                   75.00                   0.88                       30.43
+10          table anchors only + excluding both worst devices  202.0     13.0             106.05              0.80               153.37                0.48                   77.22                   0.88                       27.18
+{
+ "oneshot": {
+  "comparison": "zero_shot vs scaling_law",
+  "devices": 15,
+  "improved": 11,
+  "mean_difference_uJ": 83.26920355262136,
+  "mean_difference_device_bootstrap_95CI": [
+   3.000938589714733,
+   194.7569516150909
+  ],
+  "median_difference_uJ": 31.573398388888876,
+  "hodges_lehmann_uJ": 45.355767079621856,
+  "geometric_mean_MAE_ratio": 0.5967763560074584,
+  "geometric_mean_ratio_device_bootstrap_95CI": [
+   0.37931050711595815,
+   0.9573535741315907
+  ],
+  "median_relative_reduction_pct": 34.06808861063774,
+  "wilcoxon_p_two_sided": 0.072998046875,
+  "sign_test_p_two_sided": 0.11846923828124999,
+  "note": "device bootstrap resamples the 15 devices; inference is conditional on the five manufacturers studied"
+ },
+ "physics": {
+  "comparison": "raw_features vs physics_features",
+  "devices": 15,
+  "improved": 9,
+  "mean_difference_uJ": 29.779151564562248,
+  "mean_difference_device_bootstrap_95CI": [
+   -1.1732145070218833,
+   70.53814366060666
+  ],
+  "median_difference_uJ": 14.260935444444442,
+  "hodges_lehmann_uJ": 17.133800798713246,
+  "geometric_mean_MAE_ratio": 0.8811983524920493,
+  "geometric_mean_ratio_device_bootstrap_95CI": [
+   0.7200287347060653,
+   1.0910231907649974
+  ],
+  "median_relative_reduction_pct": 8.437798210565973,
+  "wilcoxon_p_two_sided": 0.207763671875,
+  "sign_test_p_two_sided": 0.6072387695312499,
+  "note": "device bootstrap resamples the 15 devices; inference is conditional on the five manufacturers studied"
+ },
+ "worst_zero_shot_device": "ONS_NTH4L014N120M3P",
+ "worst_scaling_law_device": "ONS_NTH4L014N120M3P",
+ "top5pct_threshold_uJ": 1711.9999999999993
+}
+        excluded_device  MAE_zero_shot  MAE_scaling_law  reduction_pct
+0   INF_AIMZH120R040M1T          167.0             80.5           51.8
+1    INF_IMZA120R020M1H          173.8             80.2           53.8
+2    INF_IMZA120R030M1H          173.9             84.5           51.4
+3   ONS_NTH4L014N120M3P          107.8             75.0           30.4
+4   ONS_NTH4L022N120M3S          176.8             87.6           50.5
+5   ONS_NTH4L040N120M3S          177.5             93.2           47.5
+6        ROHM_SCT4018KR          166.0             89.1           46.4
+7        ROHM_SCT4036KR          174.1             91.0           47.8
+8        ROHM_SCT4062KR          177.6             90.7           48.9
+9     ST_SCT025W120G3-4          173.6             87.0           49.9
+10    ST_SCT040W120G3-4          174.5             88.8           49.1
+11    ST_SCT070W120G3-4          173.9             91.0           47.7
+12       WS_C3M0032120K          162.0             87.4           46.0
+13       WS_C3M0040120K          169.5             84.5           50.1
+14     WS_C3M0075120K-A          168.3             89.1           47.0

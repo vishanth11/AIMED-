@@ -336,3 +336,53 @@ class DesignRepository:
         d["errors"] = json.loads(d.pop("errors_json"))
         d["warnings"] = json.loads(d.pop("warnings_json"))
         return d
+
+    def save_experiment_record(self, rec: dict[str, Any]) -> dict[str, Any]:
+        now = datetime.now(timezone.utc).isoformat()
+        eid = rec.get("experiment_id") or f"exp-{uuid.uuid4().hex[:10]}"
+        with self.conn:
+            self.conn.execute(
+                """
+                INSERT INTO experiment_records (
+                    experiment_id, owner_id, design_id, design_version, model_type,
+                    solver_adapter_id, config_hash, config_json, result_summary_json, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    eid,
+                    rec["owner_id"],
+                    rec["design_id"],
+                    int(rec["design_version"]),
+                    rec["model_type"],
+                    rec["solver_adapter_id"],
+                    rec["config_hash"],
+                    json.dumps(rec.get("config", {})),
+                    json.dumps(rec.get("result_summary", {})),
+                    now,
+                ),
+            )
+        return {**rec, "experiment_id": eid, "created_at": now}
+
+    def list_experiments(self, design_id: str) -> list[dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM experiment_records WHERE design_id = ? ORDER BY created_at DESC",
+            (design_id,),
+        ).fetchall()
+        out = []
+        for row in rows:
+            d = dict(row)
+            d["config"] = json.loads(d.pop("config_json"))
+            d["result_summary"] = json.loads(d.pop("result_summary_json"))
+            out.append(d)
+        return out
+
+    def get_experiment_record(self, experiment_id: str) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            "SELECT * FROM experiment_records WHERE experiment_id = ?", (experiment_id,)
+        ).fetchone()
+        if row is None:
+            return None
+        d = dict(row)
+        d["config"] = json.loads(d.pop("config_json"))
+        d["result_summary"] = json.loads(d.pop("result_summary_json"))
+        return d

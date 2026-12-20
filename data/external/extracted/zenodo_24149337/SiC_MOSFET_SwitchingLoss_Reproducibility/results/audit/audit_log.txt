@@ -1,0 +1,5 @@
+# Package audit
+
+Result: **40 PASS, 1 WARN, 0 FAIL** (Python 3.13.18, Linux).
+
+  WARN: printed Etot (where a datasheet gives one) agrees with Eon + Eoff within 2% — 35 records print Etot; 4 differ by more than 2% (R142 INF_IMZA120R020M1H +11%, R143 INF_IMZA120R020M1H +25%, R155 INF_IMZA120R030M1H +12%, R156 INF_IMZA120R030M1H +26%): datasheet table values, documented in notes; the analysis target is Eon + Eoff (Etot_calc_uJ) throughout, never the printed Etot

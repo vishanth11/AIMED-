@@ -1,0 +1,25 @@
+scope,coefficient,estimate,ci95_low,ci95_high,identifiable,distinct_values,points,curves,valid_bootstrap_reps
+Infineon,lr_V,1.68056,1.54088,1.83430,True,6,43,10,674
+Infineon,lr_I,0.81173,0.75324,0.87801,True,15,43,10,674
+Infineon,lr_Rg,0.64436,0.60854,0.67691,True,7,43,10,674
+Infineon,dT,0.00369,0.00279,0.00471,True,6,43,10,674
+ROHM,lr_V,2.04427,1.94811,2.15317,True,7,52,10,1243
+ROHM,lr_I,0.67295,0.60850,0.80899,True,14,52,10,1243
+ROHM,lr_Rg,0.59129,0.45899,0.74710,True,8,52,10,1243
+ROHM,dT,0.00108,0.00035,0.00173,True,6,52,10,1243
+STMicroelectronics,lr_V,2.32898,1.95280,2.72805,True,7,52,11,1595
+STMicroelectronics,lr_I,0.69220,0.58881,0.73065,True,12,52,11,1595
+STMicroelectronics,lr_Rg,0.54469,0.38476,0.71392,True,12,52,11,1595
+STMicroelectronics,dT,-0.00059,-0.00166,0.00024,True,8,52,11,1595
+Wolfspeed,lr_V,,,,False,1,28,6,1956
+Wolfspeed,lr_I,,,,False,3,28,6,1956
+Wolfspeed,lr_Rg,0.79398,0.67836,1.01631,True,6,28,6,1956
+Wolfspeed,dT,0.00297,0.00183,0.00375,True,6,28,6,1956
+onsemi,lr_V,1.57537,0.79581,2.14694,True,6,50,11,1697
+onsemi,lr_I,0.66257,0.50477,0.81193,True,11,50,11,1697
+onsemi,lr_Rg,0.73329,0.52072,0.88443,True,9,50,11,1697
+onsemi,dT,0.00125,0.00022,0.00234,True,7,50,11,1697
+all five (pooled),lr_V,1.99046,1.82355,2.16242,True,11,225,48,1999
+all five (pooled),lr_I,0.76210,0.69549,0.82064,True,23,225,48,1999
+all five (pooled),lr_Rg,0.68568,0.60677,0.76757,True,26,225,48,1999
+all five (pooled),dT,0.00313,0.00238,0.00375,True,8,225,48,1999

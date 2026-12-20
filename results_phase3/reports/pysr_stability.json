@@ -1,0 +1,121 @@
+{
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "n_success": 3,
+  "failure_rate": 0.0,
+  "versions": {
+    "python": "3.12.10",
+    "pysr": "2.7.3",
+    "juliacall": "0.9.36"
+  },
+  "search_params": {
+    "niterations": 12,
+    "seed": 33,
+    "maxsize": 14,
+    "parsimony": 0.0032,
+    "binary_operators": [
+      "+",
+      "-",
+      "*"
+    ],
+    "unary_operators": [],
+    "populations": 8
+  },
+  "term_frequencies": {
+    "1": 1.0,
+    "sigma": 1.0,
+    "theta": 1.0
+  },
+  "form_counts": {
+    "1 + sigma + theta": 3
+  },
+  "runs": [
+    {
+      "success": true,
+      "seed": 11,
+      "expr": "0.33105898*sigma - 0.33105898*theta + 0.98928898333888",
+      "raw_expr": "0.32952084076944*sigma - 0.4891251*theta + 1.00080241706054",
+      "complexity": 7,
+      "val_rmse": 0.018114232793312014,
+      "penalized_score": 0.03211423279331201,
+      "versions": {
+        "python": "3.12.10",
+        "pysr": "2.7.3",
+        "juliacall": "0.9.36"
+      },
+      "search_params": {
+        "niterations": 12,
+        "seed": 11,
+        "maxsize": 14,
+        "parsimony": 0.0032,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "unary_operators": [],
+        "populations": 8
+      },
+      "n_candidates": 4
+    },
+    {
+      "success": true,
+      "seed": 22,
+      "expr": "0.33066994*sigma - 0.33066994*theta + 0.9880883",
+      "raw_expr": "0.32825092*sigma - 0.50311342*theta + 1.0016438",
+      "complexity": 7,
+      "val_rmse": 0.013694641416096788,
+      "penalized_score": 0.027694641416096788,
+      "versions": {
+        "python": "3.12.10",
+        "pysr": "2.7.3",
+        "juliacall": "0.9.36"
+      },
+      "search_params": {
+        "niterations": 12,
+        "seed": 22,
+        "maxsize": 14,
+        "parsimony": 0.0032,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "unary_operators": [],
+        "populations": 8
+      },
+      "n_candidates": 5
+    },
+    {
+      "success": true,
+      "seed": 33,
+      "expr": "0.33580428*sigma - 0.33580428*theta + 0.989877375561396",
+      "raw_expr": "0.33580428*sigma - 0.33580428*theta + 0.989877375561396",
+      "complexity": 9,
+      "val_rmse": 0.016049148602833463,
+      "penalized_score": 0.034049148602833465,
+      "versions": {
+        "python": "3.12.10",
+        "pysr": "2.7.3",
+        "juliacall": "0.9.36"
+      },
+      "search_params": {
+        "niterations": 12,
+        "seed": 33,
+        "maxsize": 14,
+        "parsimony": 0.0032,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "unary_operators": [],
+        "populations": 8
+      },
+      "n_candidates": 5
+    }
+  ]
+}

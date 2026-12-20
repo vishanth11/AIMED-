@@ -37,7 +37,9 @@ import { GeminiOverlay, type AssistantContext } from "./GeminiOverlay";
 import { createDraftFromDevice, type Draft, type Region } from "./Studio";
 import "./style.css";
 const Research = lazy(() => import("./Research")),
-  Studio = lazy(() => import("./Studio"));
+  Studio = lazy(() => import("./Studio")),
+  ExternalValidation = lazy(() => import("./ExternalValidation")),
+  MechanicalLab = lazy(() => import("./MechanicalLab"));
 const groups = [
   [
     "WORKSPACE",
@@ -62,6 +64,8 @@ const groups = [
       ["Equation discovery", "discovery", GitBranch],
       ["Model comparison", "comparison", ChartNoAxesCombined],
       ["Reliability", "reliability", ShieldCheck],
+      ["External validation", "external", Radio],
+      ["Mechanical coupling lab", "mechanical-lab", Cpu],
     ],
   ],
   [
@@ -79,16 +83,13 @@ const titles: Record<string, string> = {
 };
 groups.forEach(([, items]) => items.forEach(([t, p]) => (titles[p] = t)));
 const scenes = [
-  ["device", "Inspect the MOSFET regions and material boundaries."],
-  [
-    "lab",
-    "Run a synthetic AIMED solver benchmark using volts, kelvin and mechanical traction.",
-  ],
-  ["physics", "Review the missing physical coupling."],
-  ["discovery", "Load a recorded symbolic discovery result."],
-  ["comparison", "Compare baseline and recovered holdout predictions."],
-  ["reliability", "Inspect likelihood intervals and constraint evidence."],
-  ["reports", "Export the evidence collected during this session."],
+  ["device", "Inspect 4H-SiC MOSFET regions and check the 11-layer capability status (1 of 36 devices has a verified PDE solver adapter)."],
+  ["lab", "Run a parametric SiC device design or Model A vs B benchmark — a low fit error alone never proves an equation captures all coupling physics."],
+  ["physics", "Inspect electro-thermo-mechanical coupling: Joule heat drives temperature, and thermal strain creates stress that can confound passive observations."],
+  ["discovery", "Inspect recovered symbolic laws, term stability across noise/sensors, and held-out NRMSE — sparse or noisy data can hide weak interaction terms."],
+  ["comparison", "Compare in-range interpolation vs. out-of-range extrapolation and Level-2 independent solver validation (Level 3 remains blocked without lab CSV data)."],
+  ["reliability", "Inspect empirical 50/80/90/95% conformal calibration, Wilson CIs, and Active OED — high nominal coverage must be checked empirically, not assumed."],
+  ["reports", "Export reproducible run records, design versions, config hashes, and saved synthetic benchmark evidence."],
 ];
 function App() {
   const loc = useLocation(),
@@ -355,6 +356,8 @@ function App() {
                   "reliability",
                   "experiments",
                 ].includes(page) && <Research page={page} runs={runs} key={page} />}
+                {page === "external" && <ExternalValidation />}
+                {page === "mechanical-lab" && <MechanicalLab />}
                 {page === "materials" && (
                   <section className="panel inset">
                     <Beaker />

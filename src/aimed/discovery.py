@@ -205,6 +205,88 @@ def extract_symbolic_pysr(
         return sp.simplify(sp.sympify(payload["expr"]))
 
 
+def extract_symbolic_pysr_detailed(
+    model: LearnableCoupling,
+    theta_range: tuple[float, float],
+    sigma_range: tuple[float, float],
+    niterations: int = 20,
+    seed: int = 42,
+    parsimony: float = 0.0032,
+    maxsize: int = 14,
+    complexity_penalty: float = 0.002,
+    timeout_s: int = 180,
+) -> dict[str, Any]:
+    """Run isolated PySR and select expression via complexity-penalized held-out validation."""
+    rng = np.random.default_rng(seed)
+    th_all = rng.uniform(theta_range[0], theta_range[1], 240)
+    sh_all = rng.uniform(sigma_range[0], sigma_range[1], 240)
+    with torch.no_grad():
+        y_all = model(torch.tensor(th_all, dtype=torch.float64), torch.tensor(sh_all, dtype=torch.float64)).numpy()
+    X_tr, y_tr = np.column_stack([th_all[:180], sh_all[:180]]), y_all[:180]
+    th_va, sh_va, y_va = th_all[180:], sh_all[180:], y_all[180:]
+
+    with tempfile.TemporaryDirectory() as td:
+        in_npz = Path(td) / "pysr_in.npz"
+        out_json = Path(td) / "pysr_out.json"
+        np.savez(
+            in_npz,
+            X=X_tr,
+            y=y_tr,
+            niterations=np.array([niterations]),
+            seed=np.array([seed]),
+            parsimony=np.array([parsimony]),
+            maxsize=np.array([maxsize]),
+        )
+        proc = subprocess.run(
+            [sys.executable, "-m", "aimed.pysr_worker", str(in_npz), str(out_json)],
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+            check=False,
+        )
+        if proc.returncode != 0 or not out_json.exists():
+            return {"success": False, "seed": seed, "error": proc.stderr[-300:] if proc.stderr else "PySR failed"}
+        payload = json.loads(out_json.read_text(encoding="utf-8"))
+
+    theta_s, sigma_s = sp.symbols("theta sigma")
+    best_expr = sp.simplify(sp.sympify(payload["expr"]))
+    best_val_score = float("inf")
+    best_val_rmse = float("nan")
+    best_complexity = 0
+    scored_candidates = []
+
+    for c in payload.get("candidates", []):
+        try:
+            expr_c = sp.simplify(sp.sympify(c["equation"]))
+            fn = sp.lambdify((theta_s, sigma_s), expr_c, "numpy")
+            pred_va = np.asarray(fn(th_va, sh_va), dtype=float)
+            if pred_va.ndim == 0:
+                pred_va = np.full_like(y_va, float(pred_va))
+            val_rmse = float(np.sqrt(np.mean((pred_va - y_va) ** 2)))
+            penalized = val_rmse + complexity_penalty * float(c["complexity"])
+            scored_candidates.append({**c, "val_rmse": val_rmse, "penalized_score": penalized})
+            if np.isfinite(penalized) and penalized < best_val_score:
+                best_val_score = penalized
+                best_val_rmse = val_rmse
+                best_expr = expr_c
+                best_complexity = int(c["complexity"])
+        except Exception:
+            continue
+
+    return {
+        "success": True,
+        "seed": seed,
+        "expr": str(best_expr),
+        "raw_expr": payload.get("expr"),
+        "complexity": best_complexity,
+        "val_rmse": best_val_rmse,
+        "penalized_score": best_val_score if np.isfinite(best_val_score) else None,
+        "versions": payload.get("versions", {}),
+        "search_params": payload.get("search_params", {}),
+        "n_candidates": len(scored_candidates),
+    }
+
+
 def discover_coupling(
     cfg: dict[str, Any],
     dataset: dict[str, Any],

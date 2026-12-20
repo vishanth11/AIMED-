@@ -1,0 +1,46 @@
+{
+  "dataset_id": "zenodo_7238382",
+  "title": "An analytical switching model of SiC MOSFET (with static, capacitive, and experimental DPT XLSX data)",
+  "authors": [
+    "Wang, Yaqiang"
+  ],
+  "repository": "Zenodo",
+  "doi": "10.5281/zenodo.7238382",
+  "record_url": "https://zenodo.org/records/7238382",
+  "version": "1.0",
+  "license": "CC-BY-4.0",
+  "license_verified": true,
+  "device_identity": "1200 V-class ~80 mOhm SiC MOSFET characterization curves + 250 V / 5 A experimental switching transients",
+  "raw_data_access": "downloaded",
+  "access_notes": "SiC_MOSFET_Model.zip (958,193 B) downloaded via Zenodo API. Contains Rds_on1.xlsx, GateThresholdVoltage1.xlsx, trans1.xlsx (-48.7C to 175C) plus Turn on/off experimental waveforms.",
+  "files_acquired": [
+    "data/external/raw/zenodo_7238382/SiC_MOSFET_Model.zip"
+  ],
+  "suitability": {
+    "device_match": "Yes (1200 V SiC MOSFET)",
+    "architecture_match": "Discrete vertical SiC MOSFET",
+    "material_match": "4H-SiC",
+    "electrical_measurements": "Available (Rds_on(Tj), Vth(Tj), Id-Vgs at -40/25/175C, Turn-on/off DPT waveforms)",
+    "thermal_measurements": "Condition parameter only (Tj in -48.7C to +175C; not dynamic self-heating fields)",
+    "mechanical_measurements": "Absent",
+    "geometry_metadata": "Absent",
+    "doping_information": "Absent",
+    "operating_conditions": "Partial (Vgs/Id curves; Vin=250V, Iin=5A in turn_on_120K.m)",
+    "sampling_information": "Complete (87 Vth points, 178 Rds points across 3 curves, 86 transfer points per T)",
+    "measurement_uncertainty": "Absent",
+    "experimental_provenance": "Partially verified (curated static curve spreadsheets + DPT oscilloscope XLSX)",
+    "licence_status": "Verified (CC-BY-4.0)",
+    "raw_data_access_status": "Downloadable (Zenodo open API)",
+    "aimed_compatibility": "Subsystem (electrical conductance G(T) & threshold-shift OOD check)",
+    "classification": "ELECTRICAL_SUBSYSTEM_VALIDATION"
+  },
+  "secondary_classification": "EXTERNAL_GENERALIZATION",
+  "registered_at": "2026-12-20T10:55:31.831129+00:00",
+  "raw_checksums": {
+    "SiC_MOSFET_Model.zip": "835433f8fd25e5150562802b61c84110a227fb4edd54099f46f9e92bf18881d1"
+  },
+  "raw_sizes_bytes": {
+    "SiC_MOSFET_Model.zip": 958193
+  },
+  "is_real_measured_laboratory_full_multiphysics": false
+}

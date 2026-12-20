@@ -1,0 +1,56 @@
+{
+  "raw_count": 283,
+  "used_count": 281,
+  "cohort_1200": 240,
+  "devices": 45,
+  "manufacturers": 6,
+  "cohort_1200_devices": 15,
+  "voltage_points": {
+    "600": 20,
+    "1200": 240,
+    "1700": 21
+  },
+  "quality_1200": {
+    "B": 223,
+    "A": 17
+  },
+  "manufacturers_1200": {
+    "ROHM": 55,
+    "STMicroelectronics": 55,
+    "onsemi": 53,
+    "Infineon": 46,
+    "Wolfspeed": 31
+  },
+  "max_abs_feature_errors": {
+    "VxI_kW": 3.552713678800501e-15,
+    "QgV_uJ": 0.0,
+    "QgdV_uJ": 0.0,
+    "ECoss_linear_uJ": 1.4210854715202004e-14,
+    "Rg_total_ohm": 1.7763568394002505e-15,
+    "Rds_I2_W": 1.4210854715202004e-14,
+    "VDD_over_Vrating": 5.551115123125783e-17
+  },
+  "source_checksum_status": "source files are original, not generated",
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.1.3"
+  },
+  "sha256": {
+    "1200V/SiC_SwitchingLoss_1200VClass_Modeling_v3.csv": "47331438f95cbcb973f2b2e4decbf5b0adce54a885e5d1bdee0094d3e71bbebb",
+    "1200V/SiC_SwitchingLoss_1200V_Raw.csv": "3bad894a116c10b9d1f5b8a3c80f3f385cbda5a82d12d546db0f2020f6485b4b",
+    "650V_1700V/SiC_SwitchingLoss_650V_1700V_Modeling.csv": "6b3b4d2726d59556768172c440c2b9272a39f9d16eee64a228d0b36c57f208e5",
+    "650V_1700V/SiC_SwitchingLoss_650V_1700V_Raw.csv": "ef7972108789e99197f2df68386c48fced3cfd49feceb193b86d5d55916e035c",
+    "all_45_devices/SiC_SwitchingLoss_45Device_Modeling_v3.csv": "34d08b8a5549d23ca55166bb08d828fc9b187672ffba27671aa8399495ed8c16",
+    "all_45_devices/SiC_SwitchingLoss_45Device_Raw_v3.csv": "24c0d1864fe079b658322e2c313519bd7b4d0318de4fce1552c42143a535ab03",
+    "data_dictionary.csv": "566ee61b6c204517e5f83fcbce8350039b912c44f5c334a1207ab7c3b2f80e20",
+    "external_3.3kV_DPT/PUBLIC_DPT_2400V_SeriesModule_6_APPROX.csv": "155a4fc81ae38b6ca98a042c8991c2de2a8561375172d0f8e6c4d9a449407720",
+    "external_3.3kV_DPT/PUBLIC_DPT_36_SOURCE_LABELED.csv": "d1377a0ab504ee1f5caa2d20bf399b17163ab606af86f591751d73fd7c0924ba",
+    "external_3.3kV_DPT/PUBLIC_LAB_DPT_3300V_27_GeneSiC_JBSFET.csv": "ed14371efd6900c1f2f819e7ac1f7f21df5874674e9d80d9ecc8daeeb2f12f00",
+    "external_3.3kV_DPT/PUBLIC_LAB_DPT_3300V_3_Anonymous_Modules.csv": "c04ad99b37552b7a5d5bef577f58c2725e596e86c0e99829b3bfa18c9c35c1d6",
+    "external_3.3kV_DPT/sources_and_provenance.csv": "13be00755c19ab2404077ddd14d21826f7173e3238baba1229b78ce71f6f632f",
+    "templates/new_device_measurements_TEMPLATE.csv": "078155678e333a8d34adbfe8671bd9910b25c0264c80dca6c722631d75a5f5bf"
+  }
+}

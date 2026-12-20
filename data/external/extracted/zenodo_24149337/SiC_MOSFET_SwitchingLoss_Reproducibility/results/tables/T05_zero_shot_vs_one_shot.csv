@@ -1,0 +1,6 @@
+method,N,MAE_uJ_mean,MAE_uJ_sd,RMSE_uJ_mean,R2_mean,MAPE_pct_mean,random_anchor_MAE_p2.5,random_anchor_MAE_median,random_anchor_MAE_p97.5
+zero-shot XGBoost,225,167.717,1.60246,372.158,0.599815,32.591,157.32,165.713,171.32
+one-shot V·I rule,225,184.009,0,361.44,0.622541,34.7468,188.293,227.518,331.469
+one-shot fitted scaling law,225,86.6245,0,142.734,0.941135,15.5885,69.6173,92.3491,138.382
+one-shot anchored XGBoost (rescaled),225,140.603,2.77496,263.295,0.799679,30.8572,124.718,165.522,300.812
+one-shot anchored XGBoost (ratio target),225,187.508,7.0873,292.916,0.751973,40.0007,151.945,204.484,436.28

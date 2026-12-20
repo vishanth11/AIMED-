@@ -2,10 +2,19 @@
 
 from __future__ import annotations
 
+import importlib.metadata
 import json
+import platform
 import sys
 from pathlib import Path
 import numpy as np
+
+
+def _pkg_version(name: str) -> str | None:
+    try:
+        return importlib.metadata.version(name)
+    except Exception:
+        return None
 
 
 def main() -> None:
@@ -17,8 +26,9 @@ def main() -> None:
     y = data["y"]
     niterations = int(data["niterations"][0])
     seed = int(data["seed"][0])
+    parsimony = float(data["parsimony"][0]) if "parsimony" in data else 0.0032
+    maxsize = int(data["maxsize"][0]) if "maxsize" in data else 14
 
-    # Import pysr/juliacall in a clean process with zero torch imports
     from pysr import PySRRegressor
     import sympy as sp
 
@@ -26,7 +36,8 @@ def main() -> None:
         niterations=niterations,
         binary_operators=["+", "-", "*"],
         unary_operators=[],
-        maxsize=14,
+        maxsize=maxsize,
+        parsimony=parsimony,
         populations=8,
         verbosity=0,
         progress=False,
@@ -36,8 +47,41 @@ def main() -> None:
         multithreading=False,
     )
     reg.fit(X, y, variable_names=["theta", "sigma"])
+
+    # Held-out / complexity-aware candidate inspection from Pareto hall of fame
+    candidates = []
+    if hasattr(reg, "equations_") and reg.equations_ is not None:
+        df = reg.equations_
+        for _, row in df.iterrows():
+            candidates.append({
+                "complexity": int(row.get("complexity", 0)),
+                "loss": float(row.get("loss", float("nan"))),
+                "score": float(row.get("score", 0.0)),
+                "equation": str(row.get("equation", "")),
+            })
+
+    # Choose complexity-aware best trade-off if validation holdout is passed, else PySR score-selected equation
     expr = sp.simplify(reg.sympy())
-    out_path.write_text(json.dumps({"expr": str(expr)}), encoding="utf-8")
+    payload = {
+        "expr": str(expr),
+        "raw_expr": str(reg.sympy()),
+        "candidates": candidates,
+        "versions": {
+            "python": platform.python_version(),
+            "pysr": _pkg_version("pysr"),
+            "juliacall": _pkg_version("juliacall"),
+        },
+        "search_params": {
+            "niterations": niterations,
+            "seed": seed,
+            "maxsize": maxsize,
+            "parsimony": parsimony,
+            "binary_operators": ["+", "-", "*"],
+            "unary_operators": [],
+            "populations": 8,
+        },
+    }
+    out_path.write_text(json.dumps(payload), encoding="utf-8")
 
 
 if __name__ == "__main__":

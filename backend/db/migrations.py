@@ -177,9 +177,91 @@ CREATE TABLE IF NOT EXISTS import_jobs (
 CREATE INDEX IF NOT EXISTS idx_import_owner ON import_jobs(owner_id);
 """
 
+MIGRATION_002_SQL = """
+-- I. Reproducible experiment records bridging designs, solver configs, and result summaries
+CREATE TABLE IF NOT EXISTS experiment_records (
+    experiment_id TEXT PRIMARY KEY,
+    owner_id TEXT NOT NULL,
+    design_id TEXT NOT NULL REFERENCES user_device_designs(design_id) ON DELETE CASCADE,
+    design_version INTEGER NOT NULL,
+    model_type TEXT NOT NULL,
+    solver_adapter_id TEXT NOT NULL,
+    config_hash TEXT NOT NULL,
+    config_json TEXT NOT NULL,
+    result_summary_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_experiments_design ON experiment_records(design_id);
+CREATE INDEX IF NOT EXISTS idx_experiments_owner ON experiment_records(owner_id);
+"""
+
+MIGRATION_003_SQL = """
+-- J. Phase 5 Controlled Experimental Campaigns & Multi-Physics Traceability
+CREATE TABLE IF NOT EXISTS experimental_campaigns (
+    campaign_id TEXT PRIMARY KEY,
+    owner_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL,
+    specimen_pathway TEXT NOT NULL,
+    loading_method TEXT NOT NULL,
+    material_id TEXT NOT NULL,
+    crystal_orientation TEXT NOT NULL,
+    is_real_hardware INTEGER NOT NULL DEFAULT 0,
+    status TEXT NOT NULL,
+    metadata_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS campaign_specimens (
+    specimen_id TEXT PRIMARY KEY,
+    campaign_id TEXT NOT NULL REFERENCES experimental_campaigns(campaign_id) ON DELETE CASCADE,
+    device_id TEXT NOT NULL,
+    architecture TEXT NOT NULL,
+    dimensions_json TEXT NOT NULL,
+    orientation TEXT NOT NULL,
+    calibration_ref TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS campaign_observations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    campaign_id TEXT NOT NULL REFERENCES experimental_campaigns(campaign_id) ON DELETE CASCADE,
+    specimen_id TEXT NOT NULL,
+    experiment_id TEXT NOT NULL,
+    data_sha256 TEXT NOT NULL,
+    n_rows INTEGER NOT NULL,
+    missing_counts_json TEXT NOT NULL,
+    registration_json TEXT NOT NULL,
+    observations_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS stress_reconstructions (
+    run_id TEXT PRIMARY KEY,
+    campaign_id TEXT,
+    orientation TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    channel_sigma_h_MPa REAL NOT NULL,
+    channel_sigma_h_std_MPa REAL NOT NULL,
+    result_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS phase5_validation_runs (
+    run_id TEXT PRIMARY KEY,
+    campaign_id TEXT,
+    flags_json TEXT NOT NULL,
+    summary_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+"""
+
 
 MIGRATIONS: list[tuple[str, Callable[[sqlite3.Connection], None]]] = [
     ("001_initial_library", lambda conn: conn.executescript(MIGRATION_001_SQL)),
+    ("002_experiment_records", lambda conn: conn.executescript(MIGRATION_002_SQL)),
+    ("003_experimental_campaigns", lambda conn: conn.executescript(MIGRATION_003_SQL)),
 ]
 
 

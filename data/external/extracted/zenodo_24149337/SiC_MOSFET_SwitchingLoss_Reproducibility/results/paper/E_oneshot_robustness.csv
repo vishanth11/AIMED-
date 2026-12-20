@@ -1,0 +1,12 @@
+variant,N,devices,MAE_zero_shot_XGB,R2_zero_shot_XGB,MAE_scaling_rule_VI,R2_scaling_rule_VI,MAE_scaling_law_fitted,R2_scaling_law_fitted,reduction_pct_vs_zero_shot
+all non-anchor points,225.0000,15.0000,167.7174,0.5998,184.0089,0.6225,86.6245,0.9411,48.3509
+devices with a datasheet-table anchor only (14),217.0000,14.0000,168.2857,0.6015,184.8617,0.6262,89.1190,0.9410,47.0430
+excluding curves through the anchor condition,217.0000,15.0000,171.1746,0.5993,185.7143,0.6254,86.8038,0.9425,49.2893
+only points at the anchor condition (0 conditions differ),1.0000,1.0000,33.7147,,3.0000,,3.6679,,89.1207
+only points differing from anchor in exactly 1 condition,160.0000,15.0000,180.2054,0.5579,161.4972,0.6873,65.7867,0.9681,63.4935
+only points differing from anchor in >=2 conditions,64.0000,8.0000,138.5914,0.7839,243.1163,0.3332,140.0151,0.8211,-1.0273
+excluding E_sw above source-manufacturer range,220.0000,15.0000,127.1009,0.7506,159.2528,0.5563,84.2870,0.8855,33.6850
+excluding top 5% E_sw (> 1712 uJ),214.0000,15.0000,109.6615,0.7647,150.5143,0.4280,78.7249,0.8491,28.2110
+excluding worst zero-shot device (ONS_NTH4L014N120M3P),210.0000,14.0000,107.8109,0.7891,153.6528,0.4688,75.0040,0.8811,30.4300
+excluding worst scaling-law device (ONS_NTH4L014N120M3P),210.0000,14.0000,107.8109,0.7891,153.6528,0.4688,75.0040,0.8811,30.4300
+table anchors only + excluding both worst devices,202.0000,13.0000,106.0488,0.7953,153.3668,0.4786,77.2236,0.8806,27.1811

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite the article and this repository."
+title: "SiC MOSFET switching-loss prediction under manufacturer shift: datasheet dataset, code and per-seed results"
+type: dataset
+authors:
+  - family-names: Oh
+    given-names: Seungchul
+    affiliation: "aSSIST University (Seoul School of Integrated Sciences and Technologies), Seoul, Republic of Korea"
+version: "3.3"
+doi: "10.5281/zenodo.24149337"
+url: "https://doi.org/10.5281/zenodo.24149337"
+license:
+  - CC-BY-4.0   # data, results, figures (data/LICENSE)
+  - MIT         # code (src/LICENSE)
+keywords: [SiC MOSFET, switching loss, datasheet, conformal prediction, distribution shift]

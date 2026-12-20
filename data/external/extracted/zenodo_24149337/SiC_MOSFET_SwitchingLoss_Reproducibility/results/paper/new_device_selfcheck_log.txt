@@ -1,0 +1,39 @@
+skip INF_IMZA65R015M2H: needs exactly one datasheet_anchor row and >=1 measured rows
+skip INF_IMZA65R020M2H: needs exactly one datasheet_anchor row and >=1 measured rows
+skip INF_IMZA65R040M2H: needs exactly one datasheet_anchor row and >=1 measured rows
+skip INF_IMZA65R075M2H: needs exactly one datasheet_anchor row and >=1 measured rows
+skip NAV_G3R160MT17J: needs exactly one datasheet_anchor row and >=1 measured rows
+skip NAV_G3R20MT17K: needs exactly one datasheet_anchor row and >=1 measured rows
+skip NAV_G3R45MT17K: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ONS_NTH4L015N065SC1: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ONS_NTH4L028N170M1: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ONS_NTH4L045N065SC1: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ONS_NTH4L060N065SC1: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ONS_NTH4L095N065SC1: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ONS_NVBG050N170M1: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ONS_NVBG1000N170M1: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ST_SCT018W65G3-4AG: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ST_SCT040W65G3-4: needs exactly one datasheet_anchor row and >=1 measured rows
+skip ST_SCT045W17KAG: needs exactly one datasheet_anchor row and >=1 measured rows
+skip WS_C2M1000170J: needs exactly one datasheet_anchor row and >=1 measured rows
+skip WS_C3M0900170D: needs exactly one datasheet_anchor row and >=1 measured rows
+{
+  "devices": 11,
+  "points": 11,
+  "zero_shot": {
+    "MAE": 339.57983953302556,
+    "RMSE": 560.9287489319477,
+    "R2": 0.7240679459598605,
+    "MAPE": 125.96273060385373
+  },
+  "scaling_law": {
+    "MAE": 86.95352380854746,
+    "RMSE": 144.16965412178618,
+    "R2": 0.9817721910279649,
+    "MAPE": 29.92970577734194
+  },
+  "scaling_law_PI90_coverage": 0.9090909090909091,
+  "conformal_q_log": 0.48209967413606236,
+  "calibration_curves": 15,
+  "note": "Models and thresholds are fitted on the 1200 V datasheet cohort; coverage on new devices is empirical."
+}

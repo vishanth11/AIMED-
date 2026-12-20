@@ -1,0 +1,9 @@
+voltage_class_V,MAE,RMSE,R2,MAPE,method,N_eval,devices,anchors_from_table,voltage_class
+600,118.148,155.187,-0.264441,74.0636,zero-shot XGBoost (trained on 1200 V),20,,,650 V class
+1700,366.885,624.871,0.711173,126.345,zero-shot XGBoost (trained on 1200 V),21,,,1700 V class
+600,136.811,149.327,-0.248482,98.0621,zero-shot XGBoost,5,5,15,650 V class
+600,18,25.1396,0.964615,10.458,one-shot V·I rule,5,5,15,650 V class
+600,67.1288,115.399,0.254392,25.036,one-shot fitted scaling law,5,5,15,650 V class
+1700,508.554,747.168,0.696677,149.213,zero-shot XGBoost,6,6,15,1700 V class
+1700,161.667,273.905,0.959237,14.5617,one-shot V·I rule,6,6,15,1700 V class
+1700,103.474,164.341,0.985326,34.0078,one-shot fitted scaling law,6,6,15,1700 V class

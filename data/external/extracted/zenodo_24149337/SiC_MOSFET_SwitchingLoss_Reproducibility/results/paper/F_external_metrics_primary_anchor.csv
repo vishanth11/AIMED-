@@ -1,0 +1,40 @@
+subset,component,method,N,MAE_uJ,MAPE_pct,median_APE_pct,max_APE_pct,geo_mean_pred_over_meas
+all 26 non-anchor points,Esw,anchor value unchanged,26.000,1485.769,87.390,57.798,386.842,0.995
+all 26 non-anchor points,Esw,V-I proportional rule,26.000,749.615,26.228,22.945,40.194,0.815
+all 26 non-anchor points,Esw,scaling law fitted on 1200 V cohort,26.000,472.198,22.379,17.628,67.206,0.888
+all 26 non-anchor points,Esw,"in-device power law (LOO, reference only)",26.000,221.287,11.062,7.863,33.522,0.983
+all 26 non-anchor points,Esw,sum of E_on and E_off laws (1200 V),26.000,456.434,21.593,16.288,64.289,0.892
+all 26 non-anchor points,Eon,anchor value unchanged,26.000,1168.846,89.507,56.777,382.759,0.984
+all 26 non-anchor points,Eon,V-I proportional rule,26.000,626.538,30.039,27.581,54.412,0.807
+all 26 non-anchor points,Eon,scaling law fitted on 1200 V cohort,26.000,434.667,25.215,19.116,72.300,0.886
+all 26 non-anchor points,Eon,"in-device power law (LOO, reference only)",26.000,179.604,12.439,7.373,41.242,0.981
+all 26 non-anchor points,Eoff,anchor value unchanged,26.000,326.923,87.391,53.125,400.000,1.050
+all 26 non-anchor points,Eoff,V-I proportional rule,26.000,135.962,18.404,19.159,36.719,0.861
+all 26 non-anchor points,Eoff,scaling law fitted on 1200 V cohort,26.000,45.973,11.904,6.863,40.404,0.876
+all 26 non-anchor points,Eoff,"in-device power law (LOO, reference only)",26.000,52.147,9.893,8.363,27.152,0.989
+differs in 1 condition,Esw,anchor value unchanged,6.000,1013.333,40.739,49.616,59.483,0.858
+differs in 1 condition,Esw,V-I proportional rule,6.000,573.333,21.681,20.823,35.615,0.780
+differs in 1 condition,Esw,scaling law fitted on 1200 V cohort,6.000,409.891,20.294,12.639,61.912,0.812
+differs in 1 condition,Esw,"in-device power law (LOO, reference only)",6.000,214.007,10.778,7.880,27.382,1.006
+differs in 1 condition,Esw,sum of E_on and E_off laws (1200 V),6.000,408.359,20.032,12.074,60.103,0.813
+differs in 1 condition,Eon,anchor value unchanged,6.000,808.333,40.292,49.468,58.824,0.835
+differs in 1 condition,Eon,V-I proportional rule,6.000,491.667,23.665,24.038,38.235,0.759
+differs in 1 condition,Eon,scaling law fitted on 1200 V cohort,6.000,380.667,22.983,14.346,65.970,0.786
+differs in 1 condition,Eon,"in-device power law (LOO, reference only)",6.000,161.708,11.358,7.371,30.188,1.000
+differs in 1 condition,Eoff,anchor value unchanged,6.000,205.000,42.180,44.453,80.000,0.939
+differs in 1 condition,Eoff,V-I proportional rule,6.000,81.667,14.410,11.731,25.824,0.853
+differs in 1 condition,Eoff,scaling law fitted on 1200 V cohort,6.000,44.306,12.275,5.438,40.404,0.881
+differs in 1 condition,Eoff,"in-device power law (LOO, reference only)",6.000,57.261,11.415,8.080,27.152,1.011
+differs in >=2 conditions,Esw,anchor value unchanged,20.000,1627.500,101.386,63.075,386.842,1.040
+differs in >=2 conditions,Esw,V-I proportional rule,20.000,802.500,27.593,27.123,40.194,0.826
+differs in >=2 conditions,Esw,scaling law fitted on 1200 V cohort,20.000,490.890,23.004,17.628,67.206,0.912
+differs in >=2 conditions,Esw,"in-device power law (LOO, reference only)",20.000,223.471,11.147,7.863,33.522,0.976
+differs in >=2 conditions,Esw,sum of E_on and E_off laws (1200 V),20.000,470.857,22.061,16.288,64.289,0.917
+differs in >=2 conditions,Eon,anchor value unchanged,20.000,1277.000,104.271,59.545,382.759,1.034
+differs in >=2 conditions,Eon,V-I proportional rule,20.000,667.000,31.952,32.188,54.412,0.822
+differs in >=2 conditions,Eon,scaling law fitted on 1200 V cohort,20.000,450.867,25.885,19.116,72.300,0.918
+differs in >=2 conditions,Eon,"in-device power law (LOO, reference only)",20.000,184.972,12.763,7.373,41.242,0.975
+differs in >=2 conditions,Eoff,anchor value unchanged,20.000,363.500,100.954,60.491,400.000,1.086
+differs in >=2 conditions,Eoff,V-I proportional rule,20.000,152.250,19.602,19.643,36.719,0.863
+differs in >=2 conditions,Eoff,scaling law fitted on 1200 V cohort,20.000,46.473,11.793,7.762,36.345,0.875
+differs in >=2 conditions,Eoff,"in-device power law (LOO, reference only)",20.000,50.613,9.437,8.363,23.050,0.983

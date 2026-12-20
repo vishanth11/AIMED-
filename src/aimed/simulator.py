@@ -457,9 +457,11 @@ class SiCMOSFETSimulator:
         vth = float(mat["vth0_V"]) + float(mat["vth_temp_coeff_V_K"]) * self.scales.T0_K * theta
         overdrive = torch.clamp((vgs_V - vth) / self.scales.V0_V, min=0.02)
         n_ch = 0.25 + 1.5 * overdrive
-        n_field = torch.where(self.channel_region, n_ch, torch.ones_like(theta))
+        dop_ratio = max(0.1, min(10.0, float(self.cfg["device"].get("drift_dop_cm3", 1e16)) / 1e16))
+        mu0_ratio = max(0.05, min(20.0, float(mat.get("mu0_cm2_Vs", 950.0)) / 950.0))
+        n_field = torch.where(self.channel_region, n_ch, torch.full_like(theta, dop_ratio))
 
-        mu_mult = torch.clamp(coupling_fn(theta, sigma_h, e_mag), min=1e-3)
+        mu_mult = torch.clamp(coupling_fn(theta, sigma_h, e_mag), min=1e-3) * mu0_ratio
         vel_sat = 1.0 / torch.sqrt(1.0 + (e_mag / self.scales.E_sat_nd) ** 2)
         sigma_eff = n_field * mu_mult * vel_sat
         return sigma_eff, mu_mult
@@ -540,7 +542,8 @@ class SiCMOSFETSimulator:
                 jy_cur = sig_eff * ey_cur
                 em_cur = torch.sqrt(dphi_dx * dphi_dx + dphi_dy * dphi_dy + 1e-16)
                 q_cur = self.scales.joule_scale * sig_eff * (dphi_dx * dphi_dx + dphi_dy * dphi_dy)
-                k_cur = torch.clamp(k_fn(th_cur), min=0.1)
+                k0_ratio = max(0.05, min(20.0, float(mat.get("k0_W_mK", 370.0)) / 370.0))
+                k_cur = torch.clamp(k_fn(th_cur), min=0.1) * k0_ratio
                 th_cur = self.step_thermal(th_prev, k_cur, q_cur, dt, theta_amb, biot_val)
                 mech_cur = self.solve_mechanical_full(
                     th_cur, side_mode=s_mode, side_clamp_strain=s_clamp, top_traction=t_tract

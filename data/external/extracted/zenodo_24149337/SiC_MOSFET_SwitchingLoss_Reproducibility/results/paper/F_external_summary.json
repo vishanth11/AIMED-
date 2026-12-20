@@ -1,0 +1,540 @@
+{
+  "source": "V. Krishna, M.S. thesis, NC State Univ., 2021, Tables 2.2-2.3 (published DPT; not measured by the authors)",
+  "device": "GeneSiC G3R60MS33N 3.3 kV JBSFET (single device)",
+  "points": 27,
+  "primary_anchor": "NC2021_25C_1000V_20A",
+  "VDD_over_Vrating_range": [
+    0.1515,
+    0.4545
+  ],
+  "cohort_VDD_over_Vrating_range": [
+    0.1667,
+    0.75
+  ],
+  "cohort_VDD_max_V": 900.0,
+  "cohort_Rg_ext_max_ohm": 80.0,
+  "conformal_q_log": {
+    "Esw": 0.4821,
+    "Eon": 0.6098,
+    "Eoff": 0.9568
+  },
+  "conformal_interval_factor": {
+    "Esw": 1.619,
+    "Eon": 1.84,
+    "Eoff": 2.603
+  },
+  "primary": {
+    "Esw": {
+      "anchor value unchanged": {
+        "MAE_uJ": 1485.8,
+        "MAPE_pct": 87.4,
+        "median_APE_pct": 57.8,
+        "max_APE_pct": 386.8,
+        "geo_mean_pred_over_meas": 1.0
+      },
+      "V-I proportional rule": {
+        "MAE_uJ": 749.6,
+        "MAPE_pct": 26.2,
+        "median_APE_pct": 22.9,
+        "max_APE_pct": 40.2,
+        "geo_mean_pred_over_meas": 0.8
+      },
+      "scaling law fitted on 1200 V cohort": {
+        "MAE_uJ": 472.2,
+        "MAPE_pct": 22.4,
+        "median_APE_pct": 17.6,
+        "max_APE_pct": 67.2,
+        "geo_mean_pred_over_meas": 0.9
+      },
+      "in-device power law (LOO, reference only)": {
+        "MAE_uJ": 221.3,
+        "MAPE_pct": 11.1,
+        "median_APE_pct": 7.9,
+        "max_APE_pct": 33.5,
+        "geo_mean_pred_over_meas": 1.0
+      },
+      "sum of E_on and E_off laws (1200 V)": {
+        "MAE_uJ": 456.4,
+        "MAPE_pct": 21.6,
+        "median_APE_pct": 16.3,
+        "max_APE_pct": 64.3,
+        "geo_mean_pred_over_meas": 0.9
+      }
+    },
+    "Eon": {
+      "anchor value unchanged": {
+        "MAE_uJ": 1168.8,
+        "MAPE_pct": 89.5,
+        "median_APE_pct": 56.8,
+        "max_APE_pct": 382.8,
+        "geo_mean_pred_over_meas": 1.0
+      },
+      "V-I proportional rule": {
+        "MAE_uJ": 626.5,
+        "MAPE_pct": 30.0,
+        "median_APE_pct": 27.6,
+        "max_APE_pct": 54.4,
+        "geo_mean_pred_over_meas": 0.8
+      },
+      "scaling law fitted on 1200 V cohort": {
+        "MAE_uJ": 434.7,
+        "MAPE_pct": 25.2,
+        "median_APE_pct": 19.1,
+        "max_APE_pct": 72.3,
+        "geo_mean_pred_over_meas": 0.9
+      },
+      "in-device power law (LOO, reference only)": {
+        "MAE_uJ": 179.6,
+        "MAPE_pct": 12.4,
+        "median_APE_pct": 7.4,
+        "max_APE_pct": 41.2,
+        "geo_mean_pred_over_meas": 1.0
+      }
+    },
+    "Eoff": {
+      "anchor value unchanged": {
+        "MAE_uJ": 326.9,
+        "MAPE_pct": 87.4,
+        "median_APE_pct": 53.1,
+        "max_APE_pct": 400.0,
+        "geo_mean_pred_over_meas": 1.1
+      },
+      "V-I proportional rule": {
+        "MAE_uJ": 136.0,
+        "MAPE_pct": 18.4,
+        "median_APE_pct": 19.2,
+        "max_APE_pct": 36.7,
+        "geo_mean_pred_over_meas": 0.9
+      },
+      "scaling law fitted on 1200 V cohort": {
+        "MAE_uJ": 46.0,
+        "MAPE_pct": 11.9,
+        "median_APE_pct": 6.9,
+        "max_APE_pct": 40.4,
+        "geo_mean_pred_over_meas": 0.9
+      },
+      "in-device power law (LOO, reference only)": {
+        "MAE_uJ": 52.1,
+        "MAPE_pct": 9.9,
+        "median_APE_pct": 8.4,
+        "max_APE_pct": 27.2,
+        "geo_mean_pred_over_meas": 1.0
+      }
+    }
+  },
+  "primary_subsets": {
+    "Esw": {
+      "differs in 1 condition": {
+        "scaling law fitted on 1200 V cohort": 20.3,
+        "V-I proportional rule": 21.7,
+        "anchor value unchanged": 40.7
+      },
+      "differs in >=2 conditions": {
+        "scaling law fitted on 1200 V cohort": 23.0,
+        "V-I proportional rule": 27.6,
+        "anchor value unchanged": 101.4
+      }
+    },
+    "Eon": {
+      "differs in 1 condition": {
+        "scaling law fitted on 1200 V cohort": 23.0,
+        "V-I proportional rule": 23.7,
+        "anchor value unchanged": 40.3
+      },
+      "differs in >=2 conditions": {
+        "scaling law fitted on 1200 V cohort": 25.9,
+        "V-I proportional rule": 32.0,
+        "anchor value unchanged": 104.3
+      }
+    },
+    "Eoff": {
+      "differs in 1 condition": {
+        "scaling law fitted on 1200 V cohort": 12.3,
+        "V-I proportional rule": 14.4,
+        "anchor value unchanged": 42.2
+      },
+      "differs in >=2 conditions": {
+        "scaling law fitted on 1200 V cohort": 11.8,
+        "V-I proportional rule": 19.6,
+        "anchor value unchanged": 101.0
+      }
+    }
+  },
+  "primary_PI90_coverage": {
+    "Esw": 88.5,
+    "Eon": 88.5,
+    "Eoff": 100.0
+  },
+  "all_anchor_MAPE_median": {
+    "Esw": {
+      "anchor value unchanged": 99.2,
+      "V-I proportional rule": 32.2,
+      "scaling law fitted on 1200 V cohort": 27.3,
+      "in-device power law (LOO, reference only)": 12.4,
+      "sum of E_on and E_off laws (1200 V)": 25.3
+    },
+    "Eon": {
+      "anchor value unchanged": 101.2,
+      "V-I proportional rule": 34.9,
+      "scaling law fitted on 1200 V cohort": 30.3,
+      "in-device power law (LOO, reference only)": 14.0
+    },
+    "Eoff": {
+      "anchor value unchanged": 81.0,
+      "V-I proportional rule": 18.4,
+      "scaling law fitted on 1200 V cohort": 12.5,
+      "in-device power law (LOO, reference only)": 10.5
+    }
+  },
+  "all_anchor_MAPE_IQR": {
+    "Esw": {
+      "anchor value unchanged": [
+        65.7,
+        179.5
+      ],
+      "V-I proportional rule": [
+        22.7,
+        35.2
+      ],
+      "scaling law fitted on 1200 V cohort": [
+        23.1,
+        36.0
+      ],
+      "in-device power law (LOO, reference only)": [
+        12.1,
+        12.4
+      ],
+      "sum of E_on and E_off laws (1200 V)": [
+        21.6,
+        32.7
+      ]
+    },
+    "Eon": {
+      "anchor value unchanged": [
+        65.9,
+        185.3
+      ],
+      "V-I proportional rule": [
+        28.3,
+        42.7
+      ],
+      "scaling law fitted on 1200 V cohort": [
+        25.6,
+        40.1
+      ],
+      "in-device power law (LOO, reference only)": [
+        13.5,
+        14.1
+      ]
+    },
+    "Eoff": {
+      "anchor value unchanged": [
+        72.0,
+        192.4
+      ],
+      "V-I proportional rule": [
+        16.4,
+        26.2
+      ],
+      "scaling law fitted on 1200 V cohort": [
+        10.5,
+        19.6
+      ],
+      "in-device power law (LOO, reference only)": [
+        10.4,
+        10.6
+      ]
+    }
+  },
+  "all_anchor_MAPE_range": {
+    "Esw": {
+      "anchor value unchanged": [
+        62.5,
+        426.3
+      ],
+      "V-I proportional rule": [
+        22.1,
+        43.5
+      ],
+      "scaling law fitted on 1200 V cohort": [
+        22.4,
+        194.0
+      ],
+      "in-device power law (LOO, reference only)": [
+        11.1,
+        12.7
+      ],
+      "sum of E_on and E_off laws (1200 V)": [
+        20.6,
+        201.2
+      ]
+    },
+    "Eon": {
+      "anchor value unchanged": [
+        63.1,
+        431.8
+      ],
+      "V-I proportional rule": [
+        26.9,
+        56.2
+      ],
+      "scaling law fitted on 1200 V cohort": [
+        25.2,
+        246.6
+      ],
+      "in-device power law (LOO, reference only)": [
+        12.4,
+        14.2
+      ]
+    },
+    "Eoff": {
+      "anchor value unchanged": [
+        61.2,
+        432.9
+      ],
+      "V-I proportional rule": [
+        15.8,
+        40.6
+      ],
+      "scaling law fitted on 1200 V cohort": [
+        10.3,
+        58.7
+      ],
+      "in-device power law (LOO, reference only)": [
+        9.8,
+        10.8
+      ]
+    }
+  },
+  "all_anchor_wins": {
+    "Eoff": {
+      "vs V-I rule": 20,
+      "vs anchor value unchanged": 27,
+      "anchors": 27
+    },
+    "Eon": {
+      "vs V-I rule": 18,
+      "vs anchor value unchanged": 24,
+      "anchors": 27
+    },
+    "Esw": {
+      "vs V-I rule": 12,
+      "vs anchor value unchanged": 24,
+      "anchors": 27
+    }
+  },
+  "all_anchor_PI90_coverage": {
+    "Esw": {
+      "mean": 73.4,
+      "min": 7.7,
+      "max": 88.5
+    },
+    "Eon": {
+      "mean": 75.8,
+      "min": 7.7,
+      "max": 88.5
+    },
+    "Eoff": {
+      "mean": 100.0,
+      "min": 100.0,
+      "max": 100.0
+    }
+  },
+  "all_anchor_subset_MAPE": {
+    "Eoff|V-I proportional rule|1": 16.7,
+    "Eoff|V-I proportional rule|>=2": 23.1,
+    "Eoff|scaling law fitted on 1200 V cohort|1": 14.1,
+    "Eoff|scaling law fitted on 1200 V cohort|>=2": 20.0,
+    "Eon|V-I proportional rule|1": 24.4,
+    "Eon|V-I proportional rule|>=2": 39.7,
+    "Eon|scaling law fitted on 1200 V cohort|1": 35.4,
+    "Eon|scaling law fitted on 1200 V cohort|>=2": 53.5,
+    "Esw|V-I proportional rule|1": 20.1,
+    "Esw|V-I proportional rule|>=2": 33.5,
+    "Esw|scaling law fitted on 1200 V cohort|1": 31.0,
+    "Esw|scaling law fitted on 1200 V cohort|>=2": 46.5
+  },
+  "exponents": {
+    "Esw|V": {
+      "external_in_device": 1.444,
+      "external_ci95_low": 1.313,
+      "external_ci95_high": 1.576,
+      "cohort_1200V": 1.99,
+      "cohort_LOMO_min": 1.936,
+      "cohort_LOMO_max": 2.028
+    },
+    "Esw|I": {
+      "external_in_device": 0.992,
+      "external_ci95_low": 0.861,
+      "external_ci95_high": 1.123,
+      "cohort_1200V": 0.762,
+      "cohort_LOMO_min": 0.711,
+      "cohort_LOMO_max": 0.796
+    },
+    "Esw|T": {
+      "external_in_device": -0.002,
+      "external_ci95_low": -0.003,
+      "external_ci95_high": -0.0,
+      "cohort_1200V": 0.003,
+      "cohort_LOMO_min": 0.002,
+      "cohort_LOMO_max": 0.003
+    },
+    "Esw|V local 500->1000 V (25 C, 20 A)": {
+      "external_in_device": 0.601,
+      "external_ci95_low": null,
+      "external_ci95_high": null,
+      "cohort_1200V": null,
+      "cohort_LOMO_min": null,
+      "cohort_LOMO_max": null
+    },
+    "Esw|V local 1000->1500 V (25 C, 20 A)": {
+      "external_in_device": 2.086,
+      "external_ci95_low": null,
+      "external_ci95_high": null,
+      "cohort_1200V": null,
+      "cohort_LOMO_min": null,
+      "cohort_LOMO_max": null
+    },
+    "Eon|V": {
+      "external_in_device": 1.513,
+      "external_ci95_low": 1.36,
+      "external_ci95_high": 1.665,
+      "cohort_1200V": 2.1,
+      "cohort_LOMO_min": 2.045,
+      "cohort_LOMO_max": 2.168
+    },
+    "Eon|I": {
+      "external_in_device": 0.919,
+      "external_ci95_low": 0.766,
+      "external_ci95_high": 1.072,
+      "cohort_1200V": 0.645,
+      "cohort_LOMO_min": 0.552,
+      "cohort_LOMO_max": 0.706
+    },
+    "Eon|T": {
+      "external_in_device": -0.002,
+      "external_ci95_low": -0.004,
+      "external_ci95_high": -0.0,
+      "cohort_1200V": 0.004,
+      "cohort_LOMO_min": 0.002,
+      "cohort_LOMO_max": 0.004
+    },
+    "Eon|V local 500->1000 V (25 C, 20 A)": {
+      "external_in_device": 0.575,
+      "external_ci95_low": null,
+      "external_ci95_high": null,
+      "cohort_1200V": null,
+      "cohort_LOMO_min": null,
+      "cohort_LOMO_max": null
+    },
+    "Eon|V local 1000->1500 V (25 C, 20 A)": {
+      "external_in_device": 2.188,
+      "external_ci95_low": null,
+      "external_ci95_high": null,
+      "cohort_1200V": null,
+      "cohort_LOMO_min": null,
+      "cohort_LOMO_max": null
+    },
+    "Eoff|V": {
+      "external_in_device": 1.249,
+      "external_ci95_low": 1.151,
+      "external_ci95_high": 1.346,
+      "cohort_1200V": 1.497,
+      "cohort_LOMO_min": 1.383,
+      "cohort_LOMO_max": 1.744
+    },
+    "Eoff|I": {
+      "external_in_device": 1.219,
+      "external_ci95_low": 1.122,
+      "external_ci95_high": 1.316,
+      "cohort_1200V": 1.221,
+      "cohort_LOMO_min": 1.008,
+      "cohort_LOMO_max": 1.356
+    },
+    "Eoff|T": {
+      "external_in_device": -0.0,
+      "external_ci95_low": -0.001,
+      "external_ci95_high": 0.001,
+      "cohort_1200V": 0.001,
+      "cohort_LOMO_min": 0.001,
+      "cohort_LOMO_max": 0.001
+    },
+    "Eoff|V local 500->1000 V (25 C, 20 A)": {
+      "external_in_device": 0.684,
+      "external_ci95_low": null,
+      "external_ci95_high": null,
+      "cohort_1200V": null,
+      "cohort_LOMO_min": null,
+      "cohort_LOMO_max": null
+    },
+    "Eoff|V local 1000->1500 V (25 C, 20 A)": {
+      "external_in_device": 1.737,
+      "external_ci95_low": null,
+      "external_ci95_high": null,
+      "cohort_1200V": null,
+      "cohort_LOMO_min": null,
+      "cohort_LOMO_max": null
+    }
+  },
+  "conformal_note": "split conformal: law fitted on proper-training curves (70%), threshold from calibration curves (30%), interval centred on the same split-fitted law",
+  "max_rel_diff_split_vs_full_law": 0.145462,
+  "cp_split_sensitivity": {
+    "curve|Eoff": {
+      "factor_min": 2.4628,
+      "factor_max": 7.6871,
+      "cov_primary_mean": 1.0,
+      "cov_primary_min": 1.0,
+      "cov_all_mean": 1.0,
+      "cov_all_min": 1.0,
+      "cov_all_max": 1.0
+    },
+    "curve|Eon": {
+      "factor_min": 1.5872,
+      "factor_max": 2.3419,
+      "cov_primary_mean": 0.8846,
+      "cov_primary_min": 0.8462,
+      "cov_all_mean": 0.7795,
+      "cov_all_min": 0.6652,
+      "cov_all_max": 0.859
+    },
+    "curve|Esw": {
+      "factor_min": 1.5688,
+      "factor_max": 1.9414,
+      "cov_primary_mean": 0.8846,
+      "cov_primary_min": 0.8846,
+      "cov_all_mean": 0.7668,
+      "cov_all_min": 0.7023,
+      "cov_all_max": 0.8262
+    },
+    "device|Eoff": {
+      "factor_min": 2.0426,
+      "factor_max": 9.9005,
+      "cov_primary_mean": 1.0,
+      "cov_primary_min": 1.0,
+      "cov_all_mean": 1.0,
+      "cov_all_min": 1.0,
+      "cov_all_max": 1.0
+    },
+    "device|Eon": {
+      "factor_min": 1.4799,
+      "factor_max": 2.5931,
+      "cov_primary_mean": 0.8615,
+      "cov_primary_min": 0.7692,
+      "cov_all_mean": 0.7281,
+      "cov_all_min": 0.5812,
+      "cov_all_max": 0.8803
+    },
+    "device|Esw": {
+      "factor_min": 1.4866,
+      "factor_max": 2.1488,
+      "cov_primary_mean": 0.8769,
+      "cov_primary_min": 0.7692,
+      "cov_all_mean": 0.7436,
+      "cov_all_min": 0.6425,
+      "cov_all_max": 0.8547
+    }
+  },
+  "zero_shot_evaluated": false,
+  "zero_shot_reason": "R_DS(on), C_iss, C_rss and Q_gd not reported for the device; not imputed",
+  "screened_out_records": 9
+}

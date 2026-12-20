@@ -1,0 +1,14 @@
+component,method,count,mean,std,min,25%,50%,75%,max
+Esw,anchor value unchanged,27.000,144.539,111.364,62.513,65.661,99.218,179.493,426.294
+Esw,V-I proportional rule,27.000,30.421,7.270,22.072,22.653,32.228,35.245,43.543
+Esw,scaling law fitted on 1200 V cohort,27.000,42.923,41.774,22.379,23.050,27.318,36.022,194.033
+Esw,"in-device power law (LOO, reference only)",27.000,12.200,0.419,11.062,12.074,12.352,12.441,12.659
+Esw,sum of E_on and E_off laws (1200 V),27.000,41.212,43.306,20.574,21.642,25.323,32.651,201.189
+Eon,anchor value unchanged,27.000,148.774,113.674,63.128,65.909,101.158,185.334,431.789
+Eon,V-I proportional rule,27.000,36.197,9.032,26.878,28.313,34.867,42.718,56.235
+Eon,scaling law fitted on 1200 V cohort,27.000,49.322,52.281,25.167,25.640,30.340,40.121,246.583
+Eon,"in-device power law (LOO, reference only)",27.000,13.715,0.523,12.439,13.547,13.953,14.058,14.201
+Eoff,anchor value unchanged,27.000,141.092,112.027,61.175,72.010,80.975,192.448,432.880
+Eoff,V-I proportional rule,27.000,21.611,7.283,15.828,16.420,18.404,26.203,40.596
+Eoff,scaling law fitted on 1200 V cohort,27.000,18.679,13.584,10.335,10.522,12.473,19.568,58.664
+Eoff,"in-device power law (LOO, reference only)",27.000,10.424,0.251,9.781,10.370,10.494,10.566,10.817

@@ -1,0 +1,14 @@
+Licensing of this package (version 3.3, doi: 10.5281/zenodo.24149337)
+
+  Code      src/ (incl. src/tests/), run_all.py, run_all.sh
+            MIT License -- full text in src/LICENSE
+
+  Data      data/, results/, figures/ and the documentation files
+            Creative Commons Attribution 4.0 International (CC BY 4.0)
+            -- notice and third-party attribution in data/LICENSE
+
+Copyright (c) 2026 Seungchul Oh
+
+Datasheet values remain attributed to the manufacturers' datasheets named in each
+record; the external double-pulse values in data/external_3.3kV_DPT/ remain
+attributed to their original publications.

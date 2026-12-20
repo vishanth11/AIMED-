@@ -1,0 +1,94 @@
+{
+  "dataset_id": "zenodo_7238382",
+  "status": "INGESTED_ELECTRICAL_SUBSYSTEM",
+  "quality": {
+    "n_rds_points": 258,
+    "n_vth_points": 87,
+    "n_transfer_points": 234,
+    "n_accepted": 579,
+    "n_rejected": 253,
+    "tj_K_range": [
+      224.47158590308368,
+      447.819603524229
+    ],
+    "rds_Ohm_range": [
+      0.07394468704512373,
+      0.17486656962639496
+    ],
+    "valid": true
+  },
+  "metadata": {
+    "dataset_id": "zenodo_7238382",
+    "doi": "10.5281/zenodo.7238382",
+    "license": "CC-BY-4.0",
+    "device": "1200 V ~80 mOhm SiC MOSFET characterization dataset (Wang Yaqiang)",
+    "variable_mapping": {
+      "Rds_on1.xlsx": {
+        "Tj": {
+          "source_unit": "degC",
+          "target_unit": "K"
+        },
+        "Rds_on": {
+          "source_unit": "mOhm",
+          "target_unit": "Ohm"
+        }
+      },
+      "GateThresholdVoltage1.xlsx": {
+        "Tj": {
+          "source_unit": "degC",
+          "target_unit": "K"
+        },
+        "Vth": {
+          "source_unit": "V",
+          "target_unit": "V"
+        }
+      },
+      "trans1.xlsx": {
+        "curves": [
+          "-40C",
+          "25C",
+          "175C"
+        ],
+        "Vgs": "V",
+        "Id": "A"
+      }
+    }
+  },
+  "sample_rds": [
+    {
+      "tj_C": -48.6784140969163,
+      "tj_K": 224.47158590308368,
+      "rds_on_mOhm": 77.29257641921397,
+      "rds_on_Ohm": 0.07729257641921397,
+      "conductance_S": 12.937853107344633
+    },
+    {
+      "tj_C": -46.1086637298091,
+      "tj_K": 227.04133627019087,
+      "rds_on_mOhm": 77.38961669092673,
+      "rds_on_Ohm": 0.07738961669092673,
+      "conductance_S": 12.921630094043888
+    },
+    {
+      "tj_C": -43.355359765051396,
+      "tj_K": 229.7946402349486,
+      "rds_on_mOhm": 76.95293546821931,
+      "rds_on_Ohm": 0.07695293546821931,
+      "conductance_S": 12.994955863808324
+    },
+    {
+      "tj_C": -40.63876651982379,
+      "tj_K": 232.5112334801762,
+      "rds_on_mOhm": 76.37069383794275,
+      "rds_on_Ohm": 0.07637069383794276,
+      "conductance_S": 13.094027954256669
+    },
+    {
+      "tj_C": -37.99559471365639,
+      "tj_K": 235.1544052863436,
+      "rds_on_mOhm": 76.03105288694807,
+      "rds_on_Ohm": 0.07603105288694807,
+      "conductance_S": 13.15252074026803
+    }
+  ]
+}

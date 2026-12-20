@@ -1,0 +1,43 @@
+{
+  "dataset_id": "dryad_2rbnzs84t",
+  "title": "Data from: Additively manufactured lightweight hybrid multi-tier liquid cooler for 10 kV SiC MOSFET power module",
+  "authors": [
+    "Pierson, Stephen",
+    "Wu, Qiang",
+    "Pandey, Hari",
+    "Hu, Han"
+  ],
+  "repository": "Dryad",
+  "doi": "10.5061/dryad.2rbnzs84t",
+  "record_url": "https://datadryad.org/dataset/doi:10.5061/dryad.2rbnzs84t",
+  "version": "1.0",
+  "license": "CC0-1.0",
+  "license_verified": true,
+  "device_identity": "10 kV SiC MOSFET power module + liquid cooler",
+  "raw_data_access": "blocked_http_401",
+  "access_notes": "Dryad API v2 metadata verified (CC0-1.0, ned-011_MultiTierColdPlate.zip = 8.60 GB + README.md = 4.2 KB); direct file download returns HTTP 401 Unauthorized and full archive exceeds local lightweight budget.",
+  "files_acquired": [],
+  "suitability": {
+    "device_match": "Yes (10 kV SiC MOSFET module)",
+    "architecture_match": "High-voltage power module",
+    "material_match": "4H-SiC",
+    "electrical_measurements": "Power load metadata only",
+    "thermal_measurements": "LabView .lvm + IR .seq in archive",
+    "mechanical_measurements": "Absent",
+    "geometry_metadata": "Cold-plate CAD (.STEP/.sldprt)",
+    "doping_information": "Absent",
+    "operating_conditions": "Uninspected (HTTP 401)",
+    "sampling_information": "Uninspected (HTTP 401)",
+    "measurement_uncertainty": "Absent",
+    "experimental_provenance": "Verified (University of Arkansas)",
+    "licence_status": "Verified (CC0-1.0 via Dryad API)",
+    "raw_data_access_status": "Restricted programmatic API (HTTP 401) + 8.6 GB archive",
+    "aimed_compatibility": "Subsystem (liquid cold-plate thermal only)",
+    "classification": "THERMAL_SUBSYSTEM_VALIDATION"
+  },
+  "secondary_classification": "CONTEXTUAL_REFERENCE_ONLY",
+  "registered_at": "2026-12-20T10:55:31.831129+00:00",
+  "raw_checksums": {},
+  "raw_sizes_bytes": {},
+  "is_real_measured_laboratory_full_multiphysics": false
+}

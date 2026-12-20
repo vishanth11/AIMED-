@@ -1,0 +1,40 @@
+{
+  "dataset_id": "zenodo_15348680",
+  "title": "Dataset for \"Stress-induced instabilities of cubic silicon carbide under hydrogen exposure\"",
+  "authors": [
+    "Indexed Zenodo materials contributors"
+  ],
+  "repository": "Zenodo",
+  "doi": "10.5281/zenodo.15348680",
+  "record_url": "https://zenodo.org/records/15348680",
+  "version": "1.0",
+  "license": "CC-BY-4.0",
+  "license_verified": true,
+  "device_identity": "Cubic 3C-SiC film material coupon (not a 4H-SiC power MOSFET)",
+  "raw_data_access": "metadata_inspected",
+  "access_notes": "Inspected via Zenodo API (FIGURE_DATA_SiC.zip, 18.3 KB, CC-BY-4.0). Excluded from device validation because specimen is 3C-SiC hydrogen-exposure film rather than a 4H-SiC MOSFET.",
+  "files_acquired": [],
+  "suitability": {
+    "device_match": "No (3C-SiC coupon, not a MOSFET)",
+    "architecture_match": "Thin film material specimen",
+    "material_match": "3C-SiC (not 4H-SiC)",
+    "electrical_measurements": "Absent",
+    "thermal_measurements": "Absent",
+    "mechanical_measurements": "Film stress instability data (non-device)",
+    "geometry_metadata": "Film only",
+    "doping_information": "Absent",
+    "operating_conditions": "Material spectroscopy",
+    "sampling_information": "Complete",
+    "measurement_uncertainty": "Absent",
+    "experimental_provenance": "Verified (Zenodo CC-BY-4.0)",
+    "licence_status": "Verified (CC-BY-4.0)",
+    "raw_data_access_status": "Downloadable",
+    "aimed_compatibility": "Contextual material reference only (polytype & architecture mismatch)",
+    "classification": "CONTEXTUAL_REFERENCE_ONLY"
+  },
+  "secondary_classification": "CONTEXTUAL_REFERENCE_ONLY",
+  "registered_at": "2026-12-20T10:55:31.831129+00:00",
+  "raw_checksums": {},
+  "raw_sizes_bytes": {},
+  "is_real_measured_laboratory_full_multiphysics": false
+}

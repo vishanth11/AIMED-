@@ -1,0 +1,47 @@
+{
+  "oneshot": {
+    "comparison": "zero_shot vs scaling_law",
+    "devices": 15,
+    "improved": 11,
+    "mean_difference_uJ": 83.26920355262136,
+    "mean_difference_device_bootstrap_95CI": [
+      3.000938589714733,
+      194.7569516150909
+    ],
+    "median_difference_uJ": 31.573398388888876,
+    "hodges_lehmann_uJ": 45.355767079621856,
+    "geometric_mean_MAE_ratio": 0.5967763560074584,
+    "geometric_mean_ratio_device_bootstrap_95CI": [
+      0.37931050711595815,
+      0.9573535741315907
+    ],
+    "median_relative_reduction_pct": 34.06808861063774,
+    "wilcoxon_p_two_sided": 0.072998046875,
+    "sign_test_p_two_sided": 0.11846923828124999,
+    "note": "device bootstrap resamples the 15 devices; inference is conditional on the five manufacturers studied"
+  },
+  "physics": {
+    "comparison": "raw_features vs physics_features",
+    "devices": 15,
+    "improved": 9,
+    "mean_difference_uJ": 29.779151564562248,
+    "mean_difference_device_bootstrap_95CI": [
+      -1.1732145070218833,
+      70.53814366060666
+    ],
+    "median_difference_uJ": 14.260935444444442,
+    "hodges_lehmann_uJ": 17.133800798713246,
+    "geometric_mean_MAE_ratio": 0.8811983524920493,
+    "geometric_mean_ratio_device_bootstrap_95CI": [
+      0.7200287347060653,
+      1.0910231907649974
+    ],
+    "median_relative_reduction_pct": 8.437798210565973,
+    "wilcoxon_p_two_sided": 0.207763671875,
+    "sign_test_p_two_sided": 0.6072387695312499,
+    "note": "device bootstrap resamples the 15 devices; inference is conditional on the five manufacturers studied"
+  },
+  "worst_zero_shot_device": "ONS_NTH4L014N120M3P",
+  "worst_scaling_law_device": "ONS_NTH4L014N120M3P",
+  "top5pct_threshold_uJ": 1711.9999999999993
+}

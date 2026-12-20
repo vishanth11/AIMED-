@@ -1,0 +1,26 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Seungchul Oh
+
+The curated tables in this folder (data/), the result files in results/ and the
+figures in figures/ are licensed under the Creative Commons Attribution 4.0
+International License. You may share and adapt them for any purpose, provided
+you give appropriate credit, provide a link to the licence and indicate if
+changes were made.
+
+Licence summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Please credit:
+  S. Oh, "SiC MOSFET switching-loss prediction under manufacturer shift:
+  datasheet dataset, code and per-seed results," version 3.3, Zenodo, 2026,
+  doi: 10.5281/zenodo.24149337.
+
+Third-party sources
+  * Datasheet values (1200V/, 650V_1700V/, all_45_devices/) are switching
+    energies reported in the manufacturers' public datasheets. Each record names
+    its source in `source_url` and `page_figure`. The licence above covers the
+    curation, digitization and derived features, not the datasheets themselves.
+  * external_3.3kV_DPT/ contains values transcribed from published studies
+    (see external_3.3kV_DPT/sources_and_provenance.csv). They remain attributed
+    to their original authors and should be cited from those publications.

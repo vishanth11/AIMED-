@@ -1,0 +1,41 @@
+{
+  "title": "SiC MOSFET switching-loss prediction under manufacturer shift: datasheet dataset, code and per-seed results",
+  "upload_type": "dataset",
+  "description": "Curated dataset of switching energies from the official datasheets of 45 SiC MOSFETs from 6 manufacturers (283 records; 1200 V analysis cohort of 240 points from 15 devices and 5 manufacturers; 650 V-class and 1700 V records), complete Python code and results for: comparison of Ridge, Random Forest, Extra Trees, XGBoost and MLP under row-random, curve-grouped, device-held-out and manufacturer-held-out evaluation; zero-shot versus one-shot (power-law scaling law) prediction; split conformal prediction and SHAP; per-manufacturer generalization; an external check on published double-pulse-test energies of a 3.3 kV JBSFET (transcribed from V. Krishna, M.S. thesis, NC State University, 2021; not measured by the author); seed-level (10 seeds) and bootstrap results; result tables T01-T14 (CSV and Excel); Fig. 1-8. Reproduce: python -m pip install -r requirements.txt; python run_all.py. Verify: python src/verify_checksums.py. Self-audit: results/audit/audit_report.md.",
+  "creators": [
+    {
+      "name": "Oh, Seungchul",
+      "affiliation": "aSSIST University (Seoul School of Integrated Sciences and Technologies), Seoul, Republic of Korea"
+    }
+  ],
+  "keywords": [
+    "SiC MOSFET",
+    "switching loss",
+    "double-pulse test",
+    "datasheet",
+    "XGBoost",
+    "conformal prediction",
+    "SHAP",
+    "scaling law",
+    "distribution shift",
+    "machine learning"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "3.3",
+  "related_identifiers": [
+    {
+      "identifier": "https://repository.lib.ncsu.edu/server/api/core/bitstreams/a8b402a9-569d-42dd-9158-d7fbfafd019c/content",
+      "relation": "references",
+      "resource_type": "publication-thesis",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1049/pel2.12280",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Reserved DOI: 10.5281/zenodo.24149337 (version 3.3). Licences: data, results and figures CC BY 4.0 (data/LICENSE); code in src/ and run_all.* MIT (src/LICENSE). Companion archive of a manuscript submitted to IEEE Access; the article DOI will be added as a related identifier after publication."
+}

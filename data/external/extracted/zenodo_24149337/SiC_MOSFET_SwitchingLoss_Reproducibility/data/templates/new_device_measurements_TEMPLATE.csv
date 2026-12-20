@@ -1,0 +1,3 @@
+device_key,manufacturer,role,VDD_V,ID_A,temperature_C,Rg_ext_ohm,VGS_on_V,VGS_off_V,Eon_uJ,Eoff_uJ,rds_on_typ_mohm,ciss_pF,coss_pF,crss_pF,qg_nC,qgd_nC,rg_internal_ohm,voltage_rating_V,test_setup,commutation_partner,integration_limits,notes
+EXAMPLE_DEVICE,ExampleMfr,datasheet_anchor,,,,,,,,,,,,,,,,,datasheet table,,,"copy E_on/E_off and test condition from the datasheet electrical-characteristics table"
+EXAMPLE_DEVICE,ExampleMfr,measured,,,,,,,,,,,,,,,,,in-house DPT (inductive load),,"e.g., 10%VDS-2%ID","one row per measured operating point; static parameters copied from the datasheet"

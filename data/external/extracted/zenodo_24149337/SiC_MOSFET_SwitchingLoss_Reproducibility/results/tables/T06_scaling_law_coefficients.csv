@@ -1,0 +1,50 @@
+fit,scope,coefficient,estimate,ci95_low,ci95_high,identifiable,points,curves,valid_bootstrap_reps
+independent fit (one manufacturer only),Infineon,b_V (voltage exponent),1.68056,1.54088,1.8343,True,43,10,674
+independent fit (one manufacturer only),Infineon,b_I (current exponent),0.81173,0.75324,0.87801,True,43,10,674
+independent fit (one manufacturer only),Infineon,b_R (gate-resistance exponent),0.64436,0.60854,0.67691,True,43,10,674
+independent fit (one manufacturer only),Infineon,b_T (per degC),0.00369,0.00279,0.00471,True,43,10,674
+independent fit (one manufacturer only),ROHM,b_V (voltage exponent),2.04427,1.94811,2.15317,True,52,10,1243
+independent fit (one manufacturer only),ROHM,b_I (current exponent),0.67295,0.6085,0.80899,True,52,10,1243
+independent fit (one manufacturer only),ROHM,b_R (gate-resistance exponent),0.59129,0.45899,0.7471,True,52,10,1243
+independent fit (one manufacturer only),ROHM,b_T (per degC),0.00108,0.00035,0.00173,True,52,10,1243
+independent fit (one manufacturer only),STMicroelectronics,b_V (voltage exponent),2.32898,1.9528,2.72805,True,52,11,1595
+independent fit (one manufacturer only),STMicroelectronics,b_I (current exponent),0.6922,0.58881,0.73065,True,52,11,1595
+independent fit (one manufacturer only),STMicroelectronics,b_R (gate-resistance exponent),0.54469,0.38476,0.71392,True,52,11,1595
+independent fit (one manufacturer only),STMicroelectronics,b_T (per degC),-0.00059,-0.00166,0.00024,True,52,11,1595
+independent fit (one manufacturer only),Wolfspeed,b_V (voltage exponent),,,,False,28,6,1956
+independent fit (one manufacturer only),Wolfspeed,b_I (current exponent),,,,False,28,6,1956
+independent fit (one manufacturer only),Wolfspeed,b_R (gate-resistance exponent),0.79398,0.67836,1.01631,True,28,6,1956
+independent fit (one manufacturer only),Wolfspeed,b_T (per degC),0.00297,0.00183,0.00375,True,28,6,1956
+independent fit (one manufacturer only),onsemi,b_V (voltage exponent),1.57537,0.79581,2.14694,True,50,11,1697
+independent fit (one manufacturer only),onsemi,b_I (current exponent),0.66257,0.50477,0.81193,True,50,11,1697
+independent fit (one manufacturer only),onsemi,b_R (gate-resistance exponent),0.73329,0.52072,0.88443,True,50,11,1697
+independent fit (one manufacturer only),onsemi,b_T (per degC),0.00125,0.00022,0.00234,True,50,11,1697
+pooled fit (all five manufacturers),all five (pooled),b_V (voltage exponent),1.99046,1.82355,2.16242,True,225,48,1999
+pooled fit (all five manufacturers),all five (pooled),b_I (current exponent),0.7621,0.69549,0.82064,True,225,48,1999
+pooled fit (all five manufacturers),all five (pooled),b_R (gate-resistance exponent),0.68568,0.60677,0.76757,True,225,48,1999
+pooled fit (all five manufacturers),all five (pooled),b_T (per degC),0.00313,0.00238,0.00375,True,225,48,1999
+leave-one-manufacturer-out fit,held out: Infineon,b_0 (intercept),-0.028357,,,,,,
+leave-one-manufacturer-out fit,held out: ROHM,b_0 (intercept),-0.006723,,,,,,
+leave-one-manufacturer-out fit,held out: STMicroelectronics,b_0 (intercept),0.001789,,,,,,
+leave-one-manufacturer-out fit,held out: Wolfspeed,b_0 (intercept),-0.001859,,,,,,
+leave-one-manufacturer-out fit,held out: onsemi,b_0 (intercept),0.022098,,,,,,
+leave-one-manufacturer-out fit,held out: Infineon,b_V (voltage exponent),1.992,,,,,,
+leave-one-manufacturer-out fit,held out: ROHM,b_V (voltage exponent),2.02277,,,,,,
+leave-one-manufacturer-out fit,held out: STMicroelectronics,b_V (voltage exponent),1.93629,,,,,,
+leave-one-manufacturer-out fit,held out: Wolfspeed,b_V (voltage exponent),1.99228,,,,,,
+leave-one-manufacturer-out fit,held out: onsemi,b_V (voltage exponent),2.02756,,,,,,
+leave-one-manufacturer-out fit,held out: Infineon,b_I (current exponent),0.718121,,,,,,
+leave-one-manufacturer-out fit,held out: ROHM,b_I (current exponent),0.795564,,,,,,
+leave-one-manufacturer-out fit,held out: STMicroelectronics,b_I (current exponent),0.779596,,,,,,
+leave-one-manufacturer-out fit,held out: Wolfspeed,b_I (current exponent),0.761736,,,,,,
+leave-one-manufacturer-out fit,held out: onsemi,b_I (current exponent),0.710813,,,,,,
+leave-one-manufacturer-out fit,held out: Infineon,b_R (gate-resistance exponent),0.667745,,,,,,
+leave-one-manufacturer-out fit,held out: ROHM,b_R (gate-resistance exponent),0.704473,,,,,,
+leave-one-manufacturer-out fit,held out: STMicroelectronics,b_R (gate-resistance exponent),0.690695,,,,,,
+leave-one-manufacturer-out fit,held out: Wolfspeed,b_R (gate-resistance exponent),0.663806,,,,,,
+leave-one-manufacturer-out fit,held out: onsemi,b_R (gate-resistance exponent),0.666412,,,,,,
+leave-one-manufacturer-out fit,held out: Infineon,b_T (per degC),0.001879,,,,,,
+leave-one-manufacturer-out fit,held out: ROHM,b_T (per degC),0.00321,,,,,,
+leave-one-manufacturer-out fit,held out: STMicroelectronics,b_T (per degC),0.003327,,,,,,
+leave-one-manufacturer-out fit,held out: Wolfspeed,b_T (per degC),0.003224,,,,,,
+leave-one-manufacturer-out fit,held out: onsemi,b_T (per degC),0.003259,,,,,,

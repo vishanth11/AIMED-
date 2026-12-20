@@ -98,6 +98,36 @@ class ImportService:
         })
         return {"job": job, "asset": asset}
 
+    def update_import_mapping(
+        self,
+        job_id: str,
+        owner_id: str,
+        unit_scale: float | None = None,
+        layer_map: list[dict[str, Any]] | None = None,
+        design_level: str | None = None,
+    ) -> dict[str, Any]:
+        job = self.designs.get_import_job(job_id)
+        if job is None:
+            raise KeyError(f"Unknown import job_id: {job_id}")
+        if job["owner_id"] != owner_id:
+            raise PermissionError("Forbidden access to import job.")
+        if unit_scale is not None and float(unit_scale) <= 0.0:
+            raise ValueError("unit_scale must be strictly positive.")
+        if design_level is not None and design_level not in ("device", "chip"):
+            raise ValueError("design_level must be 'device' or 'chip'.")
+
+        mapping = {
+            **job.get("mapping_config", {}),
+            "unit_scale": float(unit_scale) if unit_scale is not None else job.get("mapping_config", {}).get("unit_scale"),
+            "layer_map": layer_map if layer_map is not None else job.get("mapping_config", {}).get("layer_map", []),
+            "design_level": design_level or job.get("mapping_config", {}).get("design_level", "device"),
+        }
+        return self.designs.upsert_import_job({
+            **job,
+            "stage": "MAPPING",
+            "mapping_config": mapping,
+        })
+
     def finalize_import_draft(
         self,
         job_id: str,
@@ -114,6 +144,11 @@ class ImportService:
             raise PermissionError("Forbidden access to import job.")
         if job["status"] == "adapter_unavailable":
             raise ValueError(f"Cannot finalize draft: parser adapter is unavailable for format '.{job['detected_format']}'.")
+        stored_map = job.get("mapping_config", {})
+        if unit_scale is None:
+            unit_scale = stored_map.get("unit_scale")
+        if layer_map is None and stored_map.get("layer_map"):
+            layer_map = stored_map.get("layer_map")
         if not layer_map and job["detected_format"] in ("gds", "gds2", "oas", "oasis", "lef", "def", "dxf", "cif"):
             raise ValueError("Layout imports require explicit layer_map and process stack mapping before saving.")
 

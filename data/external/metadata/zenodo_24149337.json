@@ -1,0 +1,46 @@
+{
+  "dataset_id": "zenodo_24149337",
+  "title": "SiC MOSFET switching-loss prediction under manufacturer shift: datasheet dataset, code and per-seed results",
+  "authors": [
+    "Oh, Seungchul"
+  ],
+  "repository": "Zenodo",
+  "doi": "10.5281/zenodo.24149337",
+  "record_url": "https://zenodo.org/records/24149337",
+  "version": "3.3",
+  "license": "CC-BY-4.0",
+  "license_verified": true,
+  "device_identity": "45 commercial SiC MOSFETs (650V/1200V/1700V across 6 manufacturers) + 3300V GeneSiC G3R60MS33N lab DPT",
+  "raw_data_access": "downloaded",
+  "access_notes": "SiC_MOSFET_SwitchingLoss_Reproducibility_v3.3.zip (2,993,538 B) downloaded via Zenodo API. Includes 283 curated datasheet rows + 27 independent NC State lab DPT rows.",
+  "files_acquired": [
+    "data/external/raw/zenodo_24149337/SiC_MOSFET_SwitchingLoss_Reproducibility_v3.3.zip"
+  ],
+  "suitability": {
+    "device_match": "Yes (45 commercial SiC MOSFETs + GeneSiC G3R60MS33N JBSFET)",
+    "architecture_match": "Planar, trench, and monolithic JBSFET commercial parts",
+    "material_match": "4H-SiC",
+    "electrical_measurements": "Available (VDD, ID, VGS, Rg, Eon, Eoff, Etot; no continuous I-V channel maps)",
+    "thermal_measurements": "Condition parameter only (TJ = 25C to 200C; Lab DPT at 25/75/125C)",
+    "mechanical_measurements": "Absent",
+    "geometry_metadata": "Absent",
+    "doping_information": "Absent",
+    "operating_conditions": "Complete (VDD 200-1500V, ID 5-80A, Tj 25-200C, Rg 0-50 Ohm)",
+    "sampling_information": "Complete (with data_dictionary.csv and sources_and_provenance.csv)",
+    "measurement_uncertainty": "Available (estimated_digitization_uncertainty_pct tabulated per row)",
+    "experimental_provenance": "Verified (datasheet URLs + NC State 2021 / IET 2022/2025 citations)",
+    "licence_status": "Verified (CC-BY-4.0)",
+    "raw_data_access_status": "Downloadable (Zenodo open API)",
+    "aimed_compatibility": "External generalization (cross-manufacturer & voltage-class OOD shift)",
+    "classification": "EXTERNAL_GENERALIZATION"
+  },
+  "secondary_classification": "ELECTRICAL_SUBSYSTEM_VALIDATION",
+  "registered_at": "2026-12-20T10:55:31.831129+00:00",
+  "raw_checksums": {
+    "SiC_MOSFET_SwitchingLoss_Reproducibility_v3.3.zip": "fb21794a61c85b56eb69365ecc13f0028ea4bb01251848294c2452436a09e186"
+  },
+  "raw_sizes_bytes": {
+    "SiC_MOSFET_SwitchingLoss_Reproducibility_v3.3.zip": 2993538
+  },
+  "is_real_measured_laboratory_full_multiphysics": false
+}

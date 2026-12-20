@@ -1,0 +1,5 @@
+A done 211.5
+B done {'MAE_raw': 194.39033462206524, 'MAE_physics': 166.35822634026408, 'delta_MAE_uJ': 28.032108281801158, 'delta_MAE_curve_bootstrap_95CI': [7.129857478054526, 52.08181666215365], 'bootstrap_prob_delta_le_0': 0.0035, 'device_wilcoxon_p': 0.207763671875, 'devices_improved': 9, 'devices': 15, 'manufacturers_improved': ['ROHM', 'STMicroelectronics', 'Wolfspeed'], 'seed_gain_pct_mean': 12.885045423334796, 'seed_gain_pct_sd': 2.440915696661375, 'seed_gain_pct_min': 8.030891700046787, 'seed_gain_pct_max': 15.095913982873155}
+C stats {'MAE_zero_shot': 168.0827253990703, 'MAE_scaling_law': 86.62450422064099, 'delta_MAE_uJ': 81.45822117842933, 'reduction_pct': 48.463172515216655, 'delta_curve_bootstrap_95CI': [26.95223843496074, 157.94785498500102], 'device_wilcoxon_p': 0.072998046875, 'devices_improved': 11, 'devices': 15}
+C done 226.0
+D done 233.9

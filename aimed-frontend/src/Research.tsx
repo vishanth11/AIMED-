@@ -6,23 +6,30 @@ import type { DiscoveryResult, ResearchEvidence } from "./contracts";
 import type { Entry } from "./Lab";
 export default function Research({ page, runs = [] }: { page: string; runs?: Entry[] }) {
   const [benchmark, B] = useState("phase1");
+  const [aimedRunId, setAimedRunId] = useState("aimed_standard");
+  const [aimedSchedule, setAimedSchedule] = useState("hybrid");
   const [noiseIndex, N] = useState(0);
   const [method, M] = useState("pysindy");
   const [revealed, V] = useState(false);
   const [comparisonMode, C] = useState("intervention");
   const [selectedRunId, S] = useState(runs[0]?.run.id || "");
   const discovery = useQuery({
-    queryKey: ["saved-discovery", benchmark, noiseIndex, method],
+    queryKey: ["saved-discovery", benchmark, noiseIndex, method, aimedRunId, aimedSchedule],
     enabled: page === "discovery",
     queryFn: ({ signal }) => request<DiscoveryResult>(
-      `/api/v1/research/discovery/${benchmark}?noise_index=${noiseIndex}&method=${method}`,
+      `/api/v1/research/discovery/${benchmark}?noise_index=${noiseIndex}&method=${method}&run_id=${aimedRunId}&schedule=${aimedSchedule}`,
       signal,
     ),
   });
   const evidence = useQuery({
-    queryKey: ["saved-research-evidence"],
+    queryKey: ["saved-research-evidence", aimedRunId],
     enabled: page === "comparison" || page === "reliability",
-    queryFn: ({ signal }) => request<ResearchEvidence>("/api/v1/research/evidence", signal),
+    queryFn: ({ signal }) => request<ResearchEvidence>(`/api/v1/research/evidence?run_id=${aimedRunId}`, signal),
+  });
+  const phase3 = useQuery({
+    queryKey: ["saved-phase3-evidence"],
+    enabled: page === "discovery" || page === "reliability",
+    queryFn: ({ signal }) => request<any>("/api/v1/research/phase3", signal),
   });
   const d = discovery.data;
   const savedRun = runs.find((entry) => entry.run.id === selectedRunId) || runs[0];
@@ -47,6 +54,21 @@ export default function Research({ page, runs = [] }: { page: string; runs?: Ent
                   <option value={0}>0.1%</option><option value={1}>1%</option><option value={2}>5%</option>
                 </select>
               </label>}
+              {benchmark === "aimed" && <>
+                <label>Run profile
+                  <select value={aimedRunId} onChange={(event) => { setAimedRunId(event.target.value); V(false); }}>
+                    <option value="aimed_standard">Standard (9x9, 3 steps)</option>
+                    <option value="aimed_quick">Quick (7x7, 2 steps)</option>
+                  </select>
+                </label>
+                <label>Schedule
+                  <select value={aimedSchedule} onChange={(event) => { setAimedSchedule(event.target.value); V(false); }}>
+                    <option value="hybrid">hybrid</option>
+                    <option value="joint">joint</option>
+                    <option value="staged">staged</option>
+                  </select>
+                </label>
+              </>}
               <label>Method
                 <select value={method} onChange={(event) => { M(event.target.value); V(false); }}>
                   <option value="pysindy">PySINDy</option><option value="pysr">PySR</option>
@@ -60,15 +82,54 @@ export default function Research({ page, runs = [] }: { page: string; runs?: Ent
             <span className="tag">{d.benchmark}</span>
             <p>Source file · <code>{d.source_file}</code></p>
             {d.available ? <>
-              <p>Method · {d.method} · Noise level · {d.noise_level == null ? d.noise_level_note || "Not recorded in saved result" : `${(100 * d.noise_level).toPrecision(3)}%`}</p>
+              <p>Method · {d.method}{d.profile ? ` · Profile · ${d.profile} (${d.grid}, seed=${d.seed}, schedule=${d.schedule})` : ""} · Noise level · {d.noise_level == null ? d.noise_level_note || "Not recorded in saved result" : `${(100 * d.noise_level).toPrecision(3)}%`}</p>
               <button className="primary" onClick={() => V(!revealed)}>{revealed ? "Hide discovered equation" : "Reveal discovered equation"}</button>
               {revealed && <div className="formrow">
                 <article className="result"><small>PLANTED REFERENCE · FROM SAVED REPORT</small><pre>{d.planted_equation}</pre></article>
                 <article className="result"><small>RECOVERED EQUATION · {d.method}</small><pre>{d.recovered_equation}</pre></article>
               </div>}
+              {d.train_nrmse != null && <p>Training normalized RMSE · {d.train_nrmse.toPrecision(5)} (dimensionless)</p>}
               {d.validation_metric != null && <p>{d.validation_metric_name} · {d.validation_metric.toPrecision(5)} (dimensionless)</p>}
             </> : <p role="status">{d.unavailable_reason || "This result is not available in the saved source."}</p>}
             <button onClick={() => download("discovery-" + benchmark, d)}>Export saved result</button>
+          </>}
+          {phase3.data?.available && phase3.data?.work_package_b_robustness && <>
+            <hr />
+            <small>PHASE 3 ROBUSTNESS · SOURCE {phase3.data.source_file} ({phase3.data.profile})</small>
+            <h3>Noise robustness, sensor sparsity & cross-method stability</h3>
+            {phase3.data.work_package_b_robustness.noise_sweep?.length > 0 && (
+              <table>
+                <thead><tr><th>Noise</th><th>Precision</th><th>Recall</th><th>Train NRMSE</th><th>Held-out NRMSE</th><th>Calibration</th></tr></thead>
+                <tbody>
+                  {phase3.data.work_package_b_robustness.noise_sweep.map((r: any) => (
+                    <tr key={r.noise_level}>
+                      <td>{(100 * r.noise_level).toFixed(1)}%</td>
+                      <td>{(100 * r.precision_mean).toFixed(0)}%</td>
+                      <td>{(100 * r.recall_mean).toFixed(0)}%</td>
+                      <td>{r.train_nrmse_mean == null ? "—" : r.train_nrmse_mean.toPrecision(4)}</td>
+                      <td>{r.unseen_nrmse_mean == null ? "—" : r.unseen_nrmse_mean.toPrecision(4)}</td>
+                      <td>{r.calibration_status}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {phase3.data.work_package_b_robustness.sensor_sparsity_and_placement?.length > 0 && (
+              <table>
+                <thead><tr><th>Sensor Layout</th><th># Sensors</th><th>Recall</th><th>Cond. Number</th><th>Identifiability</th></tr></thead>
+                <tbody>
+                  {phase3.data.work_package_b_robustness.sensor_sparsity_and_placement.map((s: any) => (
+                    <tr key={s.config_label}>
+                      <td>{s.config_label}</td>
+                      <td>{s.n_sensors}</td>
+                      <td>{(100 * s.recall).toFixed(0)}%</td>
+                      <td>{Number(s.condition_number).toPrecision(4)}</td>
+                      <td>{s.identifiability_status}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </>}
         </>
       )}
@@ -114,6 +175,80 @@ export default function Research({ page, runs = [] }: { page: string; runs?: Ent
           {evidence.data.phase2.constraint_checks.map((check) => <p key={check.name}>{check.name} · {check.accepted_full ? "Accepted" : "Rejected"} · NRMSE {check.nrmse.toPrecision(5)}</p>)}
           <h3>Regime-change diagnostics</h3>
           <p>Null false-alarm rate {(100 * evidence.data.phase2.regime.null_false_alarm_rate).toPrecision(3)}% · {evidence.data.phase2.regime.null_test_sequences} null sequences · {evidence.data.phase2.regime.replicates} synthetic replicates</p>
+        </>}
+        {evidence.data?.aimed_reliability && <>
+          <hr />
+          <small>AIMED RELIABILITY · PROFILE {evidence.data.aimed_reliability.metadata?.profile?.toUpperCase()} ({evidence.data.aimed_reliability.run_id})</small>
+          <h3>Identifiability, uncertainty calibration & active OED</h3>
+          {evidence.data.aimed_reliability.structural && <p>AIMED ODE structural rank: passive {evidence.data.aimed_reliability.structural.passive_rank}/{evidence.data.aimed_reliability.structural.num_params} · active {evidence.data.aimed_reliability.structural.active_rank}/{evidence.data.aimed_reliability.structural.num_params}</p>}
+          {evidence.data.aimed_reliability.uncertainty?.calibration_honesty_note && <p role="status">{evidence.data.aimed_reliability.uncertainty.calibration_honesty_note}</p>}
+          {evidence.data.aimed_reliability.uncertainty?.coverage_by_level_quantile && (
+            <table>
+              <thead><tr><th>Nominal</th><th>Quantile (a1 / a2 / a3)</th><th>Gaussian (a1 / a2 / a3)</th></tr></thead>
+              <tbody>
+                {(["50", "80", "90", "95"] as const).map((lvl) => {
+                  const q = evidence.data!.aimed_reliability!.uncertainty!.coverage_by_level_quantile![lvl] || {};
+                  const g = evidence.data!.aimed_reliability!.uncertainty!.coverage_by_level_gaussian?.[lvl] || {};
+                  return <tr key={lvl}><th>{lvl}%</th><td>{[q.a1, q.a2, q.a3].map((v) => v == null ? "—" : `${(100 * v).toFixed(1)}%`).join(" / ")}</td><td>{[g.a1, g.a2, g.a3].map((v) => v == null ? "—" : `${(100 * v).toFixed(1)}%`).join(" / ")}</td></tr>;
+                })}
+              </tbody>
+            </table>
+          )}
+          {evidence.data.aimed_reliability.top_recommended_experiment?.label && (
+            <p>Top Active OED Recommendation: <b>{evidence.data.aimed_reliability.top_recommended_experiment.label}</b> (D-opt gain: {evidence.data.aimed_reliability.top_recommended_experiment.d_opt_gain?.toPrecision(4)})</p>
+          )}
+        </>}
+        {phase3.data?.available && phase3.data?.work_package_a_uq && <>
+          <hr />
+          <small>PHASE 3 CONFORMAL CALIBRATION & ACTIVE OED ({phase3.data.profile} · {phase3.data.work_package_a_uq.n_conformal_realizations} realizations)</small>
+          <h3>Split-conformal calibration (ID exchangeable vs. OOD shift)</h3>
+          {Object.entries(phase3.data.work_package_a_uq.results_by_noise || {}).slice(0, 1).map(([nl, block]: [string, any]) => (
+            <div key={nl}>
+              <p>
+                Noise {(100 * Number(nl)).toFixed(1)}% · n_cal={block.n_cal_conditions} · Small-cal guard (2 pts): <code>{block.small_cal_guard_status}</code> ·
+                ID Status: <b>{block.in_distribution_normalized_conformal?.acceptance?.status}</b> ·
+                OOD Status: <b>{block.out_of_distribution_extrapolation?.acceptance?.status}</b>
+              </p>
+              <table>
+                <thead><tr><th>Nominal</th><th>ID Empirical (Wilson 95% CI)</th><th>ID Width</th><th>OOD Empirical</th><th># Obs (ID/OOD)</th></tr></thead>
+                <tbody>
+                  {(["50", "80", "90", "95"] as const).map((lvl) => {
+                    const idL = block.in_distribution_normalized_conformal?.levels?.[lvl];
+                    const oodL = block.out_of_distribution_extrapolation?.levels?.[lvl];
+                    return (
+                      <tr key={lvl}>
+                        <th>{lvl}%</th>
+                        <td>{idL ? `${(100 * idL.empirical_coverage).toFixed(1)}% [${(100 * idL.wilson_ci_95[0]).toFixed(1)}%, ${(100 * idL.wilson_ci_95[1]).toFixed(1)}%]` : "—"}</td>
+                        <td>{idL ? idL.mean_width.toPrecision(4) : "—"}</td>
+                        <td>{oodL ? `${(100 * oodL.empirical_coverage).toFixed(1)}%` : "—"}</td>
+                        <td>{idL && oodL ? `${idL.n_obs} / ${oodL.n_obs}` : "—"}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ))}
+          {phase3.data.work_package_d_oed?.top_candidates?.length > 0 && (
+            <>
+              <h3>Multi-criteria Active OED ranking</h3>
+              <table>
+                <thead><tr><th>Candidate Experiment</th><th>D-opt Gain</th><th>A-opt Red.</th><th>E-opt Gain</th><th>Target Params</th></tr></thead>
+                <tbody>
+                  {phase3.data.work_package_d_oed.top_candidates.slice(0, 3).map((c: any) => (
+                    <tr key={c.label}>
+                      <td>{c.label}</td>
+                      <td>{Number(c.d_opt_gain).toPrecision(4)}</td>
+                      <td>{Number(c.a_opt_reduction).toPrecision(4)}</td>
+                      <td>{Number(c.e_opt_gain).toPrecision(4)}</td>
+                      <td>{(c.target_parameters || []).join(", ")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          <p className="tag">Level-3 Hardware Validation: real_data_validated = {String(phase3.data.work_package_c_level3?.real_data_validated ?? false)}</p>
         </>}
       </>}
       {page === "experiments" && <>

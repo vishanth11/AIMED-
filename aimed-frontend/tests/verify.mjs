@@ -113,6 +113,78 @@ try {
     await page.getByRole("button", { name: /Show thinking/i }).click();
   });
 
+  await test("Parametric SiC Design Model A vs B bridge executes with physical coordinates", async () => {
+    await go("lab");
+    await page.getByRole("button", { name: "Close Gemini overlay" }).click().catch(() => {});
+    const simResp = page.waitForResponse(
+      (r) => r.url().includes("/simulate/run") && r.request().method() === "POST",
+      { timeout: 120000 },
+    );
+    await page.getByRole("button", { name: "Run SiC Design (Model A vs B)" }).click();
+    const res = await simResp;
+    assert.equal(res.status(), 200);
+    await page.getByText(/Physical domain x=\[0, 20/).waitFor({ timeout: 20000 });
+    await page.getByText(/Mesh region registration:/).waitFor({ timeout: 20000 });
+  });
+
+  await test("Discovery run-profile distinction and AIMED reliability panel", async () => {
+    await go("discovery");
+    await page.getByLabel("Benchmark").selectOption("aimed");
+    await page.getByLabel("Run profile").selectOption("aimed_quick");
+    await page.getByLabel("Schedule").selectOption("joint");
+    await page.getByRole("button", { name: "Reveal discovered equation" }).click();
+    await page.getByText(/Profile · quick/).waitFor({ timeout: 15000 });
+
+    await go("reliability");
+    await page.getByText(/Identifiability, uncertainty calibration & active OED/).waitFor({ timeout: 15000 });
+    await page.getByText(/under-cover/i).waitFor({ timeout: 15000 });
+  });
+
+  await test("Studio syncs and validates readiness with backend", async () => {
+    await go("studio");
+    await page.getByRole("button", { name: "Validate in backend" }).click();
+    await page.getByText("BACKEND 10-STAGE READINESS").waitFor({ timeout: 15000 });
+  });
+
+  await test("Phase 3 conformal calibration, noise robustness, and OED panels match live evidence", async () => {
+    await go("discovery");
+    await page.getByText("Noise robustness, sensor sparsity & cross-method stability").waitFor({ timeout: 15000 });
+    await go("reliability");
+    await page.getByText("Split-conformal calibration (ID exchangeable vs. OOD shift)").waitFor({ timeout: 15000 });
+    await page.getByText("Multi-criteria Active OED ranking").waitFor({ timeout: 15000 });
+    await page.getByText("Level-3 Hardware Validation: real_data_validated = false").waitFor({ timeout: 15000 });
+  });
+
+  await test("External Experimental Validation browser, suitability, OOD warnings, and live validation", async () => {
+    await go("external");
+    await page.getByText("Public SiC MOSFET Evidence & Subsystem Validation").waitFor({ timeout: 15000 });
+    await page.getByText(/real_data_validated: false/).waitFor({ timeout: 15000 });
+    await page.getByRole("cell", { name: "zenodo_20395811" }).waitFor({ timeout: 15000 });
+    const valResp = page.waitForResponse(
+      (r) => r.url().includes("/api/v1/external/validate") && r.request().method() === "POST",
+      { timeout: 60000 },
+    );
+    await page.getByRole("button", { name: "Run subsystem validation" }).click();
+    const vr = await valResp;
+    assert.equal(vr.status(), 200);
+    await page.getByText(/OUT_OF_DISTRIBUTION/).first().waitFor({ timeout: 15000 });
+  });
+
+  await test("Mechanical Coupling Research Lab reconstructs stress UQ and shows non-identifiable real verdict", async () => {
+    await go("mechanical-lab");
+    await page.getByText("Controlled Mechanical Stress Reconstruction, Identifiability & OED").waitFor({ timeout: 15000 });
+    await page.getByText(/real_data_validated = false/).waitFor({ timeout: 15000 });
+    await page.getByText("STRESS_COUPLING_NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA").waitFor({ timeout: 15000 });
+    const strResp = page.waitForResponse(
+      (r) => r.url().includes("/api/v1/experiments/stress/reconstruct") && r.request().method() === "POST",
+      { timeout: 60000 },
+    );
+    await page.getByRole("button", { name: "Reconstruct stress + MC UQ" }).click();
+    const sr = await strResp;
+    assert.equal(sr.status(), 200);
+    await page.getByText("Reconstructed Hydrostatic Stress").waitFor({ timeout: 15000 });
+  });
+
   assert.deepEqual(failures, []);
   console.log(count + " passed");
 } finally {

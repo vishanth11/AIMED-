@@ -1,0 +1,63 @@
+[
+  {
+    "dataset_id": "dryad_k98sf7mk9",
+    "file": "dryad_dataset_bundle.zip",
+    "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.k98sf7mk9/download",
+    "status": "blocked",
+    "http_status": 401
+  },
+  {
+    "dataset_id": "dryad_k98sf7mk9",
+    "file": "README.md",
+    "url": "https://datadryad.org/api/v2/files/4373818/download",
+    "status": "blocked",
+    "http_status": 401
+  },
+  {
+    "dataset_id": "dryad_2rbnzs84t",
+    "file": "README.md",
+    "url": "https://datadryad.org/api/v2/files/4783238/download",
+    "status": "blocked",
+    "http_status": 401
+  },
+  {
+    "dataset_id": "zenodo_20395811",
+    "file": "Mission_profile_RAW_data.zip",
+    "url": "https://zenodo.org/api/records/20395811/files/Mission%20profile%20RAW%20data.zip/content",
+    "status": "downloaded",
+    "size_bytes": 19063036,
+    "sha256": "bfa28d89a10391b0083529643cdf1db81d68f12f7db65034efacf4743c24a2c9"
+  },
+  {
+    "dataset_id": "zenodo_20395811",
+    "file": "Fig_8_thermocouples_wiring.png",
+    "url": "https://zenodo.org/api/records/20395811/files/Fig.%208%20The%20wiring%20of%20the%20thermocouples%20in%20the%20milled.png/content",
+    "status": "downloaded",
+    "size_bytes": 480524,
+    "sha256": "48e2908619308f55e0fca16966e436988c071ddb344509a45a0dd22975249fef"
+  },
+  {
+    "dataset_id": "zenodo_20395811",
+    "file": "Fig_24_thermocouple_temperatures.png",
+    "url": "https://zenodo.org/api/records/20395811/files/Fig.%2024%20The%20thermocouples%20temperatures%20of%20SiC.png/content",
+    "status": "downloaded",
+    "size_bytes": 243139,
+    "sha256": "def962f87fe23ca60ec5586c7550219944a6052a727acb52769a9508bcaebf71"
+  },
+  {
+    "dataset_id": "zenodo_24149337",
+    "file": "SiC_MOSFET_SwitchingLoss_Reproducibility_v3.3.zip",
+    "url": "https://zenodo.org/api/records/24149337/files/SiC_MOSFET_SwitchingLoss_Reproducibility_v3.3.zip/content",
+    "status": "downloaded",
+    "size_bytes": 2993538,
+    "sha256": "fb21794a61c85b56eb69365ecc13f0028ea4bb01251848294c2452436a09e186"
+  },
+  {
+    "dataset_id": "zenodo_7238382",
+    "file": "SiC_MOSFET_Model.zip",
+    "url": "https://zenodo.org/api/records/7238382/files/SiC%20MOSFET%20Model.zip/content",
+    "status": "downloaded",
+    "size_bytes": 958193,
+    "sha256": "835433f8fd25e5150562802b61c84110a227fb4edd54099f46f9e92bf18881d1"
+  }
+]

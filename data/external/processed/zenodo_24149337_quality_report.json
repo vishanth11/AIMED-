@@ -1,0 +1,98 @@
+{
+  "dataset_id": "zenodo_24149337",
+  "status": "INGESTED_EXTERNAL_GENERALIZATION",
+  "quality": {
+    "n_45device_accepted": 281,
+    "n_lab_dpt_accepted": 27,
+    "n_accepted": 308,
+    "n_rejected": 2,
+    "manufacturers": [
+      "GeneSiC/Navitas",
+      "Infineon",
+      "ROHM",
+      "STMicroelectronics",
+      "Wolfspeed",
+      "onsemi"
+    ],
+    "voltage_classes_V": [
+      600.0,
+      1200.0,
+      1700.0,
+      3300.0
+    ],
+    "valid": true
+  },
+  "metadata": {
+    "dataset_id": "zenodo_24149337",
+    "doi": "10.5281/zenodo.24149337",
+    "license": "CC-BY-4.0",
+    "device": "45 commercial SiC MOSFETs (650V/1200V/1700V across 6 manufacturers) + G3R60MS33N 3300V Lab DPT"
+  },
+  "sample_records": [
+    {
+      "row_id": "R002",
+      "manufacturer": "Wolfspeed",
+      "device": "C3M0075120K-A",
+      "voltage_class_V": 1200.0,
+      "vdd_V": 800.0,
+      "id_A": 20.0,
+      "tj_C": 25.0,
+      "tj_K": 298.15,
+      "etot_uJ": 350.0,
+      "source_quality": "B",
+      "uncert_pct": 7.0
+    },
+    {
+      "row_id": "R003",
+      "manufacturer": "Wolfspeed",
+      "device": "C3M0075120K-A",
+      "voltage_class_V": 1200.0,
+      "vdd_V": 800.0,
+      "id_A": 20.0,
+      "tj_C": 25.0,
+      "tj_K": 298.15,
+      "etot_uJ": 435.0,
+      "source_quality": "B",
+      "uncert_pct": 7.0
+    },
+    {
+      "row_id": "R004",
+      "manufacturer": "Wolfspeed",
+      "device": "C3M0075120K-A",
+      "voltage_class_V": 1200.0,
+      "vdd_V": 800.0,
+      "id_A": 20.0,
+      "tj_C": 25.0,
+      "tj_K": 298.15,
+      "etot_uJ": 540.0,
+      "source_quality": "B",
+      "uncert_pct": 7.0
+    },
+    {
+      "row_id": "R005",
+      "manufacturer": "Wolfspeed",
+      "device": "C3M0075120K-A",
+      "voltage_class_V": 1200.0,
+      "vdd_V": 800.0,
+      "id_A": 20.0,
+      "tj_C": 25.0,
+      "tj_K": 298.15,
+      "etot_uJ": 655.0,
+      "source_quality": "B",
+      "uncert_pct": 7.0
+    },
+    {
+      "row_id": "R006",
+      "manufacturer": "Wolfspeed",
+      "device": "C3M0075120K-A",
+      "voltage_class_V": 1200.0,
+      "vdd_V": 800.0,
+      "id_A": 20.0,
+      "tj_C": 25.0,
+      "tj_K": 298.15,
+      "etot_uJ": 785.0,
+      "source_quality": "B",
+      "uncert_pct": 7.0
+    }
+  ]
+}

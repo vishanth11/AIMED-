@@ -1,0 +1,16 @@
+manufacturer,voltage_class,devices,raw_records,usable_records,quality_A_table,quality_B_digitized,curves,in_1200V_analysis_cohort
+GeneSiC/Navitas,1700 V class,3,3,3,3,0,3,0
+Infineon,650 V class,4,4,4,4,0,4,0
+Infineon,1200 V class,3,46,46,6,40,13,46
+Infineon,1700 V class,3,6,6,6,0,3,0
+ROHM,1200 V class,3,55,55,3,52,13,55
+STMicroelectronics,650 V class,3,4,4,4,0,3,0
+STMicroelectronics,1200 V class,3,55,55,3,52,14,55
+STMicroelectronics,1700 V class,3,5,5,5,0,3,0
+Wolfspeed,650 V class,4,8,8,8,0,4,0
+Wolfspeed,1200 V class,3,33,31,2,29,8,31
+Wolfspeed,1700 V class,3,4,4,4,0,3,0
+onsemi,650 V class,4,4,4,4,0,4,0
+onsemi,1200 V class,3,53,53,3,50,14,53
+onsemi,1700 V class,3,3,3,3,0,3,0
+TOTAL,all,45,283,281,58,223,92,240

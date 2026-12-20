@@ -1,0 +1,180 @@
+{
+  "dataset_id": "zenodo_20395811",
+  "status": "INGESTED_THERMAL_SUBSYSTEM",
+  "quality": {
+    "n_accepted": 622,
+    "n_rejected": 0,
+    "missing_observations": 0,
+    "duplicate_rows": 0,
+    "timestamps_monotonic": true,
+    "outlier_count": 0,
+    "ranges": {
+      "time_s": [
+        0.0,
+        621.0
+      ],
+      "tc_mean_K": [
+        300.38304347826084,
+        318.0847826086956
+      ],
+      "tc_max_K": [
+        301.33,
+        322.97999999999996
+      ],
+      "irms_mean_A": [
+        43.361784511356355,
+        986.9153555910467
+      ]
+    },
+    "valid": true
+  },
+  "metadata": {
+    "dataset_id": "zenodo_20395811",
+    "doi": "10.30420/566541021",
+    "zenodo_record": "https://zenodo.org/records/20395811",
+    "license": "CC-BY-4.0",
+    "device": "Mitsubishi Electric FMF750DC-66A 3.3 kV SiC MOSFET module",
+    "variable_mapping": {
+      "timestamp": {
+        "source": "Timestamp (CSV) / col A Excel serial (XLSX)",
+        "target": "time_s",
+        "unit": "s"
+      },
+      "u_dc": {
+        "source": "0x301:u_dc",
+        "target": "vdc_V",
+        "unit": "V"
+      },
+      "phase_currents": {
+        "source": "0x301:Ia_ef, Ib_ef, Ic_ef",
+        "target": "irms_phase_mean_A",
+        "unit": "A"
+      },
+      "module_thermocouples": {
+        "source": "U1T1..W2T4 (23 sensors, excl. col Q)",
+        "target": "tc_module_mean_K",
+        "source_unit": "degC",
+        "target_unit": "K"
+      },
+      "coolant_inlet": {
+        "source": "0.40 - Tw_A-In, 0.42 - Tw_C-In",
+        "target": "t_coolant_in_K",
+        "source_unit": "degC",
+        "target_unit": "K"
+      },
+      "coolant_outlet": {
+        "source": "0.41 - Tw_A-Out, 0.43 - Tw_C-Out",
+        "target": "t_coolant_out_K",
+        "source_unit": "degC",
+        "target_unit": "K"
+      }
+    }
+  },
+  "sample_records": [
+    {
+      "timestamp": "17:11:25",
+      "time_s": 0.0,
+      "vdc_V": 1503.7720947265625,
+      "ia_rms_A": 41.339603424072266,
+      "ib_rms_A": 40.76340866088867,
+      "ic_rms_A": 47.645721435546875,
+      "irms_mean_A": 43.361784511356355,
+      "irms_sq_A2": 1880.2443560093038,
+      "i_chopper_A": 13.398294448852539,
+      "u_phase_a_V": 1.8459876775741577,
+      "tc_mean_K": 300.5060869565217,
+      "tc_max_K": 301.34,
+      "tc_mean_C": 27.356086956521743,
+      "tc_max_C": 28.19,
+      "t_coolant_in_K": 298.97499999999997,
+      "t_coolant_out_K": 298.63,
+      "n_tc_active": 23,
+      "delta_T_tc_to_coolant_K": 1.531086956521733,
+      "delta_T_max_to_coolant_K": 2.365000000000009
+    },
+    {
+      "timestamp": "17:11:26",
+      "time_s": 1.0,
+      "vdc_V": 1503.64453125,
+      "ia_rms_A": 41.339603424072266,
+      "ib_rms_A": 40.76340866088867,
+      "ic_rms_A": 47.645721435546875,
+      "irms_mean_A": 43.361784511356355,
+      "irms_sq_A2": 1880.2443560093038,
+      "i_chopper_A": 13.09378719329834,
+      "u_phase_a_V": 1.8459876775741577,
+      "tc_mean_K": 300.5004347826087,
+      "tc_max_K": 301.33,
+      "tc_mean_C": 27.350434782608694,
+      "tc_max_C": 28.18,
+      "t_coolant_in_K": 298.96999999999997,
+      "t_coolant_out_K": 298.63,
+      "n_tc_active": 23,
+      "delta_T_tc_to_coolant_K": 1.5304347826087223,
+      "delta_T_max_to_coolant_K": 2.3600000000000136
+    },
+    {
+      "timestamp": "17:11:27",
+      "time_s": 2.0,
+      "vdc_V": 1503.75732421875,
+      "ia_rms_A": 41.339603424072266,
+      "ib_rms_A": 40.76340866088867,
+      "ic_rms_A": 47.645721435546875,
+      "irms_mean_A": 43.361784511356355,
+      "irms_sq_A2": 1880.2443560093038,
+      "i_chopper_A": 13.398294448852539,
+      "u_phase_a_V": 1.8459876775741577,
+      "tc_mean_K": 300.47956521739127,
+      "tc_max_K": 301.33,
+      "tc_mean_C": 27.329565217391306,
+      "tc_max_C": 28.18,
+      "t_coolant_in_K": 298.965,
+      "t_coolant_out_K": 298.625,
+      "n_tc_active": 23,
+      "delta_T_tc_to_coolant_K": 1.5145652173912936,
+      "delta_T_max_to_coolant_K": 2.365000000000009
+    },
+    {
+      "timestamp": "17:11:28",
+      "time_s": 3.0,
+      "vdc_V": 1503.374267578125,
+      "ia_rms_A": 41.339603424072266,
+      "ib_rms_A": 40.76340866088867,
+      "ic_rms_A": 47.645721435546875,
+      "irms_mean_A": 43.361784511356355,
+      "irms_sq_A2": 1880.2443560093038,
+      "i_chopper_A": 13.398294448852539,
+      "u_phase_a_V": 1.8459876775741577,
+      "tc_mean_K": 300.47956521739127,
+      "tc_max_K": 301.33,
+      "tc_mean_C": 27.329565217391306,
+      "tc_max_C": 28.18,
+      "t_coolant_in_K": 298.965,
+      "t_coolant_out_K": 298.625,
+      "n_tc_active": 23,
+      "delta_T_tc_to_coolant_K": 1.5145652173912936,
+      "delta_T_max_to_coolant_K": 2.365000000000009
+    },
+    {
+      "timestamp": "17:11:29",
+      "time_s": 4.0,
+      "vdc_V": 1503.37451171875,
+      "ia_rms_A": 41.339603424072266,
+      "ib_rms_A": 40.76340866088867,
+      "ic_rms_A": 47.645721435546875,
+      "irms_mean_A": 43.361784511356355,
+      "irms_sq_A2": 1880.2443560093038,
+      "i_chopper_A": 13.398294448852539,
+      "u_phase_a_V": 1.8459876775741577,
+      "tc_mean_K": 300.43304347826086,
+      "tc_max_K": 301.35999999999996,
+      "tc_mean_C": 27.28304347826087,
+      "tc_max_C": 28.21,
+      "t_coolant_in_K": 298.965,
+      "t_coolant_out_K": 298.625,
+      "n_tc_active": 23,
+      "delta_T_tc_to_coolant_K": 1.4680434782608813,
+      "delta_T_max_to_coolant_K": 2.394999999999982
+    }
+  ]
+}

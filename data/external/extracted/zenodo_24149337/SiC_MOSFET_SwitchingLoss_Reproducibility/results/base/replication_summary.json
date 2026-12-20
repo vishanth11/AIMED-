@@ -1,0 +1,134 @@
+{
+  "main_mfr_OOD": {
+    "MAE": 166.35822634026408,
+    "RMSE": 365.0823198023198,
+    "R2": 0.6040576439944123,
+    "MAPE": 34.13260170144456
+  },
+  "raw_mfr_OOD": {
+    "MAE": 194.39033462206524,
+    "RMSE": 382.4503010303917,
+    "R2": 0.5654894013947698,
+    "MAPE": 47.96801082956807
+  },
+  "physics_MAE_improvement_pct": 14.420525761376632,
+  "source_cp": {
+    "correct": {
+      "macro_coverage_pct": 83.83980282862498,
+      "manufacturers": {
+        "Infineon": {
+          "coverage_pct": 88.04347826086956,
+          "MPIW_uJ": 648.4978881835938,
+          "MAE_uJ": 117.45152703990107
+        },
+        "ROHM": {
+          "coverage_pct": 84.18181818181819,
+          "MPIW_uJ": 677.9211547851562,
+          "MAE_uJ": 140.61138504331763
+        },
+        "STMicroelectronics": {
+          "coverage_pct": 97.45454545454547,
+          "MPIW_uJ": 685.2333251953125,
+          "MAE_uJ": 92.14169464111328
+        },
+        "Wolfspeed": {
+          "coverage_pct": 78.38709677419355,
+          "MPIW_uJ": 733.4218505859375,
+          "MAE_uJ": 230.54244685019216
+        },
+        "onsemi": {
+          "coverage_pct": 71.1320754716981,
+          "MPIW_uJ": 473.5681213378906,
+          "MAE_uJ": 355.4899707722214
+        }
+      }
+    },
+    "legacy_higher": {
+      "macro_coverage_pct": 86.6747143829734,
+      "manufacturers": {
+        "Infineon": {
+          "coverage_pct": 91.08695652173914,
+          "MPIW_uJ": 887.241259765625,
+          "MAE_uJ": 117.45152703990107
+        },
+        "ROHM": {
+          "coverage_pct": 86.54545454545455,
+          "MPIW_uJ": 906.3514526367187,
+          "MAE_uJ": 140.61138504331763
+        },
+        "STMicroelectronics": {
+          "coverage_pct": 98.18181818181819,
+          "MPIW_uJ": 811.8726440429688,
+          "MAE_uJ": 92.14169464111328
+        },
+        "Wolfspeed": {
+          "coverage_pct": 85.48387096774194,
+          "MPIW_uJ": 971.95634765625,
+          "MAE_uJ": 230.54244685019216
+        },
+        "onsemi": {
+          "coverage_pct": 72.0754716981132,
+          "MPIW_uJ": 528.8385192871094,
+          "MAE_uJ": 355.4899707722214
+        }
+      }
+    }
+  },
+  "target_cp": {
+    "correct": {
+      "20": {
+        "macro_coverage_pct": 88.72725400064884,
+        "MPIW_uJ": null,
+        "infinite_runs": 22,
+        "total_runs": 50
+      },
+      "30": {
+        "macro_coverage_pct": 85.16356109852696,
+        "MPIW_uJ": null,
+        "infinite_runs": 4,
+        "total_runs": 50
+      },
+      "40": {
+        "macro_coverage_pct": 84.77686327522642,
+        "MPIW_uJ": 1102.1466943359376,
+        "infinite_runs": 0,
+        "total_runs": 50
+      },
+      "50": {
+        "macro_coverage_pct": 89.01950133560125,
+        "MPIW_uJ": 1343.8589752197265,
+        "infinite_runs": 0,
+        "total_runs": 50
+      }
+    },
+    "legacy_clip": {
+      "20": {
+        "macro_coverage_pct": 72.66360853115033,
+        "MPIW_uJ": 844.9380310821533,
+        "infinite_runs": 0,
+        "total_runs": 50
+      },
+      "30": {
+        "macro_coverage_pct": 82.67254601686038,
+        "MPIW_uJ": 1153.5244385528565,
+        "infinite_runs": 0,
+        "total_runs": 50
+      },
+      "40": {
+        "macro_coverage_pct": 86.63718706415422,
+        "MPIW_uJ": 1286.2674279785156,
+        "infinite_runs": 0,
+        "total_runs": 50
+      },
+      "50": {
+        "macro_coverage_pct": 91.32542011256464,
+        "MPIW_uJ": 1722.6497265625,
+        "infinite_runs": 0,
+        "total_runs": 50
+      }
+    }
+  },
+  "independence_note": "curve-group disjoint is enforced, but within-curve observations are dependent; pointwise finite sample guarantees not asserted",
+  "authoritative_calibration_rule": "k=ceil((n+1)*(1-alpha)); q=sort(errors)[k-1] if k<=n else inf",
+  "legacy_rule": "np.quantile(errors, min(1,k/n),method=higher); may select (k+1)th. clip uses max when k>n."
+}

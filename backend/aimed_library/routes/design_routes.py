@@ -323,7 +323,7 @@ async def simulate_preflight(request: Request):
 
 
 async def simulate_run(request: Request):
-    design, _, err = _load_owned_design(request)
+    design, user, err = _load_owned_design(request)
     if err is not None:
         return err
     c = ctx(request)
@@ -331,16 +331,40 @@ async def simulate_run(request: Request):
     if not report["readiness"]["solver_ready"]:
         return fail("SIMULATION_NOT_READY", "Design failed preflight checks and cannot run simulation.", 422, details=report["blocking_errors"])
     body = await request.json() if (await request.body()) else {}
-    res = c.sim_bridge.execute_simulation(
-        design,
-        report,
-        model_type=body.get("model_type", "FULL"),
-        vds_V=float(body.get("vds_V", 10.0)),
-        vgs_V=float(body.get("vgs_V", 12.0)),
-        tamb_K=float(body.get("tamb_K", 300.0)),
-        compare_with_baseline=bool(body.get("compare_with_baseline", False)),
-    )
-    return ok(res, "AIMED simulation executed successfully")
+    try:
+        res = c.sim_bridge.execute_simulation(
+            design,
+            report,
+            model_type=body.get("model_type", "FULL"),
+            vds_V=float(body.get("vds_V", 10.0)),
+            vgs_V=float(body.get("vgs_V", 12.0)),
+            tamb_K=float(body.get("tamb_K", 300.0)),
+            top_traction_MPa=float(body["top_traction_MPa"]) if body.get("top_traction_MPa") is not None else None,
+            side_mode=body.get("side_mode"),
+            compare_with_baseline=bool(body.get("compare_with_baseline", False)),
+            owner_id=user,
+        )
+        return ok(res, "AIMED simulation executed successfully")
+    except ValueError as exc:
+        return fail("INVALID_SIMULATION_CONFIG", str(exc), 422)
+
+
+async def list_design_experiments(request: Request):
+    design, _, err = _load_owned_design(request)
+    if err is not None:
+        return err
+    exps = ctx(request).design_repo.list_experiments(design["design_id"])
+    return ok({"design_id": design["design_id"], "experiments": exps}, "Design experiment records retrieved")
+
+
+async def get_experiment_record(request: Request):
+    user = get_current_user(request, default_user=ctx(request).config.default_dev_user, require_header=ctx(request).config.require_auth_header)
+    eid = request.path_params["experiment_id"]
+    rec = ctx(request).design_repo.get_experiment_record(eid)
+    if rec is None:
+        return fail("EXPERIMENT_NOT_FOUND", f"Experiment record {eid!r} not found", 404)
+    ensure_owner(rec["owner_id"], user)
+    return ok(rec, "Experiment record retrieved")
 
 
 ROUTES = [
@@ -372,4 +396,6 @@ ROUTES = [
     Route("/api/v1/designs/{design_id}/readiness", get_design_readiness, methods=["GET"]),
     Route("/api/v1/designs/{design_id}/simulate/preflight", simulate_preflight, methods=["POST"]),
     Route("/api/v1/designs/{design_id}/simulate/run", simulate_run, methods=["POST"]),
+    Route("/api/v1/designs/{design_id}/experiments", list_design_experiments, methods=["GET"]),
+    Route("/api/v1/experiments/{experiment_id}", get_experiment_record, methods=["GET"]),
 ]

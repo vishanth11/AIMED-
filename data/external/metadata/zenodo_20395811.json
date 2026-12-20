@@ -1,0 +1,62 @@
+{
+  "dataset_id": "zenodo_20395811",
+  "title": "Dataset for publication \"Test Rig for Investigation of New Generation of 3.3kV SiC MOSFET Based Traction Converters\"",
+  "authors": [
+    "Peroutka, Zdenek",
+    "Drabek, Pavel",
+    "Molnar, Jan",
+    "Jara, Martin",
+    "Suchy, Ondrej",
+    "Janous, Stepan",
+    "Mitsui, Yohei",
+    "Morisaki, Shota",
+    "Horiguchi, Takeshi",
+    "Mukunoki, Yasushige",
+    "Peroutka, Ales"
+  ],
+  "repository": "Zenodo",
+  "doi": "10.30420/566541021",
+  "record_url": "https://zenodo.org/records/20395811",
+  "version": "1.0",
+  "license": "CC-BY-4.0",
+  "license_verified": true,
+  "device_identity": "Mitsubishi Electric FMF750DC-66A 3.3 kV SiC MOSFET half-bridge power module (traction converter)",
+  "raw_data_access": "downloaded",
+  "access_notes": "Mission_profile_RAW_data.zip (19,063,036 B) and thermocouple figure PNGs downloaded via Zenodo API; Parallel_modules archive (204.5 MB) indexed cleanly.",
+  "files_acquired": [
+    "data/external/raw/zenodo_20395811/Mission_profile_RAW_data.zip",
+    "data/external/raw/zenodo_20395811/Fig_8_thermocouples_wiring.png",
+    "data/external/raw/zenodo_20395811/Fig_24_thermocouple_temperatures.png"
+  ],
+  "suitability": {
+    "device_match": "Yes (3.3 kV SiC MOSFET power module)",
+    "architecture_match": "Power module (parallel 3-phase traction converter)",
+    "material_match": "4H-SiC",
+    "electrical_measurements": "Available (1 Hz u_dc, Ia_ef, Ib_ef, Ic_ef, Ua_ef, Ub_ef, Uc_ef, i_chopper)",
+    "thermal_measurements": "Available (23 module thermocouples U1T1..W2T4, coolant Tw_AIn/Out, Tw_CIn/Out in degC)",
+    "mechanical_measurements": "Absent (no strain, stress, or displacement gauges)",
+    "geometry_metadata": "Partial (heatsink & thermocouple wiring figures only; no internal die CAD)",
+    "doping_information": "Absent",
+    "operating_conditions": "Complete (1504 V DC link, ~41-48 A RMS phase currents, mission profile)",
+    "sampling_information": "Complete (1 Hz electrical CSV + ~0.34 s thermal XLSX + MATLAB export script)",
+    "measurement_uncertainty": "Absent (sensor tolerance not tabulated)",
+    "experimental_provenance": "Verified (University of West Bohemia / Mitsubishi Electric test rig)",
+    "licence_status": "Verified (CC-BY-4.0)",
+    "raw_data_access_status": "Downloadable (Zenodo open API)",
+    "aimed_compatibility": "Subsystem (module thermal + electrical mission profile)",
+    "classification": "THERMAL_SUBSYSTEM_VALIDATION"
+  },
+  "secondary_classification": "MODULE_LEVEL_VALIDATION",
+  "registered_at": "2026-12-20T10:55:31.831129+00:00",
+  "raw_checksums": {
+    "Mission_profile_RAW_data.zip": "bfa28d89a10391b0083529643cdf1db81d68f12f7db65034efacf4743c24a2c9",
+    "Fig_8_thermocouples_wiring.png": "48e2908619308f55e0fca16966e436988c071ddb344509a45a0dd22975249fef",
+    "Fig_24_thermocouple_temperatures.png": "def962f87fe23ca60ec5586c7550219944a6052a727acb52769a9508bcaebf71"
+  },
+  "raw_sizes_bytes": {
+    "Mission_profile_RAW_data.zip": 19063036,
+    "Fig_8_thermocouples_wiring.png": 480524,
+    "Fig_24_thermocouple_temperatures.png": 243139
+  },
+  "is_real_measured_laboratory_full_multiphysics": false
+}

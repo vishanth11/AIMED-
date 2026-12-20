@@ -1,0 +1,49 @@
+protocol,learner,seeds,MAE_mean,MAE_sd,MAE_min,MAE_max,R2_mean,R2_min,R2_max,analysis,base,score,calibration,coverage_mean,coverage_sd,coverage_min,coverage_max
+curve_group,ExtraTrees,10,94.7313,36.029,62.6897,184.171,0.8404,0.6792,0.9368,protocol ladder,,,,,,,
+curve_group,MLP,10,97.0676,35.0879,59.4796,174.241,0.86906,0.7794,0.9637,protocol ladder,,,,,,,
+curve_group,RandomForest,10,109.944,36.8288,73.9769,196.83,0.78629,0.6396,0.8854,protocol ladder,,,,,,,
+curve_group,Ridge,10,150.147,39.7799,81.0636,229.063,0.72118,0.572,0.892,protocol ladder,,,,,,,
+curve_group,XGBoost,10,84.9831,38.24,45.8588,183.93,0.87724,0.664,0.9669,protocol ladder,,,,,,,
+curve_group,XGBoost_raw,10,74.7367,36.2614,38.3993,169.146,0.90421,0.7322,0.9788,protocol ladder,,,,,,,
+device_ood,ExtraTrees,10,143.504,1.09942,141.725,145.093,0.61281,0.6085,0.616,protocol ladder,,,,,,,
+device_ood,MLP,10,175.477,27.3128,132.395,219.767,0.73461,0.6683,0.8068,protocol ladder,,,,,,,
+device_ood,RandomForest,10,165.058,1.26308,162.526,166.298,0.55241,0.5383,0.5631,protocol ladder,,,,,,,
+device_ood,Ridge,1,197.857,,197.857,197.857,0.5518,0.5518,0.5518,protocol ladder,,,,,,,
+device_ood,XGBoost,10,156.392,1.42186,153.599,158.043,0.61816,0.6102,0.6252,protocol ladder,,,,,,,
+device_ood,XGBoost_raw,10,170.532,5.12152,161.728,175.609,0.59426,0.5756,0.6157,protocol ladder,,,,,,,
+manufacturer_ood,ExtraTrees,10,161.542,1.71607,158.938,163.967,0.59497,0.5894,0.6041,protocol ladder,,,,,,,
+manufacturer_ood,MLP,10,279.509,54.5091,209.625,404.927,0.49956,0.1252,0.6635,protocol ladder,,,,,,,
+manufacturer_ood,RandomForest,10,178.929,1.53353,176.889,181.516,0.52039,0.5105,0.5249,protocol ladder,,,,,,,
+manufacturer_ood,Ridge,1,206.42,,206.42,206.42,0.5672,0.5672,0.5672,protocol ladder,,,,,,,
+manufacturer_ood,XGBoost,10,166.003,1.47191,164.369,168.606,0.6017,0.5957,0.6063,protocol ladder,,,,,,,
+manufacturer_ood,XGBoost_raw,10,190.684,5.34556,181.507,197.783,0.55882,0.5411,0.5794,protocol ladder,,,,,,,
+row_random,ExtraTrees,10,42.6434,10.3411,29.9245,63.6618,0.97347,0.9606,0.9894,protocol ladder,,,,,,,
+row_random,MLP,10,42.7149,10.8621,28.7376,63.2617,0.97293,0.957,0.9916,protocol ladder,,,,,,,
+row_random,RandomForest,10,66.544,14.9405,46.4249,104.594,0.93724,0.8962,0.9673,protocol ladder,,,,,,,
+row_random,Ridge,10,123.59,19.3219,80.3142,144.694,0.8283,0.6994,0.9525,protocol ladder,,,,,,,
+row_random,XGBoost,10,58.3146,8.57677,49.0384,72.9401,0.94949,0.9242,0.9685,protocol ladder,,,,,,,
+row_random,XGBoost_raw,10,60.9745,8.87005,42.6812,72.1223,0.94096,0.9062,0.9739,protocol ladder,,,,,,,
+manufacturer_ood,anchored_XGB_ratio,10,187.508,7.0873,173.272,197.318,0.75196,0.737,0.775,one-shot (pooled),,,,,,,
+manufacturer_ood,anchored_XGB_rescaled,10,140.603,2.77495,135.293,144.005,0.7997,0.7944,0.8069,one-shot (pooled),,,,,,,
+manufacturer_ood,scaling_law_fitted,10,86.6245,0,86.6245,86.6245,0.9411,0.9411,0.9411,one-shot (pooled),,,,,,,
+manufacturer_ood,scaling_rule_VI,10,184.009,0,184.009,184.009,0.6225,0.6225,0.6225,one-shot (pooled),,,,,,,
+manufacturer_ood,zero_shot_XGB,10,167.717,1.60247,166.051,170.587,0.59982,0.594,0.6044,one-shot (pooled),,,,,,,
+,,10,,,,,,,,conformal (source calibration),anchored,abs,source_curve,0.89943,0.0614834,0.7722,0.9774
+,,10,,,,,,,,conformal (source calibration),anchored,abs,source_point,0.67436,0.0417533,0.6145,0.7615
+,,10,,,,,,,,conformal (source calibration),anchored,log,source_curve,0.83201,0.0684217,0.7424,0.9314
+,,10,,,,,,,,conformal (source calibration),anchored,log,source_point,0.61817,0.0566669,0.5433,0.7037
+,,10,,,,,,,,conformal (source calibration),anchored,rel,source_curve,0.79202,0.0166288,0.7705,0.8233
+,,10,,,,,,,,conformal (source calibration),anchored,rel,source_point,0.66139,0.0621715,0.5774,0.781
+,,10,,,,,,,,conformal (source calibration),scaling_law,abs,source_curve,0.95028,0.0211611,0.9059,0.9796
+,,10,,,,,,,,conformal (source calibration),scaling_law,abs,source_point,0.83751,0.0209725,0.801,0.8563
+,,10,,,,,,,,conformal (source calibration),scaling_law,log,source_curve,0.9465,0.0242681,0.8977,0.9721
+,,10,,,,,,,,conformal (source calibration),scaling_law,log,source_point,0.80919,0.0468339,0.7109,0.8663
+,,10,,,,,,,,conformal (source calibration),scaling_law,rel,source_curve,0.92966,0.0228778,0.8807,0.9636
+,,10,,,,,,,,conformal (source calibration),scaling_law,rel,source_point,0.79207,0.0428349,0.7062,0.8603
+,,10,,,,,,,,conformal (source calibration),zero_shot,abs,source_curve,0.93534,0.0192561,0.8935,0.9569
+,,10,,,,,,,,conformal (source calibration),zero_shot,abs,source_point,0.84022,0.0583128,0.7257,0.9217
+,,10,,,,,,,,conformal (source calibration),zero_shot,cqr,source_point,0.8134,0.0552418,0.7103,0.8769
+,,10,,,,,,,,conformal (source calibration),zero_shot,log,source_curve,0.94418,0.0301463,0.8654,0.9761
+,,10,,,,,,,,conformal (source calibration),zero_shot,log,source_point,0.78566,0.0629045,0.6563,0.8628
+,,10,,,,,,,,conformal (source calibration),zero_shot,rel,source_curve,0.91661,0.0313198,0.8733,0.976
+,,10,,,,,,,,conformal (source calibration),zero_shot,rel,source_point,0.76172,0.0704616,0.6602,0.9123

@@ -1,0 +1,40 @@
+{
+  "dataset_id": "zenodo_14886776",
+  "title": "Multidimensional Characterization of Temperature Sensitive Electrical Parameters in SiC Mosfets using Automation of Measurement Data Analysis",
+  "authors": [
+    "Reported Zenodo TSEP abstract authors"
+  ],
+  "repository": "Zenodo",
+  "doi": "10.5281/zenodo.14886776",
+  "record_url": "https://zenodo.org/records/14886776",
+  "version": "1.0",
+  "license": "NOT_CONFIRMED",
+  "license_verified": false,
+  "device_identity": "Two SiC MOSFET modules (1 new, 1 aged; 15 TSEPs reported in abstract)",
+  "raw_data_access": "abstract_only",
+  "access_notes": "Zenodo API verified files list contains ONLY Abstract.pdf (12,600 B) with license=None. The referenced 30,000-measurement dataset is NOT hosted in the record (availability=NOT_CONFIRMED).",
+  "files_acquired": [],
+  "suitability": {
+    "device_match": "Reported in abstract (SiC MOSFET modules)",
+    "architecture_match": "Power module",
+    "material_match": "4H-SiC",
+    "electrical_measurements": "Unavailable in archive (abstract PDF only)",
+    "thermal_measurements": "Unavailable in archive",
+    "mechanical_measurements": "Absent",
+    "geometry_metadata": "Absent",
+    "doping_information": "Absent",
+    "operating_conditions": "Partial",
+    "sampling_information": "Unavailable",
+    "measurement_uncertainty": "Absent",
+    "experimental_provenance": "Abstract only (raw data NOT_CONFIRMED)",
+    "licence_status": "Unverified (license=None)",
+    "raw_data_access_status": "Unavailable (Abstract.pdf only)",
+    "aimed_compatibility": "Incompatible without raw dataset deposit",
+    "classification": "UNSUITABLE"
+  },
+  "secondary_classification": "CONTEXTUAL_REFERENCE_ONLY",
+  "registered_at": "2026-12-20T10:55:31.831129+00:00",
+  "raw_checksums": {},
+  "raw_sizes_bytes": {},
+  "is_real_measured_laboratory_full_multiphysics": false
+}

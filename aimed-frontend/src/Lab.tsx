@@ -227,7 +227,20 @@ export function Field({ run }: { run: Run }) {
           )),
         )}
       </svg>
-      <p>Range {lo.toPrecision(4)} to {hi.toPrecision(4)} · {run.units}</p>
+      <p>
+        Range {lo.toPrecision(4)} to {hi.toPrecision(4)} · {run.units}
+        {run.x_coords_um?.length && run.y_coords_um?.length
+          ? ` · Physical domain x=[0, ${run.x_coords_um[run.x_coords_um.length - 1].toPrecision(3)}] um, y=[0, ${run.y_coords_um[run.y_coords_um.length - 1].toPrecision(3)}] um`
+          : ""}
+        {run.design_id ? ` · Design ${run.design_id} v${run.design_version ?? 1}` : ""}
+        {run.experiment_id ? ` · Experiment ${run.experiment_id}` : ""}
+      </p>
+      {run.region_map?.length ? (
+        <p className="tag">
+          Mesh region registration: {run.region_map.flat().filter((v) => v === 1).length} channel cells,{" "}
+          {run.region_map.flat().filter((v) => v === 0).length} drift cells ({run.solver_adapter_id || "2D SiC"})
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -248,12 +261,117 @@ export function Lab({
     }),
     [run, R] = useState<Entry | null>(null),
     [busy, B] = useState(false),
-    [err, X] = useState("");
+    [err, X] = useState(""),
+    [designGeom, setDesignGeom] = useState({
+      cell_pitch_um: 20,
+      drift_thickness_um: 20,
+      gate_length_um: 4,
+      p_body_depth_um: 2,
+      drift_doping_cm3: 1e16,
+      model_type: "FULL",
+    }),
+    [designBusy, setDesignBusy] = useState(false),
+    [designErr, setDesignErr] = useState("");
   const ctrl = useRef<AbortController | null>(null);
   useEffect(() => () => ctrl.current?.abort(), []);
   useEffect(() => {
     onContextUpdate?.(cfg, run);
   }, [cfg, run]);
+  async function executeDesignSimulation() {
+    setDesignBusy(true);
+    setDesignErr("");
+    try {
+      for (const [prop, value, unit] of [
+        ["electron_mobility", 950.0, "cm^2/(V*s)"],
+        ["thermal_conductivity", 370.0, "W/(m*K)"],
+        ["permittivity", 9.7, "1"],
+      ] as const) {
+        await request("/api/v1/materials/sic_4h/properties", undefined, {
+          property_id: prop,
+          value,
+          unit,
+          conditions: { temperature_K: 300.0 },
+          source: { reference_id: "nsm_sic", locator: "NSM 4H-SiC baseline" },
+          review_status: "approved_for_simulation",
+        });
+      }
+      try {
+        await request("/api/v1/materials", undefined, { id: "al_metal", name: "Aluminum", family: "metal" });
+      } catch {
+        /* already exists */
+      }
+      const cloned = await request<{ design_id: string }>("/api/v1/designs/from-template/sic_planar_mosfet", undefined, {
+        name: `Virtual Lab SiC (${designGeom.cell_pitch_um}x${designGeom.drift_thickness_um} um)`,
+      });
+      const did = cloned.design_id;
+      await request(`/api/v1/designs/${did}/geometry/repair-sic`, undefined, {
+        physical_width_um: designGeom.cell_pitch_um,
+        physical_height_um: designGeom.drift_thickness_um,
+      });
+      for (const rid of ["n_source", "p_body", "channel", "n_drift", "substrate"]) {
+        await request(`/api/v1/designs/${did}/materials/assign`, undefined, { region_id: rid, material_id: "sic_4h" });
+      }
+      await request(`/api/v1/designs/${did}/materials/assign`, undefined, { region_id: "oxide", material_id: "sio2" });
+      for (const rid of ["source", "gate", "drain", "body_contact"]) {
+        await request(`/api/v1/designs/${did}/materials/assign`, undefined, { region_id: rid, material_id: "al_metal" });
+      }
+      const cur = await request<any>(`/api/v1/designs/${did}`);
+      cur.geometry.parameters = {
+        ...cur.geometry.parameters,
+        cell_pitch_um: designGeom.cell_pitch_um,
+        drift_thickness_um: designGeom.drift_thickness_um,
+        gate_length_um: designGeom.gate_length_um,
+        p_body_depth_um: designGeom.p_body_depth_um,
+        oxide_thickness_nm: 50.0,
+        drift_doping_cm3: designGeom.drift_doping_cm3,
+      };
+      cur.terminals = (cur.terminals || []).map((t: any) => ({ ...t, boundary_condition: { type: "dirichlet", value_V: 0.0 } }));
+      cur.boundary_conditions = { mechanical_side_mode: cfg.side_mode, top_traction_MPa: cfg.top_traction_MPa, biot_heatsink: 0.6 };
+      cur.mesh = { strategy: "uniform_2d", status: "generated", nx: 9, ny: 9, steps: 3, picard_iters: 2 };
+      await request(`/api/v1/designs/${did}`, undefined, cur, "PUT");
+      const sim = await request<any>(`/api/v1/designs/${did}/simulate/run`, undefined, {
+        model_type: designGeom.model_type,
+        vds_V: cfg.vds_V,
+        vgs_V: cfg.vgs_V,
+        tamb_K: cfg.tamb_K,
+        top_traction_MPa: cfg.top_traction_MPa,
+        side_mode: cfg.side_mode,
+        compare_with_baseline: true,
+      });
+      const mappedRun: Run = {
+        id: sim.run_id,
+        dataset: `UserDeviceDesign ${sim.design_id} (v${sim.design_version})`,
+        mode: sim.model_type,
+        units: sim.units?.fields || "dimensionless fields with physical um axes",
+        condition: [cfg.vds_V, cfg.vgs_V, cfg.tamb_K, cfg.top_traction_MPa],
+        condition_units: ["V", "V", "K", "MPa"],
+        noise: 0,
+        placement: "design geometry grid",
+        axis: sim.x_coords_um || [],
+        time: sim.time_nd || [],
+        fields: sim.fields || [],
+        observed: [],
+        sensors: [],
+        equation: sim.sympy_expr,
+        design_id: sim.design_id,
+        design_version: sim.design_version,
+        experiment_id: sim.experiment_id,
+        solver_adapter_id: sim.solver_adapter_id,
+        x_coords_um: sim.x_coords_um,
+        y_coords_um: sim.y_coords_um,
+        region_map: sim.region_map,
+        model_a_vs_b_discrepancy: sim.model_a_vs_b_discrepancy,
+        solver: { profile: "design_bridge", runtime_s: sim.runtime_s, diagnostics: sim.diagnostics, boundary_residuals: sim.boundary_residuals },
+      };
+      const entry: Entry = { config: { ...cfg }, run: mappedRun, date: new Date().toISOString(), version: 1, design: null };
+      R(entry);
+      save(entry);
+    } catch (e) {
+      setDesignErr(String(e));
+    } finally {
+      setDesignBusy(false);
+    }
+  }
   async function execute() {
     if (ctrl.current) return;
     ctrl.current = new AbortController();
@@ -341,6 +459,29 @@ export function Lab({
           {err && <p role="alert">{err}</p>}
         </section>
       </div>
+      <section className="panel inset">
+        <small>BACKEND DESIGN BRIDGE · 4H-SIC PLANAR MOSFET</small>
+        <h3>Parametric Device-to-Solver Run (Model A vs Model B)</h3>
+        <p>Translates explicit physical device geometry, doping, and material properties through build_simulation_config into SiCMOSFETSimulator.</p>
+        <div className="formrow">
+          <label>Cell pitch (µm)<input type="number" step="1" min="5" max="100" value={designGeom.cell_pitch_um} onChange={(e) => setDesignGeom({ ...designGeom, cell_pitch_um: Number(e.target.value) })} /></label>
+          <label>Drift thickness (µm)<input type="number" step="1" min="5" max="100" value={designGeom.drift_thickness_um} onChange={(e) => setDesignGeom({ ...designGeom, drift_thickness_um: Number(e.target.value) })} /></label>
+          <label>Gate length (µm)<input type="number" step="0.5" min="0.5" max="50" value={designGeom.gate_length_um} onChange={(e) => setDesignGeom({ ...designGeom, gate_length_um: Number(e.target.value) })} /></label>
+          <label>P-body depth (µm)<input type="number" step="0.5" min="0.5" max="20" value={designGeom.p_body_depth_um} onChange={(e) => setDesignGeom({ ...designGeom, p_body_depth_um: Number(e.target.value) })} /></label>
+          <label>Drift doping (cm^-3)<input type="number" step="1e15" min="1e14" max="1e18" value={designGeom.drift_doping_cm3} onChange={(e) => setDesignGeom({ ...designGeom, drift_doping_cm3: Number(e.target.value) })} /></label>
+          <label>Model hypothesis
+            <select value={designGeom.model_type} onChange={(e) => setDesignGeom({ ...designGeom, model_type: e.target.value })}>
+              <option value="FULL">Model A · FULL</option>
+              <option value="BASELINE">Model B · BASELINE</option>
+              <option value="NO_INTERACTION">Model B3 · NO_INTERACTION</option>
+            </select>
+          </label>
+        </div>
+        <button className="btn" type="button" disabled={designBusy || !api.data?.paths["/api/v1/designs/{design_id}/simulate/run"]} onClick={executeDesignSimulation}>
+          <Play /> {designBusy ? "Building & solving device…" : "Run SiC Design (Model A vs B)"}
+        </button>
+        {designErr && <p role="alert">{designErr}</p>}
+      </section>
       {run && (
         <section className="panel inset">
           <small>SAVED LIVE AIMED RUN · SYNTHETIC · {run.run.id}</small>

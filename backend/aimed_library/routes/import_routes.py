@@ -42,6 +42,28 @@ async def get_import_job(request: Request):
     return ok(job, "Import job retrieved")
 
 
+async def update_import_mapping_route(request: Request):
+    c = ctx(request)
+    user = get_current_user(request, default_user=c.config.default_dev_user, require_header=c.config.require_auth_header)
+    jid = request.path_params["job_id"]
+    body = await request.json() if (await request.body()) else {}
+    try:
+        updated = c.import_svc.update_import_mapping(
+            jid,
+            owner_id=user,
+            unit_scale=body.get("unit_scale"),
+            layer_map=body.get("layer_map"),
+            design_level=body.get("design_level"),
+        )
+        return ok(updated, "Import mapping updated")
+    except KeyError as exc:
+        return fail("IMPORT_JOB_NOT_FOUND", str(exc), 404)
+    except PermissionError as exc:
+        return fail("FORBIDDEN", str(exc), 403)
+    except ValueError as exc:
+        return fail("INVALID_IMPORT_MAPPING", str(exc), 400)
+
+
 async def finalize_import(request: Request):
     c = ctx(request)
     user = get_current_user(request, default_user=c.config.default_dev_user, require_header=c.config.require_auth_header)
@@ -68,5 +90,6 @@ async def finalize_import(request: Request):
 ROUTES = [
     Route("/api/v1/imports/upload", upload_import, methods=["POST"]),
     Route("/api/v1/imports/{job_id}", get_import_job, methods=["GET"]),
+    Route("/api/v1/imports/{job_id}/mapping", update_import_mapping_route, methods=["PUT"]),
     Route("/api/v1/imports/{job_id}/finalize", finalize_import, methods=["POST"]),
 ]

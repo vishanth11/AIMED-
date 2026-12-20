@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { download, useDevices, type DeviceSummary } from "./api";
+import { download, request, useDevices, type DeviceSummary } from "./api";
 import { Device, getDeviceSpec } from "./Device";
 
 export type Region = {
@@ -148,7 +148,8 @@ export default function Studio({
     [sel, S] = useState(() => draft.regions[0]?.id || "1"),
     [past, P] = useState<Draft[]>([]),
     [future, F] = useState<Draft[]>([]),
-    [msg, M] = useState("");
+    [msg, M] = useState(""),
+    [readinessInfo, setReadinessInfo] = useState<{ readiness?: Record<string, boolean>; blocking_errors?: string[] } | null>(null);
 
   useEffect(() => {
     const edited = readDrafts().find((x) => x.id === sessionStorage.getItem("aimed.edit"));
@@ -458,23 +459,56 @@ export default function Studio({
           ))}
         </div>
       )}
-      <button
-        className="primary"
-        onClick={() => {
-          const v = {
-            ...draft,
-            date: new Date().toISOString(),
-            version: draft.version + 1,
-          };
-          persist([...readDrafts().filter((x) => x.id !== v.id), v]);
-          D(v);
-          sessionStorage.setItem("aimed.edit", v.id);
-          M("Saved version " + v.version);
-        }}
-      >
-        Save schematic
-      </button>
+      <div className="actions">
+        <button
+          className="primary"
+          onClick={() => {
+            const v = {
+              ...draft,
+              date: new Date().toISOString(),
+              version: draft.version + 1,
+            };
+            persist([...readDrafts().filter((x) => x.id !== v.id), v]);
+            D(v);
+            sessionStorage.setItem("aimed.edit", v.id);
+            M("Saved version " + v.version);
+          }}
+        >
+          Save schematic
+        </button>
+        <button
+          type="button"
+          className="btn"
+          onClick={async () => {
+            try {
+              let did = draft.backendDesignId;
+              if (!did) {
+                const tpl = draft.templateId || "sic_planar_mosfet";
+                const cloned = await request<{ design_id: string }>(`/api/v1/designs/from-template/${encodeURIComponent(tpl)}`, undefined, { name: draft.name });
+                did = cloned.design_id;
+                const updated = { ...draft, backendDesignId: did };
+                persist([...readDrafts().filter((x) => x.id !== updated.id), updated]);
+                D(updated);
+              }
+              const rep = await request<{ readiness: Record<string, boolean>; blocking_errors: string[] }>(`/api/v1/designs/${did}/validate`, undefined, {});
+              setReadinessInfo(rep);
+              M(`Synced & validated in backend (${did})`);
+            } catch (e) {
+              M(e instanceof Error ? e.message : String(e));
+            }
+          }}
+        >
+          Validate in backend
+        </button>
+      </div>
       <p role="status">{msg}</p>
+      {readinessInfo?.readiness && (
+        <div className="inset" style={{ padding: 12 }}>
+          <small>BACKEND 10-STAGE READINESS</small>
+          <p>{Object.entries(readinessInfo.readiness).map(([k, v]) => `${k}: ${v ? "READY" : "NO"}`).join(" · ")}</p>
+          {readinessInfo.blocking_errors?.length ? <p role="alert">{readinessInfo.blocking_errors[0]}</p> : null}
+        </div>
+      )}
     </section>
   );
 }

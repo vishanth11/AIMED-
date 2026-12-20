@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from ..repositories.catalog_repo import CatalogRepository
+from .solver_registry import compute_device_capabilities
 
 
 class CatalogService:
@@ -123,3 +124,9 @@ class CatalogService:
             "sources": [src_map[sid] for sid in d.get("sources", []) if sid in src_map],
             "pdks": self.repo.list_pdks(),
         }
+
+    def get_device_capabilities(self, device_id: str) -> dict[str, Any] | None:
+        d = self.get_device(device_id)
+        if d is None:
+            return None
+        return compute_device_capabilities(d)

@@ -1,0 +1,11 @@
+comparison,manufacturer,device_mean_MAE_before,device_mean_MAE_after,difference_uJ,relative_change_pct
+oneshot,Infineon,103.8561,160.2551,-56.3990,54.3050
+oneshot,ROHM,108.4353,42.6812,65.7541,-60.6390
+oneshot,STMicroelectronics,90.8204,57.5807,33.2396,-36.5993
+oneshot,Wolfspeed,187.3950,73.6138,113.7811,-60.7173
+oneshot,onsemi,373.6262,113.6560,259.9702,-69.5803
+physics,Infineon,93.5487,102.4618,-8.9131,9.5278
+physics,ROHM,178.2782,104.8774,73.4008,-41.1721
+physics,STMicroelectronics,133.9252,86.7401,47.1851,-35.2325
+physics,Wolfspeed,245.8676,191.1637,54.7039,-22.2493
+physics,onsemi,354.0628,371.5439,-17.4810,4.9373

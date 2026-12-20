@@ -1,0 +1,9 @@
+grouping,base,score,macro_coverage,min_mfr_coverage,median_rel_width,infinite_runs,median_cal_curves
+curve,zero_shot,abs,0.9353,0.7820,3.0132,0,12.0000
+curve,zero_shot,log,0.9442,0.8365,2.5171,0,12.0000
+curve,scaling_law,abs,0.9503,0.8837,1.5203,0,12.0000
+curve,scaling_law,log,0.9465,0.8372,1.1361,0,12.0000
+device,zero_shot,abs,0.9518,0.8340,3.2210,0,13.0000
+device,zero_shot,log,0.9713,0.9038,3.5693,0,13.0000
+device,scaling_law,abs,0.9639,0.9360,1.9219,0,13.0000
+device,scaling_law,log,0.9607,0.8419,1.2681,0,13.0000

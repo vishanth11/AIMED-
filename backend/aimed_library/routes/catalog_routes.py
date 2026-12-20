@@ -75,6 +75,14 @@ async def get_device_sources(request: Request):
     return ok(item, "Device sources retrieved")
 
 
+async def get_device_capabilities(request: Request):
+    did = request.path_params["device_id"]
+    item = ctx(request).catalog_svc.get_device_capabilities(did)
+    if item is None:
+        return fail("TEMPLATE_NOT_FOUND", f"Device template {did!r} not found", 404)
+    return ok(item, "Device solver and validation capabilities retrieved")
+
+
 async def list_physics(request: Request):
     return ok({"modules": ctx(request).physics_svc.list_catalog_physics()}, "Physics catalog retrieved")
 
@@ -105,6 +113,7 @@ ROUTES = [
     Route("/api/v1/library/devices/{device_id}/physics", get_device_physics, methods=["GET"]),
     Route("/api/v1/library/devices/{device_id}/materials", get_device_materials, methods=["GET"]),
     Route("/api/v1/library/devices/{device_id}/sources", get_device_sources, methods=["GET"]),
+    Route("/api/v1/library/devices/{device_id}/capabilities", get_device_capabilities, methods=["GET"]),
     Route("/api/v1/library/physics", list_physics, methods=["GET"]),
     Route("/api/v1/library/pdks", list_pdks, methods=["GET"]),
     Route("/api/v1/library/sources", list_sources, methods=["GET"]),

@@ -150,3 +150,107 @@ def generate_dataset(
         "phi": np.stack(fields_phi),
     }
     return {"observables": observables, "evaluation_only": evaluation_only}
+
+
+def generate_calibration_dataset(
+    cfg: dict[str, Any],
+    coupling_name: str = "linear_interaction",
+    noise_level: float = 0.01,
+    n_sensors: int = 4,
+    layout: str = "spread",
+    n_train: int = 10,
+    n_cal: int = 20,
+    seed: int | None = None,
+) -> dict[str, Any]:
+    """Generate expanded multi-regime dataset with strictly disjoint train / cal (n_cal>=20) / id_test / ood_test splits."""
+    rng = np.random.default_rng(cfg["seed"] if seed is None else seed)
+    sim = SiCMOSFETSimulator(cfg)
+    spec: PlantedCouplingSpec = get_planted_coupling(coupling_name, mode="FULL")
+    sensors = select_sensor_coords(sim.nx, sim.ny, n_sensors=n_sensors, layout=layout)
+
+    conds: list[OperatingCondition] = []
+    is_ood: list[bool] = []
+    # Rich in-distribution domain spanning voltage, ambient T, free/clamped mechanical BCs
+    for vds in (4.0, 6.0, 8.0, 10.0, 12.0, 14.0):
+        for tamb in (285.0, 305.0, 325.0, 345.0):
+            conds.append(OperatingCondition(vds_V=vds, vgs_V=12.0, tamb_K=tamb, side_mode="free", top_traction_MPa=0.0))
+            is_ood.append(False)
+    for vds in (5.0, 7.0, 9.0, 11.0, 13.0):
+        for tamb in (295.0, 315.0, 335.0):
+            conds.append(OperatingCondition(vds_V=vds, vgs_V=12.0, tamb_K=tamb, side_mode="clamped", top_traction_MPa=35.0))
+            is_ood.append(False)
+    # Out-of-distribution extrapolation regime (Vds >= 16 V or Tamb >= 370 K)
+    for vds in (16.0, 18.0):
+        for tamb in (370.0, 390.0):
+            conds.append(OperatingCondition(vds_V=vds, vgs_V=12.0, tamb_K=tamb, side_mode="free", top_traction_MPa=0.0))
+            is_ood.append(True)
+            conds.append(OperatingCondition(vds_V=vds, vgs_V=12.0, tamb_K=tamb, side_mode="clamped", top_traction_MPa=45.0))
+            is_ood.append(True)
+
+    clean_id, clean_ts, clean_disp = [], [], []
+    with torch.no_grad():
+        for c in conds:
+            out = sim.simulate(
+                vds_V=c.vds_V,
+                vgs_V=c.vgs_V,
+                tamb_K=c.tamb_K,
+                coupling_fn=spec.mu_fn,
+                k_fn=spec.k_fn,
+                sensor_coords=sensors,
+                side_mode=c.side_mode,
+                top_traction_MPa=c.top_traction_MPa,
+            )
+            clean_id.append(out.current_id.cpu().numpy())
+            clean_ts.append(out.temp_sensors.cpu().numpy())
+            clean_disp.append(out.surface_disp_y.cpu().numpy())
+
+    id_arr = np.stack(clean_id)
+    ts_arr = np.stack(clean_ts)
+    disp_arr = np.stack(clean_disp)
+
+    in_dist_all = np.where(~np.asarray(is_ood, dtype=bool))[0]
+    ood_idx = np.sort(np.where(np.asarray(is_ood, dtype=bool))[0])
+
+    perm = rng.permutation(in_dist_all)
+    n_train_eff = min(n_train, max(4, len(perm) - n_cal - 4))
+    n_cal_eff = min(n_cal, max(2, len(perm) - n_train_eff - 2))
+    train_idx = np.sort(perm[:n_train_eff])
+    cal_idx = np.sort(perm[n_train_eff : n_train_eff + n_cal_eff])
+    id_test_idx = np.sort(perm[n_train_eff + n_cal_eff :])
+
+    assert set(train_idx).isdisjoint(set(cal_idx))
+    assert set(train_idx).isdisjoint(set(id_test_idx))
+    assert set(cal_idx).isdisjoint(set(id_test_idx))
+    assert set(ood_idx).isdisjoint(set(train_idx) | set(cal_idx) | set(id_test_idx))
+
+    id_scale = float(np.sqrt(np.mean(id_arr[train_idx] ** 2)) + 1e-8)
+    ts_scale = float(np.sqrt(np.mean(ts_arr[train_idx] ** 2)) + 1e-8)
+    disp_scale = float(np.sqrt(np.mean(disp_arr[train_idx] ** 2)) + 1e-8)
+
+    obs_id = id_arr + rng.normal(0.0, noise_level * id_scale, size=id_arr.shape)
+    obs_ts = ts_arr + rng.normal(0.0, noise_level * ts_scale, size=ts_arr.shape)
+    obs_disp = disp_arr + rng.normal(0.0, noise_level * disp_scale, size=disp_arr.shape)
+
+    return {
+        "observables": {
+            "conditions": conds,
+            "sensors": sensors,
+            "noise_level": float(noise_level),
+            "train_idx": train_idx,
+            "val_idx": cal_idx,
+            "cal_idx": cal_idx,
+            "id_test_idx": id_test_idx,
+            "test_idx": ood_idx,
+            "ood_test_idx": ood_idx,
+            "obs_id": obs_id,
+            "obs_ts": obs_ts,
+            "obs_disp": obs_disp,
+            "scales": {"id": id_scale, "ts": ts_scale, "disp": disp_scale},
+        },
+        "evaluation_only": {
+            "spec": spec,
+            "clean_id": id_arr,
+            "clean_ts": ts_arr,
+            "clean_disp": disp_arr,
+        },
+    }

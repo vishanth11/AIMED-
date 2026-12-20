@@ -1,0 +1,1766 @@
+{
+  "run_id": "phase3_research",
+  "profile": "research",
+  "generated_at": "2026-12-20T07:36:42.065218+00:00",
+  "metadata": {
+    "seed": 42,
+    "nx": 7,
+    "ny": 7,
+    "steps": 2,
+    "include_pysr": false,
+    "python_version": "3.12.10",
+    "torch_version": "2.15.0+cpu",
+    "runtime_s": 1880.9154358000087
+  },
+  "work_package_a_uq": {
+    "runtime_s": 1123.3254670000024,
+    "n_conformal_realizations": 100,
+    "n_cal_conditions": 20,
+    "n_id_test_conditions": 9,
+    "n_ood_test_conditions": 8,
+    "max_picard_residual": 0.02413001674120722,
+    "results_by_noise": {
+      "0.01": {
+        "noise_level": 0.01,
+        "n_realizations": 100,
+        "n_cal_conditions": 20,
+        "small_cal_guard_status": "INSUFFICIENT_CALIBRATION_DATA",
+        "in_distribution_normalized_conformal": {
+          "levels": {
+            "50": {
+              "nominal": 0.5,
+              "empirical_coverage": 0.7788888888888889,
+              "miss_rate": 0.22111111111111115,
+              "wilson_ci_95": [
+                0.7591347385034174,
+                0.7974551963217803
+              ],
+              "mean_width": 0.01663891566165939,
+              "median_width": 0.016615809174012376,
+              "quantile_90_width": 0.019469630036810945,
+              "n_obs": 1800
+            },
+            "80": {
+              "nominal": 0.8,
+              "empirical_coverage": 0.925,
+              "miss_rate": 0.07499999999999996,
+              "wilson_ci_95": [
+                0.9119063974160939,
+                0.9362834435027834
+              ],
+              "mean_width": 0.025737800614917185,
+              "median_width": 0.02579506150754015,
+              "quantile_90_width": 0.031486440911088834,
+              "n_obs": 1800
+            },
+            "90": {
+              "nominal": 0.9,
+              "empirical_coverage": 0.9744444444444444,
+              "miss_rate": 0.025555555555555554,
+              "wilson_ci_95": [
+                0.9660819845697073,
+                0.9807861515671832
+              ],
+              "mean_width": 0.03388144545036549,
+              "median_width": 0.03333228671887467,
+              "quantile_90_width": 0.04143260054099533,
+              "n_obs": 1800
+            },
+            "95": {
+              "nominal": 0.95,
+              "empirical_coverage": 0.9744444444444444,
+              "miss_rate": 0.025555555555555554,
+              "wilson_ci_95": [
+                0.9660819845697073,
+                0.9807861515671832
+              ],
+              "mean_width": 0.03388144545036549,
+              "median_width": 0.03333228671887467,
+              "quantile_90_width": 0.04143260054099533,
+              "n_obs": 1800
+            }
+          },
+          "acceptance": {
+            "status": "OVER_COVERING",
+            "empirical_90": 0.9744444444444444,
+            "wilson_ci_90": [
+              0.9660819845697073,
+              0.9807861515671832
+            ],
+            "per_level": {
+              "50": {
+                "nominal": 0.5,
+                "empirical": 0.7788888888888889,
+                "miss_rate": 0.22111111111111115,
+                "wilson_ci_95": [
+                  0.7591347385034174,
+                  0.7974551963217803
+                ],
+                "n_obs": 1800,
+                "nominal_within_ci": false
+              },
+              "80": {
+                "nominal": 0.8,
+                "empirical": 0.925,
+                "miss_rate": 0.07499999999999996,
+                "wilson_ci_95": [
+                  0.9119063974160939,
+                  0.9362834435027834
+                ],
+                "n_obs": 1800,
+                "nominal_within_ci": false
+              },
+              "90": {
+                "nominal": 0.9,
+                "empirical": 0.9744444444444444,
+                "miss_rate": 0.025555555555555554,
+                "wilson_ci_95": [
+                  0.9660819845697073,
+                  0.9807861515671832
+                ],
+                "n_obs": 1800,
+                "nominal_within_ci": false
+              },
+              "95": {
+                "nominal": 0.95,
+                "empirical": 0.9744444444444444,
+                "miss_rate": 0.025555555555555554,
+                "wilson_ci_95": [
+                  0.9660819845697073,
+                  0.9807861515671832
+                ],
+                "n_obs": 1800,
+                "nominal_within_ci": false
+              }
+            },
+            "sharpness_ok": true,
+            "reason": "Empirical 90% coverage (0.974, CI=[0.966, 0.981]) exceeds target 0.900."
+          }
+        },
+        "in_distribution_ordinary_conformal": {
+          "levels": {
+            "50": {
+              "nominal": 0.5,
+              "empirical_coverage": 0.7683333333333333,
+              "wilson_ci_95": [
+                0.7482839742710837,
+                0.7872398076424033
+              ],
+              "mean_width": 0.0164848374012012,
+              "n_obs": 1800
+            },
+            "80": {
+              "nominal": 0.8,
+              "empirical_coverage": 0.9283333333333333,
+              "wilson_ci_95": [
+                0.9154831708666676,
+                0.9393591393927497
+              ],
+              "mean_width": 0.026289272721818798,
+              "n_obs": 1800
+            },
+            "90": {
+              "nominal": 0.9,
+              "empirical_coverage": 0.9794444444444445,
+              "wilson_ci_95": [
+                0.9717963725877055,
+                0.9850504675599951
+              ],
+              "mean_width": 0.03613074267867524,
+              "n_obs": 1800
+            },
+            "95": {
+              "nominal": 0.95,
+              "empirical_coverage": 0.9794444444444445,
+              "wilson_ci_95": [
+                0.9717963725877055,
+                0.9850504675599951
+              ],
+              "mean_width": 0.03613074267867524,
+              "n_obs": 1800
+            }
+          }
+        },
+        "out_of_distribution_extrapolation": {
+          "levels": {
+            "50": {
+              "nominal": 0.5,
+              "empirical_coverage": 0.795,
+              "miss_rate": 0.20499999999999996,
+              "wilson_ci_95": [
+                0.7745234846036966,
+                0.8140633702928741
+              ],
+              "mean_width": 0.0717466549482348,
+              "median_width": 0.0717135843755589,
+              "n_obs": 1600
+            },
+            "80": {
+              "nominal": 0.8,
+              "empirical_coverage": 0.87125,
+              "miss_rate": 0.12875000000000003,
+              "wilson_ci_95": [
+                0.8539454332578511,
+                0.8867761595569008
+              ],
+              "mean_width": 0.11094924018564269,
+              "median_width": 0.1093888582704343,
+              "n_obs": 1600
+            },
+            "90": {
+              "nominal": 0.9,
+              "empirical_coverage": 0.87625,
+              "miss_rate": 0.12375000000000003,
+              "wilson_ci_95": [
+                0.8592077650704394,
+                0.8914898761323901
+              ],
+              "mean_width": 0.14610802585179086,
+              "median_width": 0.1427920536719569,
+              "n_obs": 1600
+            },
+            "95": {
+              "nominal": 0.95,
+              "empirical_coverage": 0.87625,
+              "miss_rate": 0.12375000000000003,
+              "wilson_ci_95": [
+                0.8592077650704394,
+                0.8914898761323901
+              ],
+              "mean_width": 0.14610802585179086,
+              "median_width": 0.1427920536719569,
+              "n_obs": 1600
+            }
+          },
+          "acceptance": {
+            "status": "UNDER_COVERING",
+            "empirical_90": 0.87625,
+            "wilson_ci_90": [
+              0.8592077650704394,
+              0.8914898761323901
+            ],
+            "per_level": {
+              "50": {
+                "nominal": 0.5,
+                "empirical": 0.795,
+                "miss_rate": 0.20499999999999996,
+                "wilson_ci_95": [
+                  0.7745234846036966,
+                  0.8140633702928741
+                ],
+                "n_obs": 1600,
+                "nominal_within_ci": false
+              },
+              "80": {
+                "nominal": 0.8,
+                "empirical": 0.87125,
+                "miss_rate": 0.12875000000000003,
+                "wilson_ci_95": [
+                  0.8539454332578511,
+                  0.8867761595569008
+                ],
+                "n_obs": 1600,
+                "nominal_within_ci": false
+              },
+              "90": {
+                "nominal": 0.9,
+                "empirical": 0.87625,
+                "miss_rate": 0.12375000000000003,
+                "wilson_ci_95": [
+                  0.8592077650704394,
+                  0.8914898761323901
+                ],
+                "n_obs": 1600,
+                "nominal_within_ci": false
+              },
+              "95": {
+                "nominal": 0.95,
+                "empirical": 0.87625,
+                "miss_rate": 0.12375000000000003,
+                "wilson_ci_95": [
+                  0.8592077650704394,
+                  0.8914898761323901
+                ],
+                "n_obs": 1600,
+                "nominal_within_ci": false
+              }
+            },
+            "sharpness_ok": true,
+            "reason": "Empirical 90% coverage (0.876, CI=[0.859, 0.891]) is below target 0.900."
+          }
+        }
+      },
+      "0.05": {
+        "noise_level": 0.05,
+        "n_realizations": 100,
+        "n_cal_conditions": 20,
+        "small_cal_guard_status": "INSUFFICIENT_CALIBRATION_DATA",
+        "in_distribution_normalized_conformal": {
+          "levels": {
+            "50": {
+              "nominal": 0.5,
+              "empirical_coverage": 0.7622222222222222,
+              "miss_rate": 0.23777777777777775,
+              "wilson_ci_95": [
+                0.7420098046842559,
+                0.7813177834382409
+              ],
+              "mean_width": 0.07838095582659038,
+              "median_width": 0.07708833555714051,
+              "quantile_90_width": 0.09253180675016597,
+              "n_obs": 1800
+            },
+            "80": {
+              "nominal": 0.8,
+              "empirical_coverage": 0.92,
+              "miss_rate": 0.07999999999999996,
+              "wilson_ci_95": [
+                0.9065541347420442,
+                0.9316570021660228
+              ],
+              "mean_width": 0.1205730167933722,
+              "median_width": 0.11683276356623565,
+              "quantile_90_width": 0.1483310270007236,
+              "n_obs": 1800
+            },
+            "90": {
+              "nominal": 0.9,
+              "empirical_coverage": 0.975,
+              "miss_rate": 0.025000000000000022,
+              "wilson_ci_95": [
+                0.9667129868338499,
+                0.9812638941931305
+              ],
+              "mean_width": 0.1552540098804041,
+              "median_width": 0.15379402364504824,
+              "quantile_90_width": 0.19244778677703187,
+              "n_obs": 1800
+            },
+            "95": {
+              "nominal": 0.95,
+              "empirical_coverage": 0.975,
+              "miss_rate": 0.025000000000000022,
+              "wilson_ci_95": [
+                0.9667129868338499,
+                0.9812638941931305
+              ],
+              "mean_width": 0.1552540098804041,
+              "median_width": 0.15379402364504824,
+              "quantile_90_width": 0.19244778677703187,
+              "n_obs": 1800
+            }
+          },
+          "acceptance": {
+            "status": "OVER_COVERING",
+            "empirical_90": 0.975,
+            "wilson_ci_90": [
+              0.9667129868338499,
+              0.9812638941931305
+            ],
+            "per_level": {
+              "50": {
+                "nominal": 0.5,
+                "empirical": 0.7622222222222222,
+                "miss_rate": 0.23777777777777775,
+                "wilson_ci_95": [
+                  0.7420098046842559,
+                  0.7813177834382409
+                ],
+                "n_obs": 1800,
+                "nominal_within_ci": false
+              },
+              "80": {
+                "nominal": 0.8,
+                "empirical": 0.92,
+                "miss_rate": 0.07999999999999996,
+                "wilson_ci_95": [
+                  0.9065541347420442,
+                  0.9316570021660228
+                ],
+                "n_obs": 1800,
+                "nominal_within_ci": false
+              },
+              "90": {
+                "nominal": 0.9,
+                "empirical": 0.975,
+                "miss_rate": 0.025000000000000022,
+                "wilson_ci_95": [
+                  0.9667129868338499,
+                  0.9812638941931305
+                ],
+                "n_obs": 1800,
+                "nominal_within_ci": false
+              },
+              "95": {
+                "nominal": 0.95,
+                "empirical": 0.975,
+                "miss_rate": 0.025000000000000022,
+                "wilson_ci_95": [
+                  0.9667129868338499,
+                  0.9812638941931305
+                ],
+                "n_obs": 1800,
+                "nominal_within_ci": false
+              }
+            },
+            "sharpness_ok": true,
+            "reason": "Empirical 90% coverage (0.975, CI=[0.967, 0.981]) exceeds target 0.900."
+          }
+        },
+        "in_distribution_ordinary_conformal": {
+          "levels": {
+            "50": {
+              "nominal": 0.5,
+              "empirical_coverage": 0.7644444444444445,
+              "wilson_ci_95": [
+                0.744290669077996,
+                0.783471898604861
+              ],
+              "mean_width": 0.07830984691345089,
+              "n_obs": 1800
+            },
+            "80": {
+              "nominal": 0.8,
+              "empirical_coverage": 0.925,
+              "wilson_ci_95": [
+                0.9119063974160939,
+                0.9362834435027834
+              ],
+              "mean_width": 0.12079391410478714,
+              "n_obs": 1800
+            },
+            "90": {
+              "nominal": 0.9,
+              "empirical_coverage": 0.975,
+              "wilson_ci_95": [
+                0.9667129868338499,
+                0.9812638941931305
+              ],
+              "mean_width": 0.15534240998910817,
+              "n_obs": 1800
+            },
+            "95": {
+              "nominal": 0.95,
+              "empirical_coverage": 0.975,
+              "wilson_ci_95": [
+                0.9667129868338499,
+                0.9812638941931305
+              ],
+              "mean_width": 0.15534240998910817,
+              "n_obs": 1800
+            }
+          }
+        },
+        "out_of_distribution_extrapolation": {
+          "levels": {
+            "50": {
+              "nominal": 0.5,
+              "empirical_coverage": 0.765625,
+              "miss_rate": 0.234375,
+              "wilson_ci_95": [
+                0.7442475090766851,
+                0.7857300615399303
+              ],
+              "mean_width": 0.10873669272740048,
+              "median_width": 0.10719708242684298,
+              "n_obs": 1600
+            },
+            "80": {
+              "nominal": 0.8,
+              "empirical_coverage": 0.913125,
+              "miss_rate": 0.08687500000000004,
+              "wilson_ci_95": [
+                0.8983158817074608,
+                0.92595511635744
+              ],
+              "mean_width": 0.1672702448637365,
+              "median_width": 0.1619334295359287,
+              "n_obs": 1600
+            },
+            "90": {
+              "nominal": 0.9,
+              "empirical_coverage": 0.959375,
+              "miss_rate": 0.04062500000000002,
+              "wilson_ci_95": [
+                0.9485504705827926,
+                0.9679989750718246
+              ],
+              "mean_width": 0.2153991941007404,
+              "median_width": 0.21342514749201183,
+              "n_obs": 1600
+            },
+            "95": {
+              "nominal": 0.95,
+              "empirical_coverage": 0.959375,
+              "miss_rate": 0.04062500000000002,
+              "wilson_ci_95": [
+                0.9485504705827926,
+                0.9679989750718246
+              ],
+              "mean_width": 0.2153991941007404,
+              "median_width": 0.21342514749201183,
+              "n_obs": 1600
+            }
+          },
+          "acceptance": {
+            "status": "OVER_COVERING",
+            "empirical_90": 0.959375,
+            "wilson_ci_90": [
+              0.9485504705827926,
+              0.9679989750718246
+            ],
+            "per_level": {
+              "50": {
+                "nominal": 0.5,
+                "empirical": 0.765625,
+                "miss_rate": 0.234375,
+                "wilson_ci_95": [
+                  0.7442475090766851,
+                  0.7857300615399303
+                ],
+                "n_obs": 1600,
+                "nominal_within_ci": false
+              },
+              "80": {
+                "nominal": 0.8,
+                "empirical": 0.913125,
+                "miss_rate": 0.08687500000000004,
+                "wilson_ci_95": [
+                  0.8983158817074608,
+                  0.92595511635744
+                ],
+                "n_obs": 1600,
+                "nominal_within_ci": false
+              },
+              "90": {
+                "nominal": 0.9,
+                "empirical": 0.959375,
+                "miss_rate": 0.04062500000000002,
+                "wilson_ci_95": [
+                  0.9485504705827926,
+                  0.9679989750718246
+                ],
+                "n_obs": 1600,
+                "nominal_within_ci": false
+              },
+              "95": {
+                "nominal": 0.95,
+                "empirical": 0.959375,
+                "miss_rate": 0.04062500000000002,
+                "wilson_ci_95": [
+                  0.9485504705827926,
+                  0.9679989750718246
+                ],
+                "n_obs": 1600,
+                "nominal_within_ci": true
+              }
+            },
+            "sharpness_ok": true,
+            "reason": "Empirical 90% coverage (0.959, CI=[0.949, 0.968]) exceeds target 0.900."
+          }
+        }
+      }
+    },
+    "cross_conformal_id": {
+      "method": "cross_conformal",
+      "n_folds": 4,
+      "n_oof_conditions": 30,
+      "eval_split": "id_test_idx",
+      "levels": {
+        "50": {
+          "nominal": 0.5,
+          "empirical_coverage": 0.6666666666666666,
+          "wilson_ci_95": [
+            0.43749467295945105,
+            0.837212252491663
+          ],
+          "mean_width": 0.014446459819817277,
+          "n_eval": 18
+        },
+        "80": {
+          "nominal": 0.8,
+          "empirical_coverage": 0.9444444444444444,
+          "wilson_ci_95": [
+            0.7424269921812741,
+            0.990124809021697
+          ],
+          "mean_width": 0.020287575243480054,
+          "n_eval": 18
+        },
+        "90": {
+          "nominal": 0.9,
+          "empirical_coverage": 0.9444444444444444,
+          "wilson_ci_95": [
+            0.7424269921812741,
+            0.990124809021697
+          ],
+          "mean_width": 0.02279091751618552,
+          "n_eval": 18
+        },
+        "95": {
+          "nominal": 0.95,
+          "empirical_coverage": 1.0,
+          "wilson_ci_95": [
+            0.8241207763533425,
+            1.0
+          ],
+          "mean_width": 0.028506506156804386,
+          "n_eval": 18
+        }
+      }
+    },
+    "bootstrap_modes": {
+      "hierarchical": {
+        "term_frequencies": {
+          "1": 1.0,
+          "sigma": 1.0,
+          "theta": 1.0,
+          "theta*sigma": 1.0
+        },
+        "failure_rate": 0.0,
+        "a1_sd": 0.0788853787256884,
+        "a2_sd": 0.018616712387777654,
+        "a3_sd": 0.13099884663900782
+      },
+      "block": {
+        "term_frequencies": {
+          "1": 1.0,
+          "sigma": 1.0,
+          "theta": 1.0,
+          "theta*sigma": 1.0
+        },
+        "failure_rate": 0.0,
+        "a1_sd": 0.08890238534877883,
+        "a2_sd": 0.006457709552063262,
+        "a3_sd": 0.1019893458516195
+      },
+      "residual": {
+        "term_frequencies": {
+          "1": 1.0,
+          "sigma": 1.0,
+          "theta": 1.0,
+          "theta*sigma": 1.0
+        },
+        "failure_rate": 0.0,
+        "a1_sd": 0.10302005184724186,
+        "a2_sd": 0.005324442621767375,
+        "a3_sd": 0.06989127004142325
+      },
+      "parametric": {
+        "term_frequencies": {
+          "1": 1.0,
+          "sigma": 1.0,
+          "theta": 1.0,
+          "theta*sigma": 0.5
+        },
+        "failure_rate": 0.0,
+        "a1_sd": 0.036542522552915194,
+        "a2_sd": 0.016422409578079812,
+        "a3_sd": 0.05290306080355337
+      }
+    },
+    "interval_method_comparison": {
+      "note": "Parameter intervals (for coefficients a1, a2, a3) and prediction intervals (for observable I_d) estimate distinct statistical quantities and are evaluated in separate tables.",
+      "parameter_interval_table": [
+        {
+          "parameter": "a1",
+          "student_t_90": [
+            -0.6441076854011024,
+            -0.22899068604872874
+          ],
+          "bootstrap_quantile_90": [
+            -0.4899391329499787,
+            -0.3407556407092762
+          ],
+          "gaussian_90": [
+            -0.5663040870353047,
+            -0.3067942844145265
+          ],
+          "profile_likelihood_95": null
+        },
+        {
+          "parameter": "a2",
+          "student_t_90": [
+            0.31427088200701103,
+            0.4122372467384746
+          ],
+          "bootstrap_quantile_90": [
+            0.3462537996217643,
+            0.38437195268631147
+          ],
+          "gaussian_90": [
+            0.33263229747979434,
+            0.3938758312656913
+          ],
+          "profile_likelihood_95": null
+        },
+        {
+          "parameter": "a3",
+          "student_t_90": [
+            -0.5424324399610254,
+            0.14692025142306675
+          ],
+          "bootstrap_quantile_90": [
+            -0.34269295270790995,
+            -0.0675943250350493
+          ],
+          "gaussian_90": [
+            -0.41323002228961103,
+            0.017717833751652368
+          ],
+          "profile_likelihood_95": null
+        }
+      ],
+      "prediction_interval_table": {
+        "eval_split": "id_test_idx",
+        "ordinary_split_conformal": {
+          "50": {
+            "nominal": 0.5,
+            "q_hat": 0.007897840578575843,
+            "hits": 13,
+            "n_eval": 18,
+            "empirical_coverage": 0.7222222222222222,
+            "miss_rate": 0.2777777777777778,
+            "wilson_ci_95": [
+              0.4912734343970254,
+              0.8750024662044601
+            ],
+            "mean_width": 0.015795681157151686,
+            "median_width": 0.015795681157151686,
+            "quantile_90_width": 0.015795681157151686,
+            "width_to_signal_ratio": 0.024349755176174076
+          },
+          "80": {
+            "nominal": 0.8,
+            "q_hat": 0.00996011046021883,
+            "hits": 17,
+            "n_eval": 18,
+            "empirical_coverage": 0.9444444444444444,
+            "miss_rate": 0.05555555555555558,
+            "wilson_ci_95": [
+              0.7424269921812741,
+              0.990124809021697
+            ],
+            "mean_width": 0.01992022092043766,
+            "median_width": 0.01992022092043766,
+            "quantile_90_width": 0.01992022092043766,
+            "width_to_signal_ratio": 0.030707919313017064
+          },
+          "90": {
+            "nominal": 0.9,
+            "q_hat": 0.014343382830390938,
+            "hits": 17,
+            "n_eval": 18,
+            "empirical_coverage": 0.9444444444444444,
+            "miss_rate": 0.05555555555555558,
+            "wilson_ci_95": [
+              0.7424269921812741,
+              0.990124809021697
+            ],
+            "mean_width": 0.028686765660781877,
+            "median_width": 0.028686765660781877,
+            "quantile_90_width": 0.028686765660781877,
+            "width_to_signal_ratio": 0.044221943560822936
+          },
+          "95": {
+            "nominal": 0.95,
+            "q_hat": 0.014343382830390938,
+            "hits": 17,
+            "n_eval": 18,
+            "empirical_coverage": 0.9444444444444444,
+            "miss_rate": 0.05555555555555558,
+            "wilson_ci_95": [
+              0.7424269921812741,
+              0.990124809021697
+            ],
+            "mean_width": 0.028686765660781877,
+            "median_width": 0.028686765660781877,
+            "quantile_90_width": 0.028686765660781877,
+            "width_to_signal_ratio": 0.044221943560822936
+          }
+        },
+        "normalized_split_conformal": {
+          "50": {
+            "nominal": 0.5,
+            "q_hat": 1.163937575515405,
+            "hits": 13,
+            "n_eval": 18,
+            "empirical_coverage": 0.7222222222222222,
+            "miss_rate": 0.2777777777777778,
+            "wilson_ci_95": [
+              0.4912734343970254,
+              0.8750024662044601
+            ],
+            "mean_width": 0.016614512206247593,
+            "median_width": 0.015771666035130003,
+            "quantile_90_width": 0.019148243381902765,
+            "width_to_signal_ratio": 0.025612020182524103
+          },
+          "80": {
+            "nominal": 0.8,
+            "q_hat": 1.3810769377871805,
+            "hits": 15,
+            "n_eval": 18,
+            "empirical_coverage": 0.8333333333333334,
+            "miss_rate": 0.16666666666666663,
+            "wilson_ci_95": [
+              0.6077796189608428,
+              0.9416342319413856
+            ],
+            "mean_width": 0.019714046632158463,
+            "median_width": 0.018713962578237202,
+            "quantile_90_width": 0.022720460177747655,
+            "width_to_signal_ratio": 0.030390092345425522
+          },
+          "90": {
+            "nominal": 0.9,
+            "q_hat": 1.652963165990566,
+            "hits": 17,
+            "n_eval": 18,
+            "empirical_coverage": 0.9444444444444444,
+            "miss_rate": 0.05555555555555558,
+            "wilson_ci_95": [
+              0.7424269921812741,
+              0.990124809021697
+            ],
+            "mean_width": 0.02359505980006437,
+            "median_width": 0.02239809382460247,
+            "quantile_90_width": 0.02719333207340807,
+            "width_to_signal_ratio": 0.036372849248012776
+          },
+          "95": {
+            "nominal": 0.95,
+            "q_hat": 1.652963165990566,
+            "hits": 17,
+            "n_eval": 18,
+            "empirical_coverage": 0.9444444444444444,
+            "miss_rate": 0.05555555555555558,
+            "wilson_ci_95": [
+              0.7424269921812741,
+              0.990124809021697
+            ],
+            "mean_width": 0.02359505980006437,
+            "median_width": 0.02239809382460247,
+            "quantile_90_width": 0.02719333207340807,
+            "width_to_signal_ratio": 0.036372849248012776
+          }
+        },
+        "ensemble_gaussian_90": {
+          "empirical_coverage": 0.9444444444444444,
+          "mean_width": 0.023479300984311387
+        }
+      }
+    },
+    "uncertainty_audit": {
+      "categories": {
+        "measurement_uncertainty": "Known/estimated additive Gaussian observation noise sigma_obs = noise_level * scale; propagates into discovery residuals and conformal denominator floor.",
+        "parameter_uncertainty": "Estimated via bootstrap replicates + finite-sample Student-t(df=n-1) intervals and profile likelihood curvature around point estimates.",
+        "equation_structure_uncertainty": "Measured by term-inclusion probability across bootstrap replicates and multiple PySR seeds.",
+        "model_uncertainty": "Measured by distinct symbolic equation forms (form_counts) and cross-schedule spread (joint vs hybrid vs staged).",
+        "numerical_uncertainty": "Measured by Picard fixed-point convergence residual and mesh-refinement discrepancy vs IndependentSiCSolver.",
+        "prediction_uncertainty": "Out-of-sample conformal intervals on observables (current_id) calibrated on strictly disjoint cal_idx/val_idx."
+      },
+      "double_counting_prevention": "Split conformal nonconformity scores |y - y_hat| / sqrt(sigma_ens^2 + sigma_noise^2) normalize out ensemble + noise scale rather than adding parameter and prediction intervals arithmetically. Parameter intervals are never reported as observable prediction intervals."
+    }
+  },
+  "work_package_b_robustness": {
+    "noise_sweep": [
+      {
+        "noise_level": 0.0,
+        "n_seeds": 2,
+        "schedule": "joint",
+        "precision_mean": 1.0,
+        "recall_mean": 1.0,
+        "coeff_rel_err_mean": {
+          "a1": 0.009389362550541088,
+          "a2": 0.02665174196363672,
+          "a3": 0.3437997469821489
+        },
+        "mean_complexity": 4.0,
+        "train_nrmse_mean": 0.0011242722720469322,
+        "unseen_nrmse_mean": 0.0011263579896874005,
+        "failure_rate": 0.0,
+        "identifiability_statuses": [
+          "Identifiable",
+          "Identifiable"
+        ],
+        "calibration_status": "OVER_COVERING"
+      },
+      {
+        "noise_level": 0.005,
+        "n_seeds": 2,
+        "schedule": "joint",
+        "precision_mean": 1.0,
+        "recall_mean": 1.0,
+        "coeff_rel_err_mean": {
+          "a1": 0.1980645851426462,
+          "a2": 0.04697392738193965,
+          "a3": 0.7792469225696663
+        },
+        "mean_complexity": 4.0,
+        "train_nrmse_mean": 0.005401010027006653,
+        "unseen_nrmse_mean": 0.006386167724098593,
+        "failure_rate": 0.0,
+        "identifiability_statuses": [
+          "Partially identifiable",
+          "Partially identifiable"
+        ],
+        "calibration_status": "OVER_COVERING"
+      },
+      {
+        "noise_level": 0.01,
+        "n_seeds": 2,
+        "schedule": "joint",
+        "precision_mean": 1.0,
+        "recall_mean": 0.75,
+        "coeff_rel_err_mean": {
+          "a1": 0.1704299600987195,
+          "a2": 0.07689822820617016,
+          "a3": 1.5176425014042665
+        },
+        "mean_complexity": 3.0,
+        "train_nrmse_mean": 0.004139110132007865,
+        "unseen_nrmse_mean": 0.005311909712693685,
+        "failure_rate": 0.0,
+        "identifiability_statuses": [
+          "Partially identifiable",
+          "Partially identifiable"
+        ],
+        "calibration_status": "UNDER_COVERING"
+      },
+      {
+        "noise_level": 0.02,
+        "n_seeds": 2,
+        "schedule": "joint",
+        "precision_mean": 1.0,
+        "recall_mean": 1.0,
+        "coeff_rel_err_mean": {
+          "a1": 0.10062076633759995,
+          "a2": 0.05986007887286633,
+          "a3": 1.6440308975879878
+        },
+        "mean_complexity": 4.0,
+        "train_nrmse_mean": 0.005186048340349366,
+        "unseen_nrmse_mean": 0.006965790318815854,
+        "failure_rate": 0.0,
+        "identifiability_statuses": [
+          "Partially identifiable",
+          "Partially identifiable"
+        ],
+        "calibration_status": "UNDER_COVERING"
+      },
+      {
+        "noise_level": 0.05,
+        "n_seeds": 2,
+        "schedule": "joint",
+        "precision_mean": 1.0,
+        "recall_mean": 1.0,
+        "coeff_rel_err_mean": {
+          "a1": 0.3196949316987915,
+          "a2": 0.07314272702488364,
+          "a3": 1.9583584817329907
+        },
+        "mean_complexity": 4.0,
+        "train_nrmse_mean": 0.011022027830602781,
+        "unseen_nrmse_mean": 0.018527581687496263,
+        "failure_rate": 0.0,
+        "identifiability_statuses": [
+          "Partially identifiable",
+          "Partially identifiable"
+        ],
+        "calibration_status": "OVER_COVERING"
+      },
+      {
+        "noise_level": 0.1,
+        "n_seeds": 2,
+        "schedule": "joint",
+        "precision_mean": 0.9,
+        "recall_mean": 1.0,
+        "coeff_rel_err_mean": {
+          "a1": 0.23653871374693256,
+          "a2": 0.3569674739064796,
+          "a3": 3.0613589989576733
+        },
+        "mean_complexity": 4.5,
+        "train_nrmse_mean": 0.018597857110911928,
+        "unseen_nrmse_mean": 0.01294491979008184,
+        "failure_rate": 0.0,
+        "identifiability_statuses": [
+          "Partially identifiable",
+          "Partially identifiable"
+        ],
+        "calibration_status": "OVER_COVERING"
+      }
+    ],
+    "sensor_sparsity_and_placement": [
+      {
+        "config_label": "dense_6",
+        "layout": "spread",
+        "n_sensors": 6,
+        "coeffs": {
+          "a1": -0.5801911647267893,
+          "a2": 0.36185124820235287,
+          "a3": -0.21414722410061118
+        },
+        "coeff_rel_errors": {
+          "a1": 0.28931369939286516,
+          "a2": 0.0338607091495797,
+          "a3": 0.7845602008384266
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "test_nrmse": 0.008147623288608276,
+        "identifiability_status": "Partially identifiable",
+        "condition_number": 1463.9276143131074,
+        "insufficient_information": true
+      },
+      {
+        "config_label": "moderate_4",
+        "layout": "spread",
+        "n_sensors": 4,
+        "coeffs": {
+          "a1": -0.601436598818215,
+          "a2": 0.3488863872952358,
+          "a3": -0.16610217986935588
+        },
+        "coeff_rel_errors": {
+          "a1": 0.3365257751515888,
+          "a2": 0.0031817505850405075,
+          "a3": 0.3841848322446324
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "test_nrmse": 0.015035204100871374,
+        "identifiability_status": "Partially identifiable",
+        "condition_number": 1393.6390163603262,
+        "insufficient_information": true
+      },
+      {
+        "config_label": "sparse_2",
+        "layout": "spread",
+        "n_sensors": 2,
+        "coeffs": {
+          "a1": -0.4672894203083936,
+          "a2": 0.34486167031399767,
+          "a3": -0.09912869508143267
+        },
+        "coeff_rel_errors": {
+          "a1": 0.03842093401865242,
+          "a2": 0.014680941960006594,
+          "a3": 0.17392754098806107
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "test_nrmse": 0.005059025391360423,
+        "identifiability_status": "Partially identifiable",
+        "condition_number": 1365.7274279611106,
+        "insufficient_information": true
+      },
+      {
+        "config_label": "poor_top_only_2",
+        "layout": "top_only",
+        "n_sensors": 2,
+        "coeffs": {
+          "a1": -0.4672894203083936,
+          "a2": 0.34486167031399767,
+          "a3": -0.09912869508143267
+        },
+        "coeff_rel_errors": {
+          "a1": 0.03842093401865242,
+          "a2": 0.014680941960006594,
+          "a3": 0.17392754098806107
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "test_nrmse": 0.005059025391360423,
+        "identifiability_status": "Partially identifiable",
+        "condition_number": 1365.7274279611106,
+        "insufficient_information": true
+      },
+      {
+        "config_label": "oed_disagreement_3",
+        "layout": "oed",
+        "n_sensors": 3,
+        "coeffs": {
+          "a1": -0.47227878276845986,
+          "a2": 0.3200144867213875,
+          "a3": 0.01260187565261513
+        },
+        "coeff_rel_errors": {
+          "a1": 0.04950840615213299,
+          "a2": 0.08567289508174997,
+          "a3": 1.1050156304384595
+        },
+        "precision": 1.0,
+        "recall": 0.75,
+        "test_nrmse": 0.017334193240232054,
+        "identifiability_status": "Partially identifiable",
+        "condition_number": 1282.5358519008776,
+        "insufficient_information": true
+      }
+    ],
+    "good_fit_wrong_equation_suite": [
+      {
+        "scenario": "missing_stress_terms_thermal_decoy",
+        "good_fit_wrong_equation": true,
+        "train_nrmse": 0.014609552261866452,
+        "unseen_nrmse": 0.0719401251343248,
+        "precision": 1.0,
+        "recall": 0.5,
+        "recovered_expr": "1.0 - 1.2252*theta",
+        "note": "Low training error without mechanical excitation hides missing stress coupling."
+      },
+      {
+        "scenario": "passive_confounding",
+        "good_fit_wrong_equation": true,
+        "identifiability_status": "Partially identifiable",
+        "condition_number": 1497.3099574557984,
+        "note": "Confounded passive dataset cannot separate stress from temperature coefficients."
+      },
+      {
+        "scenario": "high_noise_hides_interaction",
+        "good_fit_wrong_equation": false,
+        "train_nrmse": 0.0256382299852841,
+        "unseen_nrmse": 0.10827837440294646,
+        "precision": 1.0,
+        "recall": 1.0,
+        "a3_rel_error": 3.7043966056156017,
+        "recovered_expr": "0.3228*sigma*theta + 0.2202*sigma - 0.9441*theta + 1.0347"
+      },
+      {
+        "scenario": "over_complex_quadratic_overfit",
+        "good_fit_wrong_equation": true,
+        "precision": 0.8,
+        "recall": 1.0,
+        "complexity_terms": 5,
+        "recovered_expr": "0.1722*sigma*theta + 0.2771*sigma - 0.0005*theta**2 - 0.6287*theta + 1.0129"
+      }
+    ],
+    "cross_method_comparison": [
+      {
+        "schedule": "joint",
+        "stlsq_expr": "-0.1024*sigma*theta + 0.341*sigma - 0.4917*theta + 1.0047",
+        "pysr_expr": null,
+        "precision": 1.0,
+        "recall": 1.0,
+        "coeff_rel_errors": {
+          "a1": 0.05054036165369566,
+          "a2": 0.009335565207110479,
+          "a3": 0.4141885971725939
+        },
+        "complexity": 4,
+        "train_nrmse": 0.0044996245538917595,
+        "id_test_nrmse": 0.004843941478131753,
+        "ood_test_nrmse": 0.05728838082262747,
+        "runtime_s": 15.706348499996238,
+        "failed": false
+      },
+      {
+        "schedule": "hybrid",
+        "stlsq_expr": "-0.1979*sigma*theta + 0.352*sigma - 0.5591*theta + 1.011",
+        "pysr_expr": null,
+        "precision": 1.0,
+        "recall": 1.0,
+        "coeff_rel_errors": {
+          "a1": 0.22942583052343918,
+          "a2": 0.03198395753385874,
+          "a3": 0.5441484067246023
+        },
+        "complexity": 4,
+        "train_nrmse": 0.006756602246605848,
+        "id_test_nrmse": 0.007067749437460495,
+        "ood_test_nrmse": 0.050389450939871024,
+        "runtime_s": 18.49908329999016,
+        "failed": false
+      },
+      {
+        "schedule": "staged",
+        "stlsq_expr": "-1.0191*sigma*theta + 0.3886*sigma + 0.0301*theta**2 - 1.2452*theta + 1.0478",
+        "pysr_expr": null,
+        "precision": 0.8,
+        "recall": 1.0,
+        "coeff_rel_errors": {
+          "a1": 1.9672463190141136,
+          "a2": 0.05513832077860128,
+          "a3": 7.864271261563225
+        },
+        "complexity": 5,
+        "train_nrmse": 0.030891226431631006,
+        "id_test_nrmse": 0.03579511388891995,
+        "ood_test_nrmse": 0.6334174291667228,
+        "runtime_s": 18.865156100000604,
+        "failed": false
+      }
+    ]
+  },
+  "work_package_c_level3": {
+    "real_data_validated": false,
+    "raw_sha256": "eab853cf1e5d903f6549c6f09639f6b38e8bec93f49e3e880ddf22baf8be4410",
+    "n_rows": 4,
+    "n_accepted": 4,
+    "n_rejected": 0,
+    "missing_observations_count": 0,
+    "rejected_rows": [],
+    "split_counts": {
+      "train": 1,
+      "calibration": 0,
+      "val": 0,
+      "test": 1
+    },
+    "split_leakage_detected": false,
+    "channels_present": [
+      "I",
+      "T",
+      "U"
+    ],
+    "modality_coverage": {
+      "electrical": true,
+      "thermal": true,
+      "mechanical": true
+    },
+    "untestable_couplings": [],
+    "processing_log": [
+      "Loaded immutable source CSV (471 bytes, sha256=eab853cf1e5d...)",
+      "Accepted 4/4 rows; rejected=0; missing=0."
+    ],
+    "is_synthetic_template": true,
+    "validation_statuses": {
+      "dataset_available": true,
+      "dataset_schema_valid": true,
+      "dataset_provenance_verified": false,
+      "device_metadata_complete": false,
+      "calibration_data_available": false,
+      "independent_validation_data_available": true,
+      "model_evaluation_completed": false,
+      "experimental_validation_accepted": false
+    },
+    "status": "Synthetic template CSV only (no real hardware measurements)."
+  },
+  "work_package_d_oed": {
+    "top_candidates": [
+      {
+        "label": "Add displacement + stress-coupled sweep (12V, clamped+35MPa)",
+        "kind": "add_displacement",
+        "recommended_conditions": {
+          "vds_V": 12.0,
+          "vgs_V": 12.0,
+          "tamb_K": 330.0,
+          "side_mode": "clamped",
+          "top_traction_MPa": 35.0
+        },
+        "target_parameters": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "d_opt_gain": 5.692105630523399,
+        "a_opt_reduction": 0.06967923241717122,
+        "e_opt_gain": 39.582748139240955,
+        "expected_uncertainty_change": 0.8968261537653028,
+        "discrimination_score": 0.12913328924020354,
+        "reason": "Predicted D-opt gain=5.692, max rel-SE change=+0.897, model discrimination=0.1291 targeting ['a1', 'a2', 'a3']."
+      },
+      {
+        "label": "Change voltage (14V, Tamb=300K, free)",
+        "kind": "change_voltage",
+        "recommended_conditions": {
+          "vds_V": 14.0,
+          "vgs_V": 12.0,
+          "tamb_K": 300.0,
+          "side_mode": "free",
+          "top_traction_MPa": 0.0
+        },
+        "target_parameters": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "d_opt_gain": 5.309050776705659,
+        "a_opt_reduction": 0.07016407217305282,
+        "e_opt_gain": 34.128294041922466,
+        "expected_uncertainty_change": 0.8893252835727226,
+        "discrimination_score": 0.012915275593631228,
+        "reason": "Predicted D-opt gain=5.309, max rel-SE change=+0.889, model discrimination=0.0129 targeting ['a1', 'a2', 'a3']."
+      },
+      {
+        "label": "Add temperature sensor at max disagreement node",
+        "kind": "add_sensor",
+        "recommended_conditions": {
+          "vds_V": 12.0,
+          "vgs_V": 12.0,
+          "tamb_K": 320.0,
+          "side_mode": "free",
+          "top_traction_MPa": 0.0
+        },
+        "target_parameters": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "d_opt_gain": 5.1722374570972125,
+        "a_opt_reduction": 0.06916901867932147,
+        "e_opt_gain": 32.50014442483051,
+        "expected_uncertainty_change": 0.8431888647358359,
+        "discrimination_score": 0.01801089684233905,
+        "reason": "Predicted D-opt gain=5.172, max rel-SE change=+0.843, model discrimination=0.0180 targeting ['a1', 'a2', 'a3']."
+      },
+      {
+        "label": "Change ambient T (8V, Tamb=370K, free)",
+        "kind": "change_ambient",
+        "recommended_conditions": {
+          "vds_V": 8.0,
+          "vgs_V": 12.0,
+          "tamb_K": 370.0,
+          "side_mode": "free",
+          "top_traction_MPa": 0.0
+        },
+        "target_parameters": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "d_opt_gain": 3.898242371682967,
+        "a_opt_reduction": 0.0525488028568764,
+        "e_opt_gain": 13.279273461073506,
+        "expected_uncertainty_change": 0.46102392865998265,
+        "discrimination_score": 0.041825505756964886,
+        "reason": "Predicted D-opt gain=3.898, max rel-SE change=+0.461, model discrimination=0.0418 targeting ['a1', 'a2', 'a3']."
+      },
+      {
+        "label": "Change mechanical constraint (10V, Tamb=300K, clamped+50MPa)",
+        "kind": "change_mechanical",
+        "recommended_conditions": {
+          "vds_V": 10.0,
+          "vgs_V": 12.0,
+          "tamb_K": 300.0,
+          "side_mode": "clamped",
+          "top_traction_MPa": 50.0
+        },
+        "target_parameters": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "d_opt_gain": 2.956336350735528,
+        "a_opt_reduction": 0.068938727509766,
+        "e_opt_gain": 54.6170227254173,
+        "expected_uncertainty_change": 1.198707531449252,
+        "discrimination_score": 0.005819237269847216,
+        "reason": "Predicted D-opt gain=2.956, max rel-SE change=+1.199, model discrimination=0.0058 targeting ['a1', 'a2', 'a3']."
+      }
+    ],
+    "policy_comparison": {
+      "policies": {
+        "D-optimal": {
+          "order": [
+            11,
+            10,
+            15,
+            9,
+            14,
+            7,
+            8,
+            13,
+            5,
+            4,
+            6,
+            2,
+            1,
+            0,
+            3,
+            12
+          ],
+          "max_rel_se_curve": [
+            0.7037528486918352,
+            0.15810416586642034,
+            0.15488178088603896,
+            0.12291064071530315,
+            0.1149110510145783,
+            0.10745300813911215,
+            0.10712971107015694,
+            0.10659994948098359,
+            0.10631307258406116,
+            0.10490141951996833,
+            0.10374899482880752,
+            0.10371373987236865,
+            0.10358398875553602,
+            0.1034500223405395,
+            0.1033228545503374,
+            0.10328523822489992
+          ],
+          "n_to_target": 2
+        },
+        "A-optimal": {
+          "order": [
+            11,
+            10,
+            15,
+            9,
+            7,
+            14,
+            4,
+            6,
+            8,
+            13,
+            5,
+            0,
+            1,
+            3,
+            2,
+            12
+          ],
+          "max_rel_se_curve": [
+            0.7037528486918352,
+            0.15810416586642034,
+            0.15488178088603896,
+            0.12291064071530315,
+            0.11373780826231665,
+            0.10745300813911215,
+            0.1059896121387464,
+            0.10480645597628653,
+            0.10448634018692525,
+            0.10399316833244403,
+            0.10374899482880746,
+            0.10361426937365666,
+            0.10348481398722371,
+            0.10335744267862544,
+            0.10332285455033725,
+            0.10328523822489989
+          ],
+          "n_to_target": 2
+        },
+        "model_discrimination": {
+          "order": [
+            15,
+            11,
+            8,
+            10,
+            13,
+            5,
+            14,
+            7,
+            9,
+            2,
+            4,
+            6,
+            1,
+            0,
+            3,
+            12
+          ],
+          "max_rel_se_curve": [
+            1.9561183216236981,
+            0.47078784455115347,
+            0.32099813244210856,
+            0.1531171159046732,
+            0.15120627928057698,
+            0.14937766371899638,
+            0.13665399994916577,
+            0.12295305506553451,
+            0.10631307258406074,
+            0.10627297266867666,
+            0.10486430541679943,
+            0.1037137398723681,
+            0.10358398875553576,
+            0.10345002234053914,
+            0.10332285455033677,
+            0.10328523822489977
+          ],
+          "n_to_target": 4
+        },
+        "random": {
+          "order": [
+            12,
+            13,
+            14,
+            11,
+            0,
+            4,
+            2,
+            7,
+            6,
+            15,
+            3,
+            10,
+            5,
+            8,
+            1,
+            9
+          ],
+          "max_rel_se_curve": [
+            377.1718012035918,
+            6.863281380523421,
+            0.9965720424850969,
+            0.3053643559484185,
+            0.3007636460426239,
+            0.25828165439505224,
+            0.25635637174893044,
+            0.16993423596349497,
+            0.1618978006333391,
+            0.1541390810232817,
+            0.15361809345634952,
+            0.11917759328703474,
+            0.11852913419393421,
+            0.11802248707933498,
+            0.11781754863042601,
+            0.10328523822489959
+          ],
+          "n_to_target": 8
+        },
+        "grid": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "max_rel_se_curve": [
+            229.51590837294833,
+            7.005059501579656,
+            2.0166361698301136,
+            1.6840392964470932,
+            1.3185365491889214,
+            0.7201212660668169,
+            0.6119589541436014,
+            0.49803124702170914,
+            0.2774949133291323,
+            0.22427599673189233,
+            0.2086303601050658,
+            0.11193344708741886,
+            0.11188072963703927,
+            0.10974087104465047,
+            0.10393943181812504,
+            0.10328523822490036
+          ],
+          "n_to_target": 10
+        },
+        "passive": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "max_rel_se_curve": [
+            229.51590837294833,
+            7.005059501579656,
+            2.0166361698301136,
+            1.6840392964470932,
+            1.3185365491889214,
+            0.7201212660668169,
+            0.6119589541436014,
+            0.49803124702170914,
+            0.2774949133291323,
+            0.22427599673189233,
+            0.2086303601050658,
+            0.11193344708741886
+          ],
+          "n_to_target": 10
+        }
+      },
+      "failure_case_passive_10pct_max_rel_se": 1.1193344707654427,
+      "failure_case_identifiable": false
+    },
+    "closed_loop_history": [
+      {
+        "iteration": 0,
+        "n_experiments": 3,
+        "n_sensors": 4,
+        "coeffs": {
+          "a1": -0.49239179863384414,
+          "a2": 0.359073782519079,
+          "a3": -0.40809827060242565
+        },
+        "expr": "-0.4083*sigma*theta + 0.3602*sigma - 0.4966*theta + 1.0004",
+        "pysr_expr": null,
+        "overall_identifiability": "Partially identifiable",
+        "term_status": {
+          "a1": "Partially identifiable",
+          "a2": "Identifiable",
+          "a3": "Non-identifiable"
+        },
+        "condition_number": 3521.6400777710955,
+        "cramer_rao_se": {
+          "a1": 0.11456895045604382,
+          "a2": 0.06222284044855811,
+          "a3": 0.31133439205302155
+        },
+        "max_rel_se": 0.7628907409811774,
+        "recommended_next": "Add displacement + stress-coupled sweep (12V, clamped+35MPa)",
+        "stop_reason": null
+      },
+      {
+        "iteration": 1,
+        "n_experiments": 4,
+        "n_sensors": 4,
+        "coeffs": {
+          "a1": -0.3338775718567651,
+          "a2": 0.44615439544720537,
+          "a3": -0.5382936057548448
+        },
+        "expr": "-0.5376*sigma*theta + 0.445*sigma - 0.33*theta + 0.9984",
+        "pysr_expr": null,
+        "overall_identifiability": "Non-identifiable",
+        "term_status": {
+          "a1": "Identifiable",
+          "a2": "Identifiable",
+          "a3": "Partially identifiable"
+        },
+        "condition_number": 11224.454367776183,
+        "cramer_rao_se": {
+          "a1": 0.03596344918574692,
+          "a2": 0.032597691067656163,
+          "a3": 0.15242551840299742
+        },
+        "max_rel_se": 0.28316427461413435,
+        "recommended_next": "Change ambient T (8V, Tamb=370K, free)",
+        "stop_reason": null
+      },
+      {
+        "iteration": 2,
+        "n_experiments": 5,
+        "n_sensors": 4,
+        "coeffs": {
+          "a1": -0.5649379063682917,
+          "a2": 0.37184837039796614,
+          "a3": -0.25304112263928874
+        },
+        "expr": "-0.2547*sigma*theta + 0.3577*sigma - 0.5649*theta + 1.0046",
+        "pysr_expr": null,
+        "overall_identifiability": "Identifiable",
+        "term_status": {
+          "a1": "Identifiable",
+          "a2": "Identifiable",
+          "a3": "Identifiable"
+        },
+        "condition_number": 929.7263606675954,
+        "cramer_rao_se": {
+          "a1": 0.013041307795146359,
+          "a2": 0.007976049141003907,
+          "a3": 0.04332618118901482
+        },
+        "max_rel_se": 0.17122189759953163,
+        "recommended_next": null,
+        "stop_reason": "converged_identifiable"
+      }
+    ]
+  },
+  "work_package_e_device": {
+    "parameter_sensitivity": {
+      "note": "Normalized finite-difference sensitivity d(log Y)/d(log X) around nominal 4H-SiC operating point; local correlation != universal causality.",
+      "baseline_observables": {
+        "current_id_nd": 0.6587582294496164,
+        "peak_theta_nd": 0.17675745317937708,
+        "max_abs_sigma_h_nd": 1.2848975555157807
+      },
+      "sensitivities": [
+        {
+          "parameter": "electron_mobility",
+          "category": "material",
+          "baseline_value": 950.0,
+          "norm_sens_current_id": 0.8711930442356,
+          "norm_sens_peak_theta": 0.5671334954945337,
+          "norm_sens_peak_sigma_h": 0.5472204857442463
+        },
+        {
+          "parameter": "drift_doping_cm3",
+          "category": "doping",
+          "baseline_value": 1e+16,
+          "norm_sens_current_id": 0.7508214961297427,
+          "norm_sens_peak_theta": 0.6157591232314962,
+          "norm_sens_peak_sigma_h": 0.48067873369994235
+        },
+        {
+          "parameter": "cell_pitch_um",
+          "category": "geometry",
+          "baseline_value": 20.0,
+          "norm_sens_current_id": 0.7169318564280014,
+          "norm_sens_peak_theta": 0.0016477699099195415,
+          "norm_sens_peak_sigma_h": 0.878875950955896
+        },
+        {
+          "parameter": "drift_thickness_um",
+          "category": "geometry",
+          "baseline_value": 20.0,
+          "norm_sens_current_id": -0.7168523373592278,
+          "norm_sens_peak_theta": -0.0013304802111463827,
+          "norm_sens_peak_sigma_h": -0.8820198088154727
+        },
+        {
+          "parameter": "biot_heatsink",
+          "category": "thermal_bc",
+          "baseline_value": 0.6,
+          "norm_sens_current_id": 0.018987840905194696,
+          "norm_sens_peak_theta": -0.024572382940095814,
+          "norm_sens_peak_sigma_h": -0.10873685608304787
+        },
+        {
+          "parameter": "thermal_conductivity",
+          "category": "material",
+          "baseline_value": 370.0,
+          "norm_sens_current_id": 0.002154190683917006,
+          "norm_sens_peak_theta": -0.14305582680509138,
+          "norm_sens_peak_sigma_h": 0.042653506662208324
+        },
+        {
+          "parameter": "channel_width_frac",
+          "category": "geometry",
+          "baseline_value": 0.45,
+          "norm_sens_current_id": 0.0,
+          "norm_sens_peak_theta": 0.0,
+          "norm_sens_peak_sigma_h": 0.0
+        }
+      ]
+    },
+    "field_coordinate_alignment": {
+      "valid": true,
+      "field_shape": [
+        2,
+        7,
+        7
+      ],
+      "x_range_um": [
+        0.0,
+        20.0
+      ],
+      "y_range_um": [
+        0.0,
+        20.0
+      ],
+      "channel_extent_um": {
+        "max_x_um": 6.666666666666666,
+        "expected_limit_um": 9.0,
+        "min_y_um": 20.0,
+        "expected_floor_um": 17.0
+      },
+      "shape_ok": true,
+      "axes_monotonic": true,
+      "channel_bounds_ok": true
+    }
+  },
+  "plots": [
+    "results_phase3\\plots\\reliability_diagram.png",
+    "results_phase3\\plots\\coverage_vs_width.png",
+    "results_phase3\\plots\\discovery_noise_robustness.png"
+  ]
+}
