@@ -938,3 +938,11 @@ th {
   padding: 8px 11px;
   font-size: 13px;
 }
+.lab-results-grid, .lab-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+.lab-equation { overflow-x: auto; padding: 16px 0; font-size: 1.25rem; color: #8fe2cb; }
+.lab-summary-grid .result b { display: block; margin-top: 10px; font-size: 1.2rem; }
+.region-thermal-grid { display: grid; width: min(100%, 640px); aspect-ratio: 1; border: 1px solid #6d7884; margin: 16px auto; }
+.region-thermal-grid button { border: 1px solid rgba(255,255,255,.13); border-radius: 0; min-width: 0; min-height: 0; padding: 0; cursor: crosshair; }
+.region-thermal-grid button.selected { outline: 1px solid rgba(255,255,255,.35); outline-offset: -1px; }
+.thermal-legend { display: flex; align-items: center; gap: 10px; width: min(100%, 640px); margin: auto; }
+.thermal-legend div { flex: 1; height: 12px; background: linear-gradient(90deg, rgb(18,9,48), rgb(87,18,95), rgb(188,45,62), rgb(244,113,34), rgb(252,211,72), rgb(255,250,190)); }

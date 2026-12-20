@@ -1,8 +1,62 @@
 import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import katex from "katex";
+import "katex/dist/katex.min.css";
 import { Minus, Plus, Maximize, Layers3, Play, Download, Cpu } from "lucide-react";
 import { Device, getDeviceLayers, getDeviceSpec, type BlueprintData } from "./Device";
 import { request, download, useDeviceDetail, useSchema } from "./api";
-import type { Run } from "./contracts";
+import type { DiscoveryResult, Run } from "./contracts";
+
+function Equation({ expression, stressSymbol = "\\sigma_{xx}" }: { expression?: string; stressSymbol?: string }) {
+  if (!expression) return <span>Not provided by this result.</span>;
+  const latex = expression.replace(/\*\*/g, "^").replace(/\*/g, " \\cdot ").replace(/theta/g, "\\theta").replace(/sigma/g, stressSymbol);
+  return <div className="lab-equation" dangerouslySetInnerHTML={{ __html: katex.renderToString(`\\frac{\\mu}{\\mu_0} = ${latex}`, { throwOnError: false, output: "html" }) }} />;
+}
+
+function range(values: number[]): [number, number] | null {
+  const finite = values.filter(Number.isFinite);
+  return finite.length ? [Math.min(...finite), Math.max(...finite)] : null;
+}
+
+function RegionThermal({ run }: { run: Run }) {
+  const [frame, setFrame] = useState(0);
+  const [selected, setSelected] = useState(0);
+  const map = run.region_map;
+  if (!map || !run.x_coords_um?.length || !run.y_coords_um?.length || map.length !== run.fields[0]?.[1]?.length || map[0]?.length !== run.fields[0]?.[1]?.[0]?.length) {
+    return <section className="panel inset"><h3>Region-resolved thermal analysis</h3><p role="status">Unavailable for this standalone synthetic run: the solver response has no cell-to-region map. The raw temperature field below is a computational grid, not temperatures assigned to the illustrated device layers.</p></section>;
+  }
+  const frames = run.fields;
+  const index = Math.min(frame, frames.length - 1);
+  const field = frames[index][1];
+  const all = frames.flatMap((step) => step[1].flat());
+  const global = range(all)!;
+  const names = ["Non-channel subdomain (drift proxy)", "Channel computational subdomain"];
+  const rows = [0, 1].map((id) => {
+    const vals = field.flatMap((row, y) => row.filter((_, x) => map[y][x] === id));
+    const limits = range(vals);
+    return { id, name: names[id], count: vals.length, min: limits?.[0], max: limits?.[1], mean: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : undefined };
+  });
+  const color = (v: number) => {
+    const t = Math.max(0, Math.min(1, (v - global[0]) / (global[1] - global[0] || 1)));
+    const stops = [[18, 9, 48], [87, 18, 95], [188, 45, 62], [244, 113, 34], [252, 211, 72], [255, 250, 190]];
+    const p = t * (stops.length - 1), a = stops[Math.floor(p)], b = stops[Math.min(stops.length - 1, Math.ceil(p))], f = p - Math.floor(p);
+    return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(",")})`;
+  };
+  const selectedRow = rows[selected];
+  return <section className="panel inset">
+    <small>GEOMETRY-AWARE DESIGN BRIDGE · SYNTHETIC · {run.id}</small>
+    <h3>Region-resolved thermal analysis</h3>
+    <p>Only the channel mask and its non-channel complement are resolved. Drain contact, N+ substrate, P-body, N+ source, gate oxide, gate electrode, and source contact: <b>Not resolved by current solver</b>. The non-channel cells are a drift proxy, not a separately meshed N− drift material layer. Colors use one fixed scale across all frames of this run. Each square is an original numerical cell.</p>
+    <label>Solver time · {run.time[index]?.toPrecision(3)} (nondimensional)<input type="range" min="0" max={frames.length - 1} value={index} onChange={(e) => setFrame(+e.target.value)} /></label>
+    <div className="region-thermal-grid" style={{ gridTemplateColumns: `repeat(${field[0].length}, 1fr)` }}>
+      {field.map((row, y) => row.map((value, x) => <button key={`${y}-${x}`} type="button" className={map[y][x] === selected ? "selected" : ""} style={{ background: color(value) }} title={`${names[map[y][x]]}; θ=${value.toPrecision(5)}; x=${run.x_coords_um![x].toPrecision(4)} µm, y=${run.y_coords_um![y].toPrecision(4)} µm`} aria-label={`${names[map[y][x]]}, temperature rise ${value.toPrecision(4)}`} onClick={() => setSelected(map[y][x])} />))}
+    </div>
+    <div className="thermal-legend"><span>{global[0].toPrecision(4)}</span><div /><span>{global[1].toPrecision(4)}</span></div>
+    <p>Shared color scale: nondimensional temperature rise θ=(T−T₀)/T₀. Hottest resolved subdomain: {rows[0].max! >= rows[1].max! ? rows[0].name : rows[1].name}. Coolest resolved subdomain: {rows[0].min! <= rows[1].min! ? rows[0].name : rows[1].name}.</p>
+    <table><thead><tr><th>Resolved subdomain</th><th>Cells</th><th>Min θ</th><th>Mean θ</th><th>Max θ</th></tr></thead><tbody>{rows.map((r) => <tr key={r.id} onClick={() => setSelected(r.id)}><td>{r.name}</td><td>{r.count}</td><td>{r.min?.toPrecision(4)}</td><td>{r.mean?.toPrecision(4)}</td><td>{r.max?.toPrecision(4)}</td></tr>)}</tbody></table>
+    <p>Selected: {selectedRow.name} · {selectedRow.count} cells. Physical heat flux, heating rate, and thermal properties of unresolved layers are unavailable from this response.</p>
+  </section>;
+}
 
 export type LabConfig = {
   vds_V: number;
@@ -273,6 +327,12 @@ export function Lab({
     [designBusy, setDesignBusy] = useState(false),
     [designErr, setDesignErr] = useState("");
   const ctrl = useRef<AbortController | null>(null);
+  const phase1 = useQuery({
+    queryKey: ["lab-phase1-saved-equation"],
+    queryFn: ({ signal }) => request<DiscoveryResult>("/api/v1/research/discovery/phase1?noise_index=0&method=pysindy", signal),
+    enabled: Boolean(run),
+  });
+  const resultsRef = useRef<HTMLElement | null>(null);
   useEffect(() => () => ctrl.current?.abort(), []);
   useEffect(() => {
     onContextUpdate?.(cfg, run);
@@ -390,6 +450,7 @@ export function Lab({
       };
       R(entry);
       save(entry);
+      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } catch (e) {
       X(String(e));
     } finally {
@@ -459,6 +520,57 @@ export function Lab({
           {err && <p role="alert">{err}</p>}
         </section>
       </div>
+      {run && (
+        <section ref={resultsRef} className="panel inset">
+          <small>COMPLETED LIVE SOLVER RUN · SYNTHETIC · {run.run.id}</small>
+          <h2>Coupling Equation &amp; Scientific Results</h2>
+          <p>
+            {JSON.stringify(cfg) !== JSON.stringify(run.config)
+              ? "Parameters changed since this run."
+              : "Inputs match this run."}
+          </p>
+          <div className="lab-results-grid">
+            <article className="result">
+              <small>PREVIOUSLY RECOVERED EQUATION · SAVED PHASE 1 RESEARCH RESULT</small>
+              {phase1.data?.available ? <Equation expression={phase1.data.recovered_equation} /> : <p>{phase1.isLoading ? "Loading saved research equation…" : "Saved equation unavailable."}</p>}
+              {phase1.data?.available && <p>{phase1.data.method} · noise {(100 * (phase1.data.noise_level ?? 0)).toPrecision(2)}% · {phase1.data.validation_metric_name} {phase1.data.validation_metric?.toPrecision(4)} · source <code>{phase1.data.source_file}</code></p>}
+            </article>
+            <article className="result">
+              <small>PLANTED PHASE 1 REFERENCE</small>
+              <Equation expression={phase1.data?.planted_equation} />
+              <p>The saved recovered law approximates this planted synthetic benchmark.</p>
+            </article>
+            <article className="result">
+              <small>EQUATION USED BY THIS LIVE {run.run.mode} SIMULATION</small>
+              <Equation expression={run.run.equation} stressSymbol="s" />
+              <p>The live solver uses this response's model hypothesis. Running the solver does not retrain the neural closure or perform symbolic discovery.</p>
+            </article>
+          </div>
+          <p>Here μ/μ₀ is normalized electron mobility; μ₀ is reference mobility. θ is normalized temperature rise. The saved Phase 1 σₓₓ is normalized axial stress; the live solver's s is normalized hydrostatic stress. Their coefficients describe temperature and stress coupling. The live Model A also contains a θ·s interaction. These synthetic coefficients are not measured SiC material constants.</p>
+          <h3>Current simulation summary</h3>
+          <div className="lab-summary-grid">
+            {(() => {
+              const temperature = range(run.run.fields.flatMap((step) => step[1].flat()));
+              const stress = range(run.run.fields.flatMap((step) => step[2].flat()));
+              const mobility = run.run.mobility ? range(run.run.mobility.flat(2)) : null;
+              return <>
+                <article className="result"><small>TEMPERATURE RISE θ · NONDIMENSIONAL</small><b>{temperature ? `${temperature[0].toPrecision(4)} to ${temperature[1].toPrecision(4)}` : "Unavailable"}</b></article>
+                <article className="result"><small>HYDROSTATIC STRESS s · NONDIMENSIONAL</small><b>{stress ? `${stress[0].toPrecision(4)} to ${stress[1].toPrecision(4)}` : "Unavailable"}</b></article>
+                <article className="result"><small>MOBILITY MULTIPLIER</small><b>{mobility ? `${mobility[0].toPrecision(4)} to ${mobility[1].toPrecision(4)}` : "Not returned"}</b></article>
+                <article className="result"><small>SOLVER STATUS · {run.run.mode}</small><b>{run.run.solver?.diagnostics?.converged === true ? "Converged" : run.run.solver?.diagnostics?.converged === false ? "Not converged" : "Not reported"}</b></article>
+              </>;
+            })()}
+          </div>
+          <p>Submitted parameters: {JSON.stringify(run.config)}</p>
+          <RegionThermal key={run.run.id} run={run.run} />
+          <h3>Simulation fields</h3>
+          <Field run={run.run} />
+          <button onClick={() => download(run.run.id, run)}>
+            <Download />
+            Export run
+          </button>
+        </section>
+      )}
       <section className="panel inset">
         <small>BACKEND DESIGN BRIDGE · 4H-SIC PLANAR MOSFET</small>
         <h3>Parametric Device-to-Solver Run (Model A vs Model B)</h3>
@@ -482,22 +594,6 @@ export function Lab({
         </button>
         {designErr && <p role="alert">{designErr}</p>}
       </section>
-      {run && (
-        <section className="panel inset">
-          <small>SAVED LIVE AIMED RUN · SYNTHETIC · {run.run.id}</small>
-          <h3>Simulation fields</h3>
-          <p>
-            {JSON.stringify(cfg) !== JSON.stringify(run.config)
-              ? "Parameters changed since this run."
-              : "Inputs match this run."}
-          </p>
-          <Field run={run.run} />
-          <button onClick={() => download(run.run.id, run)}>
-            <Download />
-            Export run
-          </button>
-        </section>
-      )}
     </>
   );
 }
