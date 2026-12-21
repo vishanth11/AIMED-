@@ -6,7 +6,6 @@ import { chromium } from "playwright";
 
 const root = process.env.TEST_ORIGIN || (process.env.PHASE5_IN_PROCESS === "1"
   ? "http://127.0.0.1:8000" : "http://127.0.0.1:5173");
-const api = "/aimed-api/api/v1/thermal/simulations";
 const output = process.env.AIMED_BROWSER_OUTPUT || "../results_phase5/thermal";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -49,71 +48,6 @@ if (process.env.PHASE5_IN_PROCESS === "1") {
 }
 
 try {
-  await page.goto(root + "/#/thermal-lab");
-  await page.getByRole("heading", { name: "Thermal Visualization Lab" }).waitFor();
-  const result = page.waitForResponse(r => r.url().endsWith(api.replace("/aimed-api", "")) && r.request().method() === "POST");
-  await page.getByRole("button", { name: "Run simulation" }).click();
-  const response = await result;
-  assert.equal(response.status(), 201);
-  const { data: meta } = await response.json();
-  const slider = page.getByRole("slider", { name: "Time step" });
-  await slider.waitFor();
-  await page.getByRole("button", { name: "Next" }).click();
-  assert.equal(await slider.inputValue(), "1");
-  await page.getByRole("button", { name: "Previous" }).click();
-  assert.equal(await slider.inputValue(), "0");
-  await page.getByRole("button", { name: "Play" }).click();
-  await page.waitForFunction(() => +document.querySelector('[aria-label="Time step"]').value > 0);
-  await page.getByRole("button", { name: "Pause" }).click();
-  await page.getByRole("button", { name: "Restart" }).click();
-  assert.equal(await slider.inputValue(), "0");
-  await page.getByLabel("Speed").selectOption("4");
-  const shotIndex = meta.time_values.indexOf(meta.power_off_time_s);
-  await slider.fill(String(shotIndex));
-  const canvas = page.getByLabel("Solver temperature field");
-  await canvas.waitFor();
-  const box = await canvas.boundingBox();
-  const x = 1, y = 2;
-  await canvas.click({ position: {
-    x: (x + .5) * box.width / meta.x_coordinates.length,
-    y: (meta.y_coordinates.length - y - .5) * box.height / meta.y_coordinates.length,
-  } });
-  const frame = await callBackend(api.replace("/aimed-api", "") + "/" + meta.simulation_id + "/frame?index=" + shotIndex);
-  const { data: values } = JSON.parse(frame.body);
-  const temp = (values[y][x] - 273.15).toFixed(3);
-  await page.getByText(new RegExp(temp + " °C")).waitFor();
-  await page.getByRole("button", { name: "Point history JSON" }).waitFor();
-  const csv = await callBackend(api.replace("/aimed-api", "") + "/" + meta.simulation_id + "/csv?index=" + shotIndex);
-  assert.match(csv.body, /temperature_K/);
-  await page.screenshot({ path: output + "/thermal-lab.png", fullPage: true });
-  console.log("PASS thermal playback, node inspection, history, CSV and screenshot");
-  const alternate = await callBackend(api.replace("/aimed-api", ""), "POST", JSON.stringify({ model_id: "BASELINE", cooling: true }));
-  assert.equal(alternate.status, 201);
-  const alternateId = JSON.parse(alternate.body).data.simulation_id;
-  // Reload to discover the independently generated comparison archive.
-  await page.reload();
-  await page.getByLabel("Saved simulation").selectOption(meta.simulation_id);
-  await page.locator("summary").filter({ hasText: /^Model comparison$/ }).click();
-  await page.getByLabel("Second run").selectOption(alternateId);
-  await page.getByText(/Max absolute difference/).waitFor();
-  console.log("PASS registered Model A/B comparison");
-  await page.locator("summary").filter({ hasText: /^Registered measurement comparison$/ }).click();
-  const duration = meta.time_values.at(-1);
-  await page.getByLabel("Thermal registration manifest (JSON)").fill(JSON.stringify({
-    dataset_id: "synthetic-browser-thermal", device_id: meta.device_id, source: "SYNTHETIC_FIXTURE",
-    campaign_id: "synthetic-browser", specimen_id: "fixture", experiment_id: "registered-thermal",
-    operator: "browser-fixture", calibration_ref: "synthetic", condition_ref: "synthetic",
-    registration_ref: "identity in micrometres", observable: "REGISTERED_DEVICE_PLANE",
-    time_offset_s: 0, xy_to_device_um: [[1, 0, 0], [0, 1, 0]],
-  }));
-  await page.getByLabel("Point measurement CSV").setInputFiles({
-    name: "synthetic-points.csv", mimeType: "text/csv",
-    buffer: Buffer.from(`sensor_id,time_s,x,y,temperature_K,standard_uncertainty_K\np,0,0,0,300,0.1\np,${duration},0,0,300,0.1\n`),
-  });
-  await page.getByRole("button", { name: "Register and compare" }).click();
-  await page.getByText(/SYNTHETIC_FIXTURE · 2 measured samples/).waitFor();
-  console.log("PASS registered thermal measurement upload and point residuals");
-
   await page.goto(root + "/#/experimental-design");
   await page.getByRole("heading", { name: "Experimental Design Lab" }).waitFor();
   await page.getByLabel("Operator", { exact: true }).fill("Synthetic browser fixture");

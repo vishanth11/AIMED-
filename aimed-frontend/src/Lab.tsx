@@ -18,46 +18,6 @@ function range(values: number[]): [number, number] | null {
   return finite.length ? [Math.min(...finite), Math.max(...finite)] : null;
 }
 
-function RegionThermal({ run }: { run: Run }) {
-  const [frame, setFrame] = useState(0);
-  const [selected, setSelected] = useState(0);
-  const map = run.region_map;
-  if (!map || !run.x_coords_um?.length || !run.y_coords_um?.length || map.length !== run.fields[0]?.[1]?.length || map[0]?.length !== run.fields[0]?.[1]?.[0]?.length) {
-    return <section className="panel inset"><h3>Region-resolved thermal analysis</h3><p role="status">Unavailable for this standalone synthetic run: the solver response has no cell-to-region map. The raw temperature field below is a computational grid, not temperatures assigned to the illustrated device layers.</p></section>;
-  }
-  const frames = run.fields;
-  const index = Math.min(frame, frames.length - 1);
-  const field = frames[index][1];
-  const all = frames.flatMap((step) => step[1].flat());
-  const global = range(all)!;
-  const names = ["Non-channel subdomain (drift proxy)", "Channel computational subdomain"];
-  const rows = [0, 1].map((id) => {
-    const vals = field.flatMap((row, y) => row.filter((_, x) => map[y][x] === id));
-    const limits = range(vals);
-    return { id, name: names[id], count: vals.length, min: limits?.[0], max: limits?.[1], mean: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : undefined };
-  });
-  const color = (v: number) => {
-    const t = Math.max(0, Math.min(1, (v - global[0]) / (global[1] - global[0] || 1)));
-    const stops = [[18, 9, 48], [87, 18, 95], [188, 45, 62], [244, 113, 34], [252, 211, 72], [255, 250, 190]];
-    const p = t * (stops.length - 1), a = stops[Math.floor(p)], b = stops[Math.min(stops.length - 1, Math.ceil(p))], f = p - Math.floor(p);
-    return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(",")})`;
-  };
-  const selectedRow = rows[selected];
-  return <section className="panel inset">
-    <small>GEOMETRY-AWARE DESIGN BRIDGE · SYNTHETIC · {run.id}</small>
-    <h3>Region-resolved thermal analysis</h3>
-    <p>Only the channel mask and its non-channel complement are resolved. Drain contact, N+ substrate, P-body, N+ source, gate oxide, gate electrode, and source contact: <b>Not resolved by current solver</b>. The non-channel cells are a drift proxy, not a separately meshed N− drift material layer. Colors use one fixed scale across all frames of this run. Each square is an original numerical cell.</p>
-    <label>Solver time · {run.time[index]?.toPrecision(3)} (nondimensional)<input type="range" min="0" max={frames.length - 1} value={index} onChange={(e) => setFrame(+e.target.value)} /></label>
-    <div className="region-thermal-grid" style={{ gridTemplateColumns: `repeat(${field[0].length}, 1fr)` }}>
-      {field.map((row, y) => row.map((value, x) => <button key={`${y}-${x}`} type="button" className={map[y][x] === selected ? "selected" : ""} style={{ background: color(value) }} title={`${names[map[y][x]]}; θ=${value.toPrecision(5)}; x=${run.x_coords_um![x].toPrecision(4)} µm, y=${run.y_coords_um![y].toPrecision(4)} µm`} aria-label={`${names[map[y][x]]}, temperature rise ${value.toPrecision(4)}`} onClick={() => setSelected(map[y][x])} />))}
-    </div>
-    <div className="thermal-legend"><span>{global[0].toPrecision(4)}</span><div /><span>{global[1].toPrecision(4)}</span></div>
-    <p>Shared color scale: nondimensional temperature rise θ=(T−T₀)/T₀. Hottest resolved subdomain: {rows[0].max! >= rows[1].max! ? rows[0].name : rows[1].name}. Coolest resolved subdomain: {rows[0].min! <= rows[1].min! ? rows[0].name : rows[1].name}.</p>
-    <table><thead><tr><th>Resolved subdomain</th><th>Cells</th><th>Min θ</th><th>Mean θ</th><th>Max θ</th></tr></thead><tbody>{rows.map((r) => <tr key={r.id} onClick={() => setSelected(r.id)}><td>{r.name}</td><td>{r.count}</td><td>{r.min?.toPrecision(4)}</td><td>{r.mean?.toPrecision(4)}</td><td>{r.max?.toPrecision(4)}</td></tr>)}</tbody></table>
-    <p>Selected: {selectedRow.name} · {selectedRow.count} cells. Physical heat flux, heating rate, and thermal properties of unresolved layers are unavailable from this response.</p>
-  </section>;
-}
-
 export type LabConfig = {
   vds_V: number;
   vgs_V: number;
@@ -562,7 +522,6 @@ export function Lab({
             })()}
           </div>
           <p>Submitted parameters: {JSON.stringify(run.config)}</p>
-          <RegionThermal key={run.run.id} run={run.run} />
           <h3>Simulation fields</h3>
           <Field run={run.run} />
           <button onClick={() => download(run.run.id, run)}>

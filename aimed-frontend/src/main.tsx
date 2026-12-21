@@ -41,7 +41,6 @@ const Research = lazy(() => import("./Research")),
   Studio = lazy(() => import("./Studio")),
   ExternalValidation = lazy(() => import("./ExternalValidation")),
   MechanicalLab = lazy(() => import("./MechanicalLab")),
-  ThermalLab = lazy(() => import("./ThermalLab")),
   ExperimentalDesignLab = lazy(() => import("./ExperimentalDesignLab"));
 const groups = [
   [
@@ -50,7 +49,6 @@ const groups = [
       ["Overview", "", House],
       ["Command center", "command", LayoutDashboard],
       ["Virtual lab", "lab", ScanLine],
-      ["Thermal Visualization Lab", "thermal-lab", Cpu],
       ["Device library", "library", Layers3],
     ],
   ],
@@ -365,7 +363,6 @@ function App() {
                 {page === "identifiability-lab" && <DiscoveryLab />}
                 {page === "external" && <ExternalValidation />}
                 {page === "mechanical-lab" && <MechanicalLab />}
-                {page === "thermal-lab" && <ThermalLab />}
                 {page === "experimental-design" && <ExperimentalDesignLab />}
                 {page === "materials" && (
                   <section className="panel inset">
