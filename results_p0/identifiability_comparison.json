@@ -1,0 +1,2292 @@
+{
+  "cases": {
+    "identifiable": {
+      "status": "CANDIDATE_EQUATION_NOT_PHYSICALLY_VALIDATED",
+      "fisher": {
+        "rank": 4,
+        "size": 4,
+        "rank_relative_tolerance": 1e-10,
+        "singular_values": [
+          1682.2797988592733,
+          748.1436946560052,
+          216.29847990845892,
+          85.22258395236052
+        ],
+        "eigenvalues": [
+          2830065.321649997,
+          559718.987853538,
+          46785.03241071,
+          7262.888815517137
+        ],
+        "matrix": [
+          [
+            2666666.6666666693,
+            593630.8856122051,
+            238073.5554154751,
+            62448.20610380424
+          ],
+          [
+            593630.8856122051,
+            180935.14967951004,
+            62448.20610380425,
+            20957.985104254338
+          ],
+          [
+            238073.5554154751,
+            62448.20610380425,
+            556114.4151158389,
+            133125.13481755584
+          ],
+          [
+            62448.20610380424,
+            20957.985104254338,
+            133125.13481755584,
+            40115.99926774657
+          ]
+        ],
+        "sensitivity_norms": [
+          1632.9931618554529,
+          425.3647254762788,
+          745.7307926563303,
+          200.28978822632612
+        ],
+        "condition": 389.66111054923107,
+        "ridge": 0.02830065321649997,
+        "regularized_condition": 389.6595960939327,
+        "null_space": [],
+        "correlation": [
+          [
+            1.0,
+            -0.8542572515603082,
+            -0.1896756259377673,
+            0.18608693627446524
+          ],
+          [
+            -0.8542572515603081,
+            1.0000000000000002,
+            0.18802965341489516,
+            -0.24000015677022732
+          ],
+          [
+            -0.1896756259377673,
+            0.18802965341489516,
+            1.0,
+            -0.8909251493746131
+          ],
+          [
+            0.1860869362744652,
+            -0.24000015677022732,
+            -0.8909251493746131,
+            1.0000000000000002
+          ]
+        ],
+        "standard_errors": [
+          0.001202001968487066,
+          0.004671744439086457,
+          0.003015956155478748,
+          0.011350532181773284
+        ]
+      },
+      "train_rmse": 0.005934452061197226,
+      "heldout_rmse": 0.006595534948312087
+    },
+    "confounded": {
+      "status": "INSUFFICIENT_INFORMATION_FOR_STRESS_DISCOVERY",
+      "fisher": {
+        "rank": 3,
+        "size": 4,
+        "rank_relative_tolerance": 1e-10,
+        "singular_values": [
+          1791.003337245636,
+          382.6744551618897,
+          31.312058976306446,
+          8.229850457431228e-15
+        ],
+        "eigenvalues": [
+          3207692.9540250055,
+          146439.73863344913,
+          980.4450373356931,
+          6.773043855168099e-29
+        ],
+        "matrix": [
+          [
+            2666666.6666666693,
+            509583.5221965071,
+            1019167.0443930142,
+            257453.85413229893
+          ],
+          [
+            509583.5221965071,
+            128726.92706614947,
+            257453.85413229893,
+            73509.35664317157
+          ],
+          [
+            1019167.0443930142,
+            257453.85413229893,
+            514907.70826459787,
+            147018.71328634315
+          ],
+          [
+            257453.85413229893,
+            73509.35664317157,
+            147018.71328634315,
+            44811.83569837669
+          ]
+        ],
+        "sensitivity_norms": [
+          1632.9931618554529,
+          358.78534957011476,
+          717.5706991402295,
+          211.68806224815015
+        ],
+        "condition": null,
+        "ridge": 0.03207692954025006,
+        "regularized_condition": 100000001.0,
+        "null_space": [
+          [
+            0.0,
+            -0.8944271909999157,
+            0.4472135954999581,
+            -9.159339953157541e-16
+          ]
+        ],
+        "correlation": [
+          [
+            1.0000000000000002,
+            null,
+            null,
+            0.7818335342325157
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0.7818335342325157,
+            null,
+            null,
+            1.0
+          ]
+        ],
+        "standard_errors": [
+          0.0019902757374806773,
+          null,
+          null,
+          0.030125994904164732
+        ]
+      },
+      "train_rmse": 0.005754678112309072,
+      "heldout_rmse": 0.2296944014731293
+    },
+    "near": {
+      "status": "INSUFFICIENT_INFORMATION_FOR_STRESS_DISCOVERY",
+      "fisher": {
+        "rank": 4,
+        "size": 4,
+        "rank_relative_tolerance": 1e-10,
+        "singular_values": [
+          1790.4893298214774,
+          383.5383557076977,
+          31.32436429889735,
+          4.9558695383333955
+        ],
+        "eigenvalues": [
+          3205852.0402045636,
+          147101.67029896445,
+          981.2157987300349,
+          24.56064288098086
+        ],
+        "matrix": [
+          [
+            2666666.6666666693,
+            509583.5221965071,
+            1016786.3993075188,
+            257141.8769145942
+          ],
+          [
+            509583.5221965071,
+            128726.92706614947,
+            257141.8769145942,
+            73458.50169272894
+          ],
+          [
+            1016786.3993075188,
+            257141.8769145942,
+            513785.91977041983,
+            146840.45767595
+          ],
+          [
+            257141.8769145942,
+            73458.50169272894,
+            146840.45767595,
+            44779.973441903676
+          ]
+        ],
+        "sensitivity_norms": [
+          1632.9931618554529,
+          358.78534957011476,
+          716.7886158208846,
+          211.61279130029843
+        ],
+        "condition": 130528.01816873833,
+        "ridge": 0.03205852040204564,
+        "regularized_condition": 130357.86593508637,
+        "null_space": [],
+        "correlation": [
+          [
+            1.0000000000000002,
+            -0.10874781516744647,
+            -0.008692640462557492,
+            0.7767254239022033
+          ],
+          [
+            -0.10874781516744646,
+            1.0,
+            -0.9912095469328095,
+            -0.015233998060868652
+          ],
+          [
+            -0.008692640462557496,
+            -0.9912095469328097,
+            1.0,
+            -0.11348522598320522
+          ],
+          [
+            0.7767254239022034,
+            -0.015233998060868652,
+            -0.11348522598320523,
+            1.0
+          ]
+        ],
+        "standard_errors": [
+          0.0019862790774248795,
+          0.18060273395092938,
+          0.09062690019353603,
+          0.030120964587977053
+        ]
+      },
+      "train_rmse": 0.005216524494883387,
+      "heldout_rmse": 0.021117995958220996
+    },
+    "insufficient": {
+      "status": "INSUFFICIENT_INFORMATION_FOR_STRESS_DISCOVERY",
+      "fisher": {
+        "rank": 3,
+        "size": 4,
+        "rank_relative_tolerance": 1e-10,
+        "singular_values": [
+          311.7350634660342,
+          169.5246698274201,
+          2.020530601153289,
+          0.0
+        ],
+        "eigenvalues": [
+          97178.74979417237,
+          28738.613680095797,
+          4.082543910196871,
+          0.0
+        ],
+        "matrix": [
+          [
+            83333.33333333333,
+            33804.04162248847,
+            -2708.0416184136866,
+            -908.6053611246457
+          ],
+          [
+            33804.04162248847,
+            13717.861752131495,
+            -908.6053611246444,
+            -293.3732149878369
+          ],
+          [
+            -2708.0416184136866,
+            -908.6053611246444,
+            24791.832686395264,
+            10053.777307623484
+          ],
+          [
+            -908.6053611246457,
+            -293.3732149878369,
+            10053.777307623484,
+            4078.418246318272
+          ]
+        ],
+        "sensitivity_norms": [
+          288.67513459481285,
+          117.12327587687895,
+          157.45422409829231,
+          63.86249483318258
+        ],
+        "condition": null,
+        "ridge": 0.0009717874979417238,
+        "regularized_condition": 100000000.99999999,
+        "null_space": [
+          [
+            -0.16545729235013387,
+            0.40294692601575005,
+            -0.3411126340228612,
+            0.83300650065447
+          ]
+        ],
+        "correlation": [
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "standard_errors": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "train_rmse": 6.409875621278546e-17,
+      "heldout_rmse": 0.11668922396356428
+    },
+    "noisy": {
+      "status": "CANDIDATE_EQUATION_NOT_PHYSICALLY_VALIDATED",
+      "fisher": {
+        "rank": 4,
+        "size": 4,
+        "rank_relative_tolerance": 1e-10,
+        "singular_values": [
+          252.34196982889102,
+          112.22155419840078,
+          32.444771986268826,
+          12.783387592854083
+        ],
+        "eigenvalues": [
+          63676.46973712495,
+          12593.677226704604,
+          1052.6632292409745,
+          163.41499834913571
+        ],
+        "matrix": [
+          [
+            60000.0,
+            13356.69492627461,
+            5356.654996848191,
+            1405.0846373355955
+          ],
+          [
+            13356.69492627461,
+            4071.040867788973,
+            1405.0846373355953,
+            471.5546648457227
+          ],
+          [
+            5356.654996848191,
+            1405.0846373355953,
+            12512.57434010638,
+            2995.315533395004
+          ],
+          [
+            1405.0846373355955,
+            471.5546648457227,
+            2995.315533395004,
+            902.609983524298
+          ]
+        ],
+        "sensitivity_norms": [
+          244.94897427831782,
+          63.80470882144181,
+          111.85961889844958,
+          30.04346823394892
+        ],
+        "condition": 389.66111054923084,
+        "ridge": 0.0006367646973712495,
+        "regularized_condition": 389.6595960939325,
+        "null_space": [],
+        "correlation": [
+          [
+            1.0,
+            -0.8542572515603079,
+            -0.18967562593776688,
+            0.18608693627446463
+          ],
+          [
+            -0.8542572515603079,
+            1.0,
+            0.18802965341489458,
+            -0.24000015677022654
+          ],
+          [
+            -0.18967562593776688,
+            0.18802965341489458,
+            1.0000000000000002,
+            -0.8909251493746132
+          ],
+          [
+            0.18608693627446465,
+            -0.24000015677022654,
+            -0.8909251493746132,
+            1.0000000000000002
+          ]
+        ],
+        "standard_errors": [
+          0.008013346456580434,
+          0.031144962927243062,
+          0.020106374369858314,
+          0.07567021454515521
+        ]
+      },
+      "train_rmse": 0.03956301374131471,
+      "heldout_rmse": 0.04397023298874674
+    },
+    "incorrect": {
+      "status": "INSUFFICIENT_INFORMATION_FOR_STRESS_DISCOVERY",
+      "fisher": {
+        "rank": 4,
+        "size": 4,
+        "rank_relative_tolerance": 1e-10,
+        "singular_values": [
+          1673.7103654443179,
+          215.5465897282108,
+          60.03306581883538,
+          6.8558199660774255
+        ],
+        "eigenvalues": [
+          2801306.387395752,
+          46460.332343461625,
+          3603.9689916086213,
+          47.00226740726587
+        ],
+        "matrix": [
+          [
+            2666666.6666666693,
+            593630.8856122051,
+            19045.884433238014,
+            4995.856488304346
+          ],
+          [
+            593630.8856122051,
+            180935.14967951004,
+            4995.856488304347,
+            1676.6388083403488
+          ],
+          [
+            19045.884433238014,
+            4995.856488304347,
+            3559.1322567413704,
+            852.0008628323575
+          ],
+          [
+            4995.856488304346,
+            1676.6388083403488,
+            852.0008628323575,
+            256.7423953135781
+          ]
+        ],
+        "sensitivity_norms": [
+          1632.9931618554529,
+          425.3647254762788,
+          59.65846341250645,
+          16.023183058106092
+        ],
+        "condition": 59599.38832573662,
+        "ridge": 0.028013063873957522,
+        "regularized_condition": 59563.88920809946,
+        "null_space": [],
+        "correlation": [
+          [
+            1.0000000000000002,
+            -0.854257251560308,
+            -0.18967562593776724,
+            0.1860869362744651
+          ],
+          [
+            -0.854257251560308,
+            0.9999999999999999,
+            0.1880296534148952,
+            -0.24000015677022726
+          ],
+          [
+            -0.18967562593776727,
+            0.18802965341489522,
+            0.9999999999999999,
+            -0.890925149374613
+          ],
+          [
+            0.1860869362744651,
+            -0.24000015677022732,
+            -0.8909251493746129,
+            1.0
+          ]
+        ],
+        "standard_errors": [
+          0.001202001968487066,
+          0.004671744439086458,
+          0.037699451943484334,
+          0.14188165227216606
+        ]
+      },
+      "train_rmse": 0.005934474373660385,
+      "heldout_rmse": 0.012757086419971645
+    }
+  },
+  "stability": {
+    "identifiable": {
+      "support_frequency": {
+        "1 + theta + s + theta*s": 14,
+        "1 + theta + s + theta*s + theta^2 + s^2": 1,
+        "1 + theta + s + theta*s + theta^2": 1
+      },
+      "gate_passes": 16
+    },
+    "near": {
+      "support_frequency": {
+        "1 + theta + s + theta*s": 11,
+        "1 + theta": 1,
+        "1 + theta + s + theta*s + theta^2": 2,
+        "1 + theta + s": 2
+      },
+      "gate_passes": 0
+    },
+    "noisy": {
+      "support_frequency": {
+        "1 + theta + s": 9,
+        "1 + theta + s + theta*s": 5,
+        "1 + theta + s + theta*s + theta^2 + s^2": 1,
+        "1 + theta + s + theta*s + theta^2": 1
+      },
+      "gate_passes": 7
+    }
+  },
+  "trials": [
+    {
+      "scenario": "identifiable",
+      "seed": 42,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.006779020384675544,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 1.0032731264560133,
+          "absolute_error": 0.0032731264560132978,
+          "relative_error": 0.0032731264560132978
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.4595215627820214,
+          "absolute_error": 0.009521562782021376,
+          "relative_error": 0.021159028404491947
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3472795415819719,
+          "absolute_error": 0.0027204584180280933,
+          "relative_error": 0.007772738337223124
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.12656700955054442,
+          "absolute_error": 0.006567009550544428,
+          "relative_error": 0.054725079587870235
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 43,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.006371114010222562,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 1.000073450904043,
+          "absolute_error": 7.345090404298205e-05,
+          "relative_error": 7.345090404298205e-05
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.4477976938339411,
+          "absolute_error": 0.0022023061660589316,
+          "relative_error": 0.004894013702353181
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3402775457307083,
+          "absolute_error": 0.009722454269291692,
+          "relative_error": 0.027778440769404836
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.07673725471684256,
+          "absolute_error": 0.04326274528315743,
+          "relative_error": 0.3605228773596453
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 44,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.006140378509388412,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 1.003925539509219,
+          "absolute_error": 0.003925539509219034,
+          "relative_error": 0.003925539509219034
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.4631003455023286,
+          "absolute_error": 0.01310034550232858,
+          "relative_error": 0.02911187889406351
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3521710745931803,
+          "absolute_error": 0.0021710745931803332,
+          "relative_error": 0.006203070266229524
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.1252492875551037,
+          "absolute_error": 0.005249287555103704,
+          "relative_error": 0.04374406295919754
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 45,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s",
+        "theta^2",
+        "s^2"
+      ],
+      "test_rmse": 0.007450080742555258,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9951650524140723,
+          "absolute_error": 0.004834947585927729,
+          "relative_error": 0.004834947585927729
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.39013412104787887,
+          "absolute_error": 0.05986587895212114,
+          "relative_error": 0.1330352865602692
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3453905726138143,
+          "absolute_error": 0.004609427386185694,
+          "relative_error": 0.013169792531959126
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.0822081296971317,
+          "absolute_error": 0.03779187030286829,
+          "relative_error": 0.31493225252390245
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": -0.10117440221212413,
+          "absolute_error": 0.10117440221212413,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": -0.0031475360827923904,
+          "absolute_error": 0.0031475360827923904,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 46,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.006730663638729464,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 1.0012350176787894,
+          "absolute_error": 0.0012350176787894185,
+          "relative_error": 0.0012350176787894185
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.45056435068718736,
+          "absolute_error": 0.0005643506871873538,
+          "relative_error": 0.0012541126381941197
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.34567196430876634,
+          "absolute_error": 0.004328035691233634,
+          "relative_error": 0.012365816260667526
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.10959527580140213,
+          "absolute_error": 0.010404724198597864,
+          "relative_error": 0.08670603498831554
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 47,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.006953196670139708,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9997970822892825,
+          "absolute_error": 0.00020291771071745401,
+          "relative_error": 0.00020291771071745401
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.452955837431948,
+          "absolute_error": 0.002955837431947994,
+          "relative_error": 0.006568527626551098
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3559212650584723,
+          "absolute_error": 0.005921265058472347,
+          "relative_error": 0.01691790016706385
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.160213887386288,
+          "absolute_error": 0.040213887386288005,
+          "relative_error": 0.3351157282190667
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 48,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.007000785269425669,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 1.001137940672561,
+          "absolute_error": 0.0011379406725608998,
+          "relative_error": 0.0011379406725608998
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.46132710980530084,
+          "absolute_error": 0.011327109805300828,
+          "relative_error": 0.02517135512289073
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3513794262946698,
+          "absolute_error": 0.0013794262946698055,
+          "relative_error": 0.003941217984770873
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.13890334966890575,
+          "absolute_error": 0.01890334966890575,
+          "relative_error": 0.15752791390754792
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 49,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.0057039111957097755,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.998651296369992,
+          "absolute_error": 0.0013487036300080524,
+          "relative_error": 0.0013487036300080524
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.4455368312526388,
+          "absolute_error": 0.00446316874736119,
+          "relative_error": 0.009918152771913756
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3477262506565286,
+          "absolute_error": 0.002273749343471354,
+          "relative_error": 0.00649642669563244
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.10549146793326294,
+          "absolute_error": 0.014508532066737051,
+          "relative_error": 0.12090443388947543
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 42,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.006595534948312087,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 1.001209538333423,
+          "absolute_error": 0.001209538333422966,
+          "relative_error": 0.001209538333422966
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.4518970830947363,
+          "absolute_error": 0.001897083094736296,
+          "relative_error": 0.0042157402105251025
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.34877592304191296,
+          "absolute_error": 0.001224076958087017,
+          "relative_error": 0.0034973627373914773
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.11009836615653038,
+          "absolute_error": 0.00990163384346962,
+          "relative_error": 0.08251361536224684
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 43,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s",
+        "theta^2"
+      ],
+      "test_rmse": 0.005448749687357391,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.99873027831798,
+          "absolute_error": 0.0012697216820199975,
+          "relative_error": 0.0012697216820199975
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.42734754016924936,
+          "absolute_error": 0.02265245983075065,
+          "relative_error": 0.05033879962389033
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3485065164543075,
+          "absolute_error": 0.0014934835456924533,
+          "relative_error": 0.004267095844835581
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.11653153472977895,
+          "absolute_error": 0.003468465270221044,
+          "relative_error": 0.028903877251842035
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": -0.06398815097872117,
+          "absolute_error": 0.06398815097872117,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 44,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.005730200161680191,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9987040189858881,
+          "absolute_error": 0.00129598101411188,
+          "relative_error": 0.00129598101411188
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.444581482381733,
+          "absolute_error": 0.005418517618267005,
+          "relative_error": 0.012041150262815565
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.34806583637597,
+          "absolute_error": 0.001934163624029983,
+          "relative_error": 0.005526181782942809
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.11169013397457042,
+          "absolute_error": 0.008309866025429574,
+          "relative_error": 0.06924888354524646
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 45,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.005241159945580051,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9991838590653233,
+          "absolute_error": 0.0008161409346767456,
+          "relative_error": 0.0008161409346767456
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.4484012857291979,
+          "absolute_error": 0.001598714270802104,
+          "relative_error": 0.0035526983795602313
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.34922785736762035,
+          "absolute_error": 0.0007721426323796243,
+          "relative_error": 0.002206121806798927
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.11759122139744359,
+          "absolute_error": 0.002408778602556408,
+          "relative_error": 0.0200731550213034
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 46,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.006454788104276942,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9996692746588258,
+          "absolute_error": 0.0003307253411741762,
+          "relative_error": 0.0003307253411741762
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.44764631349569556,
+          "absolute_error": 0.002353686504304453,
+          "relative_error": 0.005230414454009896
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3473551986334207,
+          "absolute_error": 0.002644801366579297,
+          "relative_error": 0.007556575333083706
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.1078161047632121,
+          "absolute_error": 0.012183895236787895,
+          "relative_error": 0.10153246030656579
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 47,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.006890923748285358,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9963527751089328,
+          "absolute_error": 0.003647224891067169,
+          "relative_error": 0.003647224891067169
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.43802305569438077,
+          "absolute_error": 0.011976944305619242,
+          "relative_error": 0.02661543179026498
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3554922114457934,
+          "absolute_error": 0.005492211445793427,
+          "relative_error": 0.015692032702266934
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.13989689331828398,
+          "absolute_error": 0.01989689331828398,
+          "relative_error": 0.1658074443190332
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 48,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.006793389152468812,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.999035587871258,
+          "absolute_error": 0.0009644121287419871,
+          "relative_error": 0.0009644121287419871
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.4478364342217602,
+          "absolute_error": 0.0021635657782397844,
+          "relative_error": 0.004807923951643965
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3458110046471776,
+          "absolute_error": 0.004188995352822356,
+          "relative_error": 0.011968558150921016
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.10993449283343144,
+          "absolute_error": 0.010065507166568552,
+          "relative_error": 0.08387922638807127
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "identifiable",
+      "seed": 49,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.005806558918408716,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 1.0010283199082168,
+          "absolute_error": 0.0010283199082168348,
+          "relative_error": 0.0010283199082168348
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.454168104145256,
+          "absolute_error": 0.00416810414525598,
+          "relative_error": 0.0092624536561244
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.34740523077958946,
+          "absolute_error": 0.00259476922041052,
+          "relative_error": 0.0074136263440300575
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.12129712566991814,
+          "absolute_error": 0.001297125669918145,
+          "relative_error": 0.010809380582651209
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "near",
+      "seed": 42,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.19606159060358674,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 43,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta"
+      ],
+      "test_rmse": 0.20413682993046045,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 44,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.08781226624268723,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 45,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.10664046485297225,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 46,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.045957800959010545,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 47,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s",
+        "theta^2"
+      ],
+      "test_rmse": 0.12508985372913628,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 48,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.047573270494129974,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 49,
+      "n": 24,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.12719810956710864,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 42,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.021117995958220996,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 43,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.06133039022259604,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 44,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.046249169568281435,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 45,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.07440422347950423,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 46,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.011452443262156588,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 47,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s",
+        "theta^2"
+      ],
+      "test_rmse": 0.07784601116709708,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 48,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.04107739316432984,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "near",
+      "seed": 49,
+      "n": 96,
+      "noise": 0.006,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.03304443813187853,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 42,
+      "n": 24,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.04674047834800948,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 43,
+      "n": 24,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.03831092397638117,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 44,
+      "n": 24,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.0409358567292557,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 45,
+      "n": 24,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s",
+        "theta^2",
+        "s^2"
+      ],
+      "test_rmse": 0.049667204950368714,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 46,
+      "n": 24,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.045985482446376666,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 47,
+      "n": 24,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.046354644467598766,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 48,
+      "n": 24,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.05017105189178255,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 49,
+      "n": 24,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.03823314878420313,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 42,
+      "n": 96,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.04397023298874674,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 1.0080635888894838,
+          "absolute_error": 0.008063588889483775,
+          "relative_error": 0.008063588889483775
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.46264722063157426,
+          "absolute_error": 0.012647220631574252,
+          "relative_error": 0.02810493473683167
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3418394869460869,
+          "absolute_error": 0.008160513053913077,
+          "relative_error": 0.02331575158260879
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.05398910771020125,
+          "absolute_error": 0.06601089228979874,
+          "relative_error": 0.5500907690816562
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "noisy",
+      "seed": 43,
+      "n": 96,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s",
+        "theta^2"
+      ],
+      "test_rmse": 0.03632499791571662,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.991535188786537,
+          "absolute_error": 0.008464811213462986,
+          "relative_error": 0.008464811213462986
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.2989836011283321,
+          "absolute_error": 0.1510163988716679,
+          "relative_error": 0.33559199749259533
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3400434430287175,
+          "absolute_error": 0.009956556971282504,
+          "relative_error": 0.028447305632235728
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.09687689819852781,
+          "absolute_error": 0.023123101801472187,
+          "relative_error": 0.19269251501226822
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": -0.4265876731914707,
+          "absolute_error": 0.4265876731914707,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "noisy",
+      "seed": 44,
+      "n": 96,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.038591286214287944,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9913203975002501,
+          "absolute_error": 0.008679602499749861,
+          "relative_error": 0.008679602499749861
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.41499647285355784,
+          "absolute_error": 0.03500352714644217,
+          "relative_error": 0.0777856158809826
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3223572672329777,
+          "absolute_error": 0.027642732767022282,
+          "relative_error": 0.07897923647720653
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": 0.0,
+          "absolute_error": 0.12,
+          "relative_error": 1.0
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "noisy",
+      "seed": 45,
+      "n": 96,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.03654257147049505,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9946639969650778,
+          "absolute_error": 0.00533600303492221,
+          "relative_error": 0.00533600303492221
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.4378562130537835,
+          "absolute_error": 0.012143786946216484,
+          "relative_error": 0.02698619321381441
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3233518966771115,
+          "absolute_error": 0.026648103322888472,
+          "relative_error": 0.07613743806539564
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": 0.0,
+          "absolute_error": 0.12,
+          "relative_error": 1.0
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "noisy",
+      "seed": 46,
+      "n": 96,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.04350448995740534,
+      "stress_gate_passed": false,
+      "coefficients": []
+    },
+    {
+      "scenario": "noisy",
+      "seed": 47,
+      "n": 96,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.04593949165523787,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9756851673928794,
+          "absolute_error": 0.02431483260712064,
+          "relative_error": 0.02431483260712064
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.3701537046292074,
+          "absolute_error": 0.07984629537079263,
+          "relative_error": 0.17743621193509473
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.3866147429719567,
+          "absolute_error": 0.036614742971956715,
+          "relative_error": 0.10461355134844777
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.25264595545522434,
+          "absolute_error": 0.13264595545522434,
+          "relative_error": 1.1053829621268696
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "noisy",
+      "seed": 48,
+      "n": 96,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s"
+      ],
+      "test_rmse": 0.045784227564756044,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 0.9935528477515512,
+          "absolute_error": 0.006447152248448829,
+          "relative_error": 0.006447152248448829
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.4373886552469597,
+          "absolute_error": 0.012611344753040321,
+          "relative_error": 0.028025210562311824
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.30998113181496756,
+          "absolute_error": 0.04001886818503242,
+          "relative_error": 0.11433962338580692
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": 0.0,
+          "absolute_error": 0.12,
+          "relative_error": 1.0
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    },
+    {
+      "scenario": "noisy",
+      "seed": 49,
+      "n": 96,
+      "noise": 0.04,
+      "terms": [
+        "1",
+        "theta",
+        "s",
+        "theta*s"
+      ],
+      "test_rmse": 0.038710392789391854,
+      "stress_gate_passed": true,
+      "coefficients": [
+        {
+          "term": "1",
+          "reference": 1.0,
+          "estimate": 1.0068554660547768,
+          "absolute_error": 0.0068554660547768265,
+          "relative_error": 0.0068554660547768265
+        },
+        {
+          "term": "theta",
+          "reference": -0.45,
+          "estimate": -0.47778736096837693,
+          "absolute_error": 0.027787360968376917,
+          "relative_error": 0.06174969104083759
+        },
+        {
+          "term": "s",
+          "reference": 0.35,
+          "estimate": 0.33270153853059586,
+          "absolute_error": 0.017298461469404114,
+          "relative_error": 0.0494241756268689
+        },
+        {
+          "term": "theta*s",
+          "reference": -0.12,
+          "estimate": -0.12864750446612036,
+          "absolute_error": 0.008647504466120365,
+          "relative_error": 0.07206253721766971
+        },
+        {
+          "term": "theta^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        },
+        {
+          "term": "s^2",
+          "reference": 0.0,
+          "estimate": 0.0,
+          "absolute_error": 0.0,
+          "relative_error": null
+        }
+      ]
+    }
+  ]
+}

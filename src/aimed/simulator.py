@@ -478,6 +478,7 @@ class SiCMOSFETSimulator:
         side_clamp_strain: float | None = None,
         top_traction_MPa: float | None = None,
         biot: float | None = None,
+        power_off_after_step: int | None = None,
     ) -> SimulationOutput:
         """Run coupled transient electro-thermo-mechanical simulation."""
         sol = self.cfg["solver"]
@@ -485,6 +486,8 @@ class SiCMOSFETSimulator:
         mat = self.cfg["material_sic"]
 
         steps = int(sol["steps"])
+        if power_off_after_step is not None and not 1 <= power_off_after_step < steps:
+            raise ValueError("Power-off step must leave at least one heating and cooling step.")
         dt = float(sol["end_time_nd"]) / steps
         picard = int(sol["picard_iters"])
         use_ckpt = bool(sol.get("use_checkpoint", False))
@@ -516,7 +519,7 @@ class SiCMOSFETSimulator:
         sigma_h = torch.zeros_like(theta)
         e_mag = torch.zeros_like(theta)
 
-        def one_step(th_prev: torch.Tensor, sh_prev: torch.Tensor, em_prev: torch.Tensor):
+        def one_step(th_prev: torch.Tensor, sh_prev: torch.Tensor, em_prev: torch.Tensor, bias: torch.Tensor):
             th_cur = th_prev
             sh_cur = sh_prev
             em_cur = em_prev
@@ -534,7 +537,7 @@ class SiCMOSFETSimulator:
             for _ in range(picard):
                 th_old = th_cur
                 sig_eff, mu_cur = self._effective_conductivity(th_cur, sh_cur, em_cur, vgs_V, coupling_fn)
-                phi_cur = self.solve_electrical(sig_eff, vds_nd)
+                phi_cur = self.solve_electrical(sig_eff, bias)
                 dphi_dx, dphi_dy = _grad_2d(phi_cur, self.hx, self.hy)
                 ex_cur = -dphi_dx
                 ey_cur = -dphi_dy
@@ -564,11 +567,12 @@ class SiCMOSFETSimulator:
             )
         }
         last_picard = 0.0
-        for _ in range(steps):
+        for step in range(steps):
+            bias = vds_nd if power_off_after_step is None or step < power_off_after_step else torch.zeros_like(vds_nd)
             if use_ckpt and torch.is_grad_enabled():
-                res = torch.utils.checkpoint.checkpoint(one_step, theta, sigma_h, e_mag, use_reentrant=False)
+                res = torch.utils.checkpoint.checkpoint(one_step, theta, sigma_h, e_mag, bias, use_reentrant=False)
             else:
-                res = one_step(theta, sigma_h, e_mag)
+                res = one_step(theta, sigma_h, e_mag, bias)
 
             (
                 phi, ex, ey, e_mag, jx, jy, theta, q_j, k_f,
@@ -607,7 +611,7 @@ class SiCMOSFETSimulator:
             # Electrical energy consistency: int(J.E dA) vs V_ds * I_d
             j_dot_e = jx * ex + jy * ey
             p_bulk = float(torch.trapezoid(torch.trapezoid(j_dot_e, dx=self.hx, dim=1), dx=self.hy, dim=0).item())
-            p_term = float((vds_nd * lists["id"][-1]).item())
+            p_term = float((bias * lists["id"][-1]).item())
             elec_power_mismatch = abs(p_bulk - p_term) / (abs(p_term) + 1e-8)
 
         return SimulationOutput(

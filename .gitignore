@@ -6,3 +6,8 @@ __pycache__/
 outputs/
 backups/
 data/*.sqlite3*
+__pycache__/
+.venv/
+venv/
+*.pyc
+FASHION_DATA/

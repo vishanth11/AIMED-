@@ -21,6 +21,7 @@ from .aimed_library.repositories.design_repo import DesignRepository
 from .aimed_library.repositories.material_repo import MaterialRepository
 from .aimed_library.routes import catalog_routes, design_routes, import_routes, material_routes
 from . import research_routes, assistant_routes, external_routes, campaign_routes
+from . import design_loop_routes, thermal_routes, p0_routes
 from .aimed_library.routes.responses import fail, ok
 from .aimed_library.services.catalog_service import CatalogService
 from .aimed_library.services.cloning_service import CloningService
@@ -96,12 +97,15 @@ def create_app(config: BackendConfig | None = None) -> Starlette:
     import_svc = ImportService(catalog_repo, design_repo, cfg.storage_dir, cfg.max_upload_bytes)
 
     all_routes: list[Route] = [
+        *design_loop_routes.ROUTES,
+        *thermal_routes.ROUTES,
         *campaign_routes.ROUTES,
         *catalog_routes.ROUTES,
         *material_routes.ROUTES,
         *design_routes.ROUTES,
         *import_routes.ROUTES,
         *research_routes.ROUTES,
+        *p0_routes.ROUTES,
         *assistant_routes.ROUTES,
         *external_routes.ROUTES,
     ]

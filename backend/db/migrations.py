@@ -262,6 +262,36 @@ MIGRATIONS: list[tuple[str, Callable[[sqlite3.Connection], None]]] = [
     ("001_initial_library", lambda conn: conn.executescript(MIGRATION_001_SQL)),
     ("002_experiment_records", lambda conn: conn.executescript(MIGRATION_002_SQL)),
     ("003_experimental_campaigns", lambda conn: conn.executescript(MIGRATION_003_SQL)),
+    ("004_phase5_labs", lambda conn: conn.executescript("""
+        CREATE TABLE IF NOT EXISTS design_loop_events (
+            sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+            campaign TEXT NOT NULL,
+            owner TEXT NOT NULL,
+            state TEXT NOT NULL,
+            operator TEXT NOT NULL,
+            payload TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE INDEX IF NOT EXISTS design_loop_owner ON design_loop_events(owner, campaign, sequence);
+        CREATE TABLE IF NOT EXISTS thermal_archives (
+            id TEXT PRIMARY KEY,
+            owner TEXT NOT NULL,
+            metadata TEXT NOT NULL
+        );
+    """)),
+    ("005_thermal_measurement_revisions", lambda conn: conn.executescript("""
+        CREATE TABLE IF NOT EXISTS thermal_measurement_revisions (
+            id TEXT PRIMARY KEY,
+            simulation_id TEXT NOT NULL REFERENCES thermal_archives(id),
+            owner TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            data_sha256 TEXT NOT NULL,
+            submission TEXT NOT NULL,
+            result TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS thermal_measurement_simulation
+        ON thermal_measurement_revisions(simulation_id, owner, created_at);
+    """)),
 ]
 
 

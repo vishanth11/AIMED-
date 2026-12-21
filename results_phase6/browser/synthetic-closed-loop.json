@@ -1,0 +1,307 @@
+{
+  "before": {
+    "status": "STRESS_COUPLING_NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA",
+    "identifiability": {
+      "status": "INSUFFICIENT_INFORMATION",
+      "verdict_code": "STRESS_COUPLING_NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA",
+      "stress_identifiable": false,
+      "interaction_identifiable": false,
+      "reason": "Zero independent mechanical stress excitation (std(s) <= 1e-4); Fisher columns for a2*s and a3*theta*s are zero.",
+      "corr_theta_stress": null,
+      "hypotheses": {
+        "H0_temp_only": {
+          "rmse": 8.599750569898517e-17,
+          "coeffs": {
+            "a0": 0.9999999999999997,
+            "a1": -0.39999999999999797
+          }
+        }
+      },
+      "fim": {
+        "rank": 2,
+        "condition_number": null,
+        "eigenvalues": []
+      },
+      "profile_ci_95": {
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    "discovered_expression": null,
+    "stress_terms_supported": false,
+    "term_frequencies": {}
+  },
+  "after": {
+    "status": "DISCOVERED_WITH_PROPAGATED_UQ",
+    "identifiability": {
+      "status": "PARTIALLY_IDENTIFIABLE",
+      "verdict_code": "STRESS_COUPLING_NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA",
+      "stress_identifiable": true,
+      "interaction_identifiable": false,
+      "corr_theta_stress": 0.07692307692307693,
+      "best_by_bic": "H1b_additive",
+      "hypotheses": {
+        "H0_temp_only": {
+          "name": "H0_temp_only",
+          "terms": [
+            "1",
+            "theta"
+          ],
+          "coeffs": {
+            "1": 0.9929999999999971,
+            "theta": -0.3299999999999857
+          },
+          "rmse": 0.04536518488885502,
+          "chi2": 205.79979420020575,
+          "bic": -57.255036229714705
+        },
+        "H0b_temp_quad": {
+          "name": "H0b_temp_quad",
+          "terms": [
+            "1",
+            "theta",
+            "theta^2"
+          ],
+          "coeffs": {
+            "1": 0.9908198826118845,
+            "theta": -0.2972982391782787,
+            "theta^2": -0.1090058694057216
+          },
+          "rmse": 0.04536518488885502,
+          "chi2": 205.79979420020578,
+          "bic": -54.95245113672066
+        },
+        "H1_stress_only": {
+          "name": "H1_stress_only",
+          "terms": [
+            "1",
+            "s"
+          ],
+          "coeffs": {
+            "1": 0.940118343195266,
+            "s": 0.33816568047337275
+          },
+          "rmse": 0.019940740610485713,
+          "chi2": 39.76327384619357,
+          "bic": -73.69463727777298
+        },
+        "H1b_additive": {
+          "name": "H1b_additive",
+          "terms": [
+            "1",
+            "theta",
+            "s"
+          ],
+          "coeffs": {
+            "1": 0.9999999999999988,
+            "theta": -0.399999999999993,
+            "s": 0.34999999999999976
+          },
+          "rmse": 3.3491216753219436e-16,
+          "chi2": 1.1216604779506482e-26,
+          "bic": -269.4024558803033
+        },
+        "H2_interaction": {
+          "name": "H2_interaction",
+          "terms": [
+            "1",
+            "theta",
+            "s",
+            "theta*s"
+          ],
+          "coeffs": {
+            "1": 0.9999999999999959,
+            "theta": -0.39999999999997443,
+            "s": 0.34999999999999964,
+            "theta*s": -5.299580219109146e-16
+          },
+          "rmse": 1.3075203604662e-15,
+          "chi2": 1.7096077834258779e-25,
+          "bic": -267.09987078730927
+        },
+        "H_contact_nuisance": {
+          "name": "H_contact_nuisance",
+          "terms": [
+            "1",
+            "theta",
+            "|s|"
+          ],
+          "coeffs": {
+            "1": 0.9929999999999988,
+            "theta": -0.3299999999999948,
+            "|s|": 3.1086244689504383e-15
+          },
+          "rmse": 0.04536518488885502,
+          "chi2": 205.7997942002058,
+          "bic": -54.95245113672066
+        }
+      },
+      "fim": {
+        "rank": 4,
+        "condition_number": 24974.738832248575,
+        "eigenvalues": [
+          4.094783408978393,
+          242.8252304409232,
+          1730.8295283944965,
+          102266.14621385987
+        ],
+        "cramer_rao_se": {
+          "a0": 0.010022706516160747,
+          "a1": 0.06360391961906985,
+          "a2": 0.0783349843475268,
+          "a3": 0.488504454711241
+        },
+        "rel_se": {
+          "a1": 0.15900979904768478,
+          "a2": 0.22381424099293393,
+          "a3": 488504.454711241
+        }
+      },
+      "profile_ci_95": {
+        "a1": [
+          -0.5124999999999744,
+          -0.2874999999999744
+        ],
+        "a2": [
+          0.19920515513101078,
+          0.5007948448689885
+        ],
+        "a3": [
+          -0.9403710753191383,
+          0.9403710753191374
+        ]
+      }
+    },
+    "discovered_expression": "0.0375*s*theta + 0.2849*s - 0.1293*theta**2 - 0.3647*theta + 0.9974",
+    "stress_terms_supported": true,
+    "coefficient_summary": {
+      "1": {
+        "mean": 0.9973846185475829,
+        "sd": 0.011104254731231403,
+        "ci90": [
+          0.9802637957354732,
+          1.0124408413150312
+        ],
+        "inclusion_freq": 1
+      },
+      "theta": {
+        "mean": -0.3646530979699526,
+        "sd": 0.06604564719722182,
+        "ci90": [
+          -0.4548117026680801,
+          -0.26622887327016953
+        ],
+        "inclusion_freq": 1
+      },
+      "s": {
+        "mean": 0.2848604011536378,
+        "sd": 0.14520411087675938,
+        "ci90": [
+          0,
+          0.4428322133120107
+        ],
+        "inclusion_freq": 0.8333333333333334
+      },
+      "theta*s": {
+        "mean": 0.03748926412746716,
+        "sd": 0.40180530470192555,
+        "ci90": [
+          -0.5406894569049883,
+          0.5734029844155489
+        ],
+        "inclusion_freq": 0.7333333333333333
+      },
+      "theta^2": {
+        "mean": -0.12934362176193737,
+        "sd": 0.02002621869220512,
+        "ci90": [
+          -0.15668336751938,
+          -0.09945996527913493
+        ],
+        "inclusion_freq": 1
+      }
+    },
+    "term_frequencies": {
+      "1": 1,
+      "theta": 1,
+      "s": 0.8333333333333334,
+      "theta*s": 0.7333333333333333,
+      "theta^2": 1
+    },
+    "form_counts": {
+      "1 + theta + s + theta*s + theta^2": 22,
+      "1 + theta + s + theta^2": 3,
+      "1 + theta + theta^2": 5
+    },
+    "heldout_group_nrmse_mean": 0.5278064842908059,
+    "heldout_bootstrap_draws": 15,
+    "physical_admissibility_positivity_ok": true
+  },
+  "analysis_version": "stress-coupling-EIV-v2",
+  "fim_rank_change": 2,
+  "stress_identifiable_change": 1,
+  "interaction_identifiable_change": 0,
+  "source": "SIMULATED",
+  "heldout_prediction": "NOT_EVALUATED",
+  "approval": {
+    "candidate": {
+      "experiment_id": "candidate-2",
+      "theta": 0.2,
+      "s_recon": -0.2,
+      "logdet": 11.75392009904691,
+      "a_opt_trace": 19614.67764629051,
+      "e_opt_min_eig": 0.00005098226120026084,
+      "max_rel_se": 13733264524.531418,
+      "rel_se": {
+        "a1": 0.22821779277766677,
+        "a2": 2746659206.279513,
+        "a3": 13733264524.531418
+      },
+      "information_gain": 7.957358625310409,
+      "trace_reduction": 19614.661919831975,
+      "rank": 3,
+      "minimum_eigenvalue": 5.6843418860807876e-14,
+      "condition_number": null,
+      "discrimination": 0,
+      "feasibility": "OPERATOR_VERIFICATION_REQUIRED",
+      "measurement_requirements": [
+        "time_s",
+        "theta",
+        "s_recon",
+        "y_norm",
+        "y_std",
+        "s_std"
+      ],
+      "reason": "Forecast uses the measured baseline and one independent normalized mobility observation."
+    },
+    "procedure_ref": "SYNTHETIC FIXTURE",
+    "device_id": "synthetic-sic",
+    "model_version": "stress-coupling-H2-v1",
+    "matching_policies": [
+      "D",
+      "E"
+    ]
+  },
+  "measurement_validation": {
+    "dataset_id": "followup",
+    "sha256": "614784d6ec61c3103750cac2f944befd7e05d9537a360af6e18a408f6dcd85d1",
+    "rows": 5,
+    "mean_conditions": [
+      0.16,
+      0.02
+    ],
+    "maximum_deviation": [
+      0.1,
+      0.4
+    ],
+    "tolerances": [
+      0.11,
+      0.41
+    ]
+  },
+  "limitations": [
+    "Normalized stress and temperature model",
+    "Sensor quality and calibration are operator-attested"
+  ]
+}

@@ -38,6 +38,7 @@ export default function Research({ page, runs = [] }: { page: string; runs?: Ent
       {page === "discovery" && (
         <>
           <small>SAVED EQUATION DISCOVERY · SYNTHETIC BENCHMARKS</small>
+          <p><a href="#/identifiability-lab">Open the live Equation Discovery &amp; Identifiability Lab</a></p>
           <h3>Recovered equation and planted reference</h3>
           <p>Results are read from their original report files; benchmark sources are not mixed.</p>
           <div className="formrow">

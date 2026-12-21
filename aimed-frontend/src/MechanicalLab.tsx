@@ -258,7 +258,8 @@ export default function MechanicalLab() {
 
       {/* 4. Active Experiment Planner (Human-in-the-Loop Approval) */}
       <div className="panel inset">
-        <small>4. MECHANICAL COUPLING OED PLANNER (PREDICTED FIM GAIN ONLY · RESEARCHER APPROVAL REQUIRED)</small>
+        <small>SIMULATED MECHANICAL DESIGN BENCHMARK</small>
+        <p>Conditions and screening thresholds in this historical benchmark are synthetic. Use documented specimen and equipment limits in the Experimental Design Lab for a physical campaign.</p>
         <div className="table-wrap" style={{ marginTop: "8px" }}>
           <table>
             <thead><tr><th>Candidate</th><th>Target Params</th><th>Pred D-opt Gain</th><th>Required Sensors</th><th>Feasibility Status</th></tr></thead>
@@ -269,7 +270,8 @@ export default function MechanicalLab() {
                   <td>{(r.target_params || []).join(", ")}</td>
                   <td>{r.predicted_d_opt_gain != null ? `+${r.predicted_d_opt_gain.toFixed(3)}` : "Filtered"}</td>
                   <td>{(r.required_sensors || []).join("; ")}</td>
-                  <td><span className="badge">{r.feasibility_status}</span></td>
+                  <td><span className="badge">{r.feasibility_status === "FEASIBLE_PENDING_LAB_REVIEW"
+                    ? "Within benchmark bounds" : "Outside benchmark bounds"}</span></td>
                 </tr>
               ))}
             </tbody>

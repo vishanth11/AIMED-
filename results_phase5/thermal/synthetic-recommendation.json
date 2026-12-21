@@ -1,0 +1,85 @@
+{
+  "source": "SIMULATED",
+  "baseline": {
+    "logdet": -4.160797151573907,
+    "a_opt_trace": 39229.339566122486,
+    "e_opt_min_eig": 0.00005098226114227838,
+    "max_rel_se": 14005236708.00515,
+    "rel_se": {
+      "a1": 0.22821779697300715,
+      "a2": 14005236708.00515,
+      "a3": 14005236708.00515
+    }
+  },
+  "ridge": 0.00005098226114227838,
+  "candidates": [
+    {
+      "experiment_id": "candidate-2",
+      "theta": 0.2,
+      "s_recon": -0.2,
+      "logdet": 11.75392009904691,
+      "a_opt_trace": 19614.67764629051,
+      "e_opt_min_eig": 0.00005098226120026084,
+      "max_rel_se": 13733264524.531418,
+      "rel_se": {
+        "a1": 0.22821779277766677,
+        "a2": 2746659206.279513,
+        "a3": 13733264524.531418
+      },
+      "information_gain": 7.957358625310409,
+      "trace_reduction": 19614.661919831975,
+      "rank": 3,
+      "minimum_eigenvalue": 5.6843418860807876e-14,
+      "condition_number": null,
+      "discrimination": 0,
+      "feasibility": "OPERATOR_VERIFICATION_REQUIRED",
+      "measurement_requirements": [
+        "time_s",
+        "theta",
+        "s_recon",
+        "y_norm",
+        "y_std",
+        "s_std"
+      ],
+      "reason": "Forecast uses the measured baseline and one independent normalized mobility observation."
+    },
+    {
+      "experiment_id": "candidate-1",
+      "theta": 0.1,
+      "s_recon": 0.2,
+      "logdet": 11.72464970112404,
+      "a_opt_trace": 19614.677340591854,
+      "e_opt_min_eig": 0.00005098226114341742,
+      "max_rel_se": 13935731393.479134,
+      "rel_se": {
+        "a1": 0.22821779505302625,
+        "a2": 1393584862.1469285,
+        "a3": 13935731393.479134
+      },
+      "information_gain": 7.942723426348973,
+      "trace_reduction": 19614.662225530632,
+      "rank": 3,
+      "minimum_eigenvalue": 5.6843418860803515e-14,
+      "condition_number": null,
+      "discrimination": 0,
+      "feasibility": "OPERATOR_VERIFICATION_REQUIRED",
+      "measurement_requirements": [
+        "time_s",
+        "theta",
+        "s_recon",
+        "y_norm",
+        "y_std",
+        "s_std"
+      ],
+      "reason": "Forecast uses the measured baseline and one independent normalized mobility observation."
+    }
+  ],
+  "policy_picks": {
+    "random": "candidate-1",
+    "grid_center": "candidate-1",
+    "D": "candidate-2",
+    "A": "candidate-1",
+    "E": "candidate-2",
+    "discrimination": "candidate-1"
+  }
+}

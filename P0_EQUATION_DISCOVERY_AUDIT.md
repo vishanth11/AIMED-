@@ -1,0 +1,10 @@
+# P0 equation-discovery audit
+
+- `src/discovery/extract.py` implements explicit SymPy libraries, NumPy STLSQ, an optional PySINDy optimizer and isolated PySR. The Phase 1 saved benchmark uses an additive law. Its exact support recovery degrades with noise.
+- `src/aimed/discovery.py` implements differentiable joint/hybrid/staged fits and PySINDy/PySR extraction of the learned closure. The full and reduced Model A/B, and AI_DISCOVERED injection, are registered in `models.py`. The historical joint current test NRMSE was 0.43%, while its interaction coefficient relative error was 35.2%. These are separate metrics.
+- `configs/phase1.yaml` and `configs/phase2.yaml` define the legacy reference runs. `configs/aimed.yaml` uses the 20 × 20 µm unit cell, seed 42, float64, planted linear interaction and named execution profiles. The quick profile uses a 7 × 7 grid and two thermal steps. The new observation-level benchmark retains the planted coefficients and records its own sampling, noise and split settings.
+- `identifiability.py` supplies symbolic lumped analysis, autograd sensitivities, FIM and profile-likelihood methods. `confounding.py` and the Phase 2/3 artifacts expose good-fit wrong-mechanism examples. `backend/experimental_design.py` selects a new condition from a candidate pool using estimated information and model separation.
+- The existing Research view reads saved results through `/api/v1/research/discovery/{benchmark}`, `/api/v1/research/evidence` and `/api/v1/research/phase3`. Preserve that presentation path and add a live lab linked from it. Reuse the existing KaTeX, Recharts and request envelope.
+- The live demonstration needs an explicitly observation-only interface, independent holdout after candidate selection, null-space-aware coefficient reporting, physical-domain error checks and a computed intervention. This uses a direct normalized mobility proxy to isolate the inference question. Existing PDE schedules remain available separately.
+
+The baseline targeted model and identifiability suite passed 9 of 9 tests before the P0 changes. Phase 6 recorded 87 passing tests with the repaired optional PySR environment.

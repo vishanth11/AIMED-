@@ -1,0 +1,15 @@
+{
+  "provenance": "SYNTHETIC_EVALUATION_ONLY",
+  "terms": [
+    "1",
+    "theta",
+    "s",
+    "theta*s"
+  ],
+  "coefficients": [
+    1.0,
+    -0.45,
+    0.35,
+    -0.12
+  ]
+}

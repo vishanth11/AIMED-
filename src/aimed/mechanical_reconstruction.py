@@ -9,6 +9,8 @@ import numpy as np
 from scipy.sparse import lil_matrix
 from scipy.sparse.linalg import spsolve
 
+from .constitutive import hexagonal_stiffness, rotate_stiffness
+
 
 # Kamitani et al. (1997), J. Appl. Phys. 82, 3152-3154, DOI: 10.1063/1.366100
 FOUR_H_SIC_STIFFNESS_GPA: dict[str, dict[str, float]] = {
@@ -62,16 +64,6 @@ def build_4h_sic_constitutive_2d(
         c13 = float(st["C13"])
         c33 = float(st["C33"])
         c44 = float(st["C44"])
-        # Voigt ordering in (x, y, z, xy) where y is crystal [0001] c-axis
-        C0 = np.array(
-            [
-                [c11, c13, c12, 0.0],
-                [c13, c33, c13, 0.0],
-                [c12, c13, c11, 0.0],
-                [0.0, 0.0, 0.0, c44],
-            ],
-            dtype=float,
-        )
         if offcut_deg is not None:
             angle_deg = float(offcut_deg)
         elif orientation == "c_axis_4deg_offcut":
@@ -81,22 +73,13 @@ def build_4h_sic_constitutive_2d(
         else:
             raise ValueError(f"Unsupported crystal orientation: {orientation!r}")
 
-        if abs(angle_deg) > 1e-9:
-            th = math.radians(angle_deg)
-            c, s = math.cos(th), math.sin(th)
-            # In-plane engineering Voigt strain/stress transformation [xx, yy, zz, xy]
-            M = np.array(
-                [
-                    [c * c, s * s, 0.0, 2.0 * c * s],
-                    [s * s, c * c, 0.0, -2.0 * c * s],
-                    [0.0, 0.0, 1.0, 0.0],
-                    [-c * s, c * s, 0.0, c * c - s * s],
-                ],
-                dtype=float,
-            )
-            C3d = M @ C0 @ M.T
-        else:
-            C3d = C0
+        crystal_to_vertical = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]])
+        th = math.radians(angle_deg)
+        c, s = math.cos(th), math.sin(th)
+        tilt = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+        full = rotate_stiffness(hexagonal_stiffness(c11, c12, c13, c33, c44), tilt @ crystal_to_vertical)
+        indices = [0, 1, 2, 5]
+        C3d = full[np.ix_(indices, indices)]
 
     # Reduce 4x4 [xx, yy, zz, xy] -> 3x3 [xx, yy, xy] + zz row [c_zx, c_zy, c_zxy]
     idx_ip = [0, 1, 3]
@@ -177,8 +160,7 @@ def _solve_anisotropic_2d(
     ny: int,
     lx_um: float,
     ly_um: float,
-    D_2d_GPa: np.ndarray,
-    zz_coupling_GPa: np.ndarray,
+    constitutive: dict[str, Any],
     delta_T_K: np.ndarray,
     alpha_1_K: float,
     top_traction_MPa: float,
@@ -188,7 +170,8 @@ def _solve_anisotropic_2d(
     """Forward 2D anisotropic elasticity solve on finite-difference grid; returns displacement, strain, stress in MPa."""
     hx = lx_um / max(1, nx - 1)
     hy = ly_um / max(1, ny - 1)
-    D_MPa = D_2d_GPa * 1e3
+    D_MPa = constitutive["D_2d_GPa"] * 1e3
+    zz_coupling_GPa = constitutive["zz_coupling_GPa"]
     d11 = float(D_MPa[0, 0])
     d12 = float(D_MPa[0, 1])
     d22 = float(D_MPa[1, 1])
@@ -292,8 +275,9 @@ def _solve_anisotropic_2d(
     sxy = 2.0 * d66 * exy
     czx = float(zz_coupling_GPa[0]) * 1e3
     czy = float(zz_coupling_GPa[1]) * 1e3
-    beta_z = (czx + czy) * alpha_1_K
-    szz = czx * exx + czy * eyy - beta_z * delta_T_K if (abs(czx) + abs(czy)) > 0 else np.zeros_like(sxx)
+    czxy = float(zz_coupling_GPa[2]) * 1e3
+    beta_z = constitutive["zz_thermal_factor_GPa"] * 1e3 * alpha_1_K
+    szz = czx * exx + czy * eyy + 2 * czxy * exy - beta_z * delta_T_K
     sigma_h = (sxx + syy + szz) / 3.0
 
     # Body equilibrium residual ||div(sigma)|| inside interior
@@ -348,25 +332,25 @@ def reconstruct_stress_field(
 
     if observed_surface_strain_xx is not None or observed_surface_disp_y_um is not None:
         for _gn in range(3):
-            base_f = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, constit["D_2d_GPa"], constit["zz_coupling_GPa"], dT, alpha_1, eff_top, side_mode, eff_bend)
+            base_f = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, constit, dT, alpha_1, eff_top, side_mode, eff_bend)
             if observed_surface_strain_xx is not None:
-                p1 = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, constit["D_2d_GPa"], constit["zz_coupling_GPa"], dT, alpha_1, eff_top, side_mode, eff_bend + 10.0)
+                p1 = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, constit, dT, alpha_1, eff_top, side_mode, eff_bend + 10.0)
                 s_cur = float(np.mean(base_f["exx"][-1, 1:-1]))
                 d_s = float(np.mean(p1["exx"][-1, 1:-1]) - s_cur) / 10.0
                 if abs(d_s) > 1e-12:
                     eff_bend = eff_bend + (float(observed_surface_strain_xx) - s_cur) / d_s
             if observed_surface_disp_y_um is not None:
-                p2 = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, constit["D_2d_GPa"], constit["zz_coupling_GPa"], dT, alpha_1, eff_top + 10.0, side_mode, eff_bend)
+                p2 = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, constit, dT, alpha_1, eff_top + 10.0, side_mode, eff_bend)
                 u_cur = float(np.mean(base_f["uy_um"][-1, :]))
                 d_u = float(np.mean(p2["uy_um"][-1, :]) - u_cur) / 10.0
                 if abs(d_u) > 1e-12:
                     eff_top = eff_top + (float(observed_surface_disp_y_um) - u_cur) / d_u
 
-    rec = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, constit["D_2d_GPa"], constit["zz_coupling_GPa"], dT, alpha_1, eff_top, side_mode, eff_bend)
+    rec = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, constit, dT, alpha_1, eff_top, side_mode, eff_bend)
     # Plane-stress vs plane-strain comparison for sigma_zz sensitivity verification
     alt_mode = "plane_stress" if mode == "plane_strain" else "plane_strain"
     alt_c = build_4h_sic_constitutive_2d(orientation=orientation, mode=alt_mode)
-    alt_rec = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, alt_c["D_2d_GPa"], alt_c["zz_coupling_GPa"], dT, alpha_1, eff_top, side_mode, eff_bend)
+    alt_rec = _solve_anisotropic_2d(nx, ny, lx_um, ly_um, alt_c, dT, alpha_1, eff_top, side_mode, eff_bend)
     mode_delta_MPa = float(np.sqrt(np.mean((rec["sigma_h_MPa"] - alt_rec["sigma_h_MPa"]) ** 2)))
 
     if observed_surface_strain_xx is not None:
@@ -394,7 +378,7 @@ def reconstruct_stress_field(
         bend_mc = eff_bend * float(rng.normal(1.0, 0.03)) + float(rng.normal(0.0, strain_noise * 4.5e5))
         lx_mc = lx_um * float(rng.normal(1.0, 0.015))
         ly_mc = ly_um * float(rng.normal(1.0, 0.015))
-        sol_mc = _solve_anisotropic_2d(nx, ny, lx_mc, ly_mc, c_mc["D_2d_GPa"], c_mc["zz_coupling_GPa"], dT_mc, alpha_1, top_mc, side_mode, bend_mc)
+        sol_mc = _solve_anisotropic_2d(nx, ny, lx_mc, ly_mc, c_mc, dT_mc, alpha_1, top_mc, side_mode, bend_mc)
         mc_sh.append(sol_mc["sigma_h_MPa"])
         mc_chan_sh.append(float(np.mean(sol_mc["sigma_h_MPa"][ch_j:, :ch_i])))
 

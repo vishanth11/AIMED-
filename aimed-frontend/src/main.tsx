@@ -37,9 +37,12 @@ import { GeminiOverlay, type AssistantContext } from "./GeminiOverlay";
 import { createDraftFromDevice, type Draft, type Region } from "./Studio";
 import "./style.css";
 const Research = lazy(() => import("./Research")),
+  DiscoveryLab = lazy(() => import("./DiscoveryLab")),
   Studio = lazy(() => import("./Studio")),
   ExternalValidation = lazy(() => import("./ExternalValidation")),
-  MechanicalLab = lazy(() => import("./MechanicalLab"));
+  MechanicalLab = lazy(() => import("./MechanicalLab")),
+  ThermalLab = lazy(() => import("./ThermalLab")),
+  ExperimentalDesignLab = lazy(() => import("./ExperimentalDesignLab"));
 const groups = [
   [
     "WORKSPACE",
@@ -47,6 +50,7 @@ const groups = [
       ["Overview", "", House],
       ["Command center", "command", LayoutDashboard],
       ["Virtual lab", "lab", ScanLine],
+      ["Thermal Visualization Lab", "thermal-lab", Cpu],
       ["Device library", "library", Layers3],
     ],
   ],
@@ -62,10 +66,12 @@ const groups = [
     "RESEARCH",
     [
       ["Equation discovery", "discovery", GitBranch],
+      ["Identifiability lab", "identifiability-lab", ChartNoAxesCombined],
       ["Model comparison", "comparison", ChartNoAxesCombined],
       ["Reliability", "reliability", ShieldCheck],
       ["External validation", "external", Radio],
       ["Mechanical coupling lab", "mechanical-lab", Cpu],
+      ["Experimental Design Lab", "experimental-design", FlaskConical],
     ],
   ],
   [
@@ -356,8 +362,11 @@ function App() {
                   "reliability",
                   "experiments",
                 ].includes(page) && <Research page={page} runs={runs} key={page} />}
+                {page === "identifiability-lab" && <DiscoveryLab />}
                 {page === "external" && <ExternalValidation />}
                 {page === "mechanical-lab" && <MechanicalLab />}
+                {page === "thermal-lab" && <ThermalLab />}
+                {page === "experimental-design" && <ExperimentalDesignLab />}
                 {page === "materials" && (
                   <section className="panel inset">
                     <Beaker />

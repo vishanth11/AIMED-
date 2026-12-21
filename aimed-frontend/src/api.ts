@@ -3,6 +3,7 @@ import { z } from "zod";
 
 const configuredBase = import.meta.env.VITE_AIMED_API_BASE_URL?.replace(/\/$/, "");
 const base = import.meta.env.DEV ? "/aimed-api" : configuredBase || "http://127.0.0.1:8000";
+export const apiUrl = (path: string) => base + path;
 
 export class ApiError extends Error {
   constructor(message: string, readonly status: number, readonly code?: string) {

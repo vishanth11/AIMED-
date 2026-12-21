@@ -213,6 +213,7 @@ def discover_stress_coupling_with_uq(
     ss = np.full_like(s, float(s_std)) if np.isscalar(s_std) else np.asarray(s_std, dtype=float)
     exps = experiment_ids or [f"exp_{i // 4}" for i in range(len(y))]
     unique_exps = list(dict.fromkeys(exps))
+    groups = {eid: np.flatnonzero(np.asarray(exps) == eid) for eid in unique_exps}
 
     rng = np.random.default_rng(seed)
     term_names = ["1", "theta", "s", "theta*s", "theta^2"]
@@ -224,8 +225,8 @@ def discover_stress_coupling_with_uq(
     for r in range(n_mc):
         # Group-bootstrap over experiment_ids (never split time rows arbitrarily!)
         sampled_exps = rng.choice(unique_exps, size=len(unique_exps), replace=True)
-        tr_idx = [i for i, eid in enumerate(exps) if eid in sampled_exps]
-        ho_idx = [i for i, eid in enumerate(exps) if eid not in sampled_exps] or tr_idx
+        tr_idx = np.concatenate([groups[eid] for eid in sampled_exps])
+        ho_idx = np.flatnonzero(~np.isin(exps, sampled_exps))
 
         y_mc = y + rng.normal(0.0, sy)
         s_mc = s + rng.normal(0.0, ss)
@@ -243,12 +244,13 @@ def discover_stress_coupling_with_uq(
                 c_new[act] = np.linalg.lstsq(Phi_tr[:, act], y_tr, rcond=None)[0]
             c = c_new
 
-        # Positivity check across grid points
-        pred_ho = Phi[ho_idx] @ c
-        if float(np.min(pred_ho)) <= 0.0:
+        # Check admissibility on the observed domain. Report held-out errors only for omitted groups.
+        predicted = Phi @ c
+        if float(np.min(predicted)) <= 0.0:
             continue
-        span = max(float(np.std(y[ho_idx])), 1e-6)
-        ho_nrmses.append(float(np.sqrt(np.mean((y[ho_idx] - pred_ho) ** 2)) / span))
+        if len(ho_idx):
+            span = max(float(np.std(y[ho_idx])), 1e-6)
+            ho_nrmses.append(float(np.sqrt(np.mean((y[ho_idx] - predicted[ho_idx]) ** 2)) / span))
 
         active_terms = []
         for idx, name in enumerate(term_names):
@@ -279,15 +281,16 @@ def discover_stress_coupling_with_uq(
     )
 
     return {
-        "status": "DISCOVERED_WITH_PROPAGATED_UQ",
+        "status": "DISCOVERED_WITH_PROPAGATED_UQ" if form_counts else "NO_ADMISSIBLE_BOOTSTRAP_FIT",
         "identifiability": ident,
-        "discovered_expression": str(expr),
+        "discovered_expression": str(expr) if form_counts else None,
         "stress_terms_supported": summary_coeffs["s"]["inclusion_freq"] >= 0.5,
         "coefficient_summary": summary_coeffs,
         "term_frequencies": {k: summary_coeffs[k]["inclusion_freq"] for k in term_names},
         "form_counts": form_counts,
         "heldout_group_nrmse_mean": float(np.mean(ho_nrmses)) if ho_nrmses else None,
-        "physical_admissibility_positivity_ok": True,
+        "heldout_bootstrap_draws": len(ho_nrmses),
+        "physical_admissibility_positivity_ok": bool(form_counts),
     }
 
 
